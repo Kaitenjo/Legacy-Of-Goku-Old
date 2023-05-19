@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/Northern Mountains.ogg-086daa7e04cdef912f778ed8e26907e9.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/Northern Mountains.ogg"
+dest_files=[ "res://.import/Northern Mountains.ogg-086daa7e04cdef912f778ed8e26907e9.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=13.0

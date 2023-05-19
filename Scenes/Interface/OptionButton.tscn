@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://Font/legacy-of-goku-2.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://Scripts/Interface/OptionButton.gd" type="Script" id=2]
+[ext_resource path="res://Textures/Gui/Dialogue/Dragonball.png" type="Texture" id=3]
+
+[sub_resource type="DynamicFont" id=1]
+size = 6
+font_data = ExtResource( 1 )
+
+[node name="Control" type="Control"]
+script = ExtResource( 2 )
+
+[node name="Label" type="Label" parent="."]
+margin_left = -72.0
+margin_top = -4.5
+margin_right = 72.0
+margin_bottom = 4.5
+rect_pivot_offset = Vector2( 72, 4.5 )
+custom_colors/font_color = Color( 0.972549, 0.564706, 0.0941176, 1 )
+custom_colors/font_outline_modulate = Color( 0, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 1
+custom_constants/shadow_offset_y = 1
+custom_fonts/font = SubResource( 1 )
+align = 1
+valign = 1
+uppercase = true
+
+[node name="Icons" type="Control" parent="."]
+visible = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Dragonball" type="TextureRect" parent="Icons"]
+margin_left = -64.0
+margin_top = -3.6
+margin_right = -56.0
+margin_bottom = 4.4
+texture = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Dragonball2" type="TextureRect" parent="Icons"]
+margin_left = 56.0
+margin_top = -3.6
+margin_right = 64.0
+margin_bottom = 4.4
+texture = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}

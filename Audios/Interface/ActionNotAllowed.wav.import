@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/ActionNotAllowed.wav-51db0485d1b6373d9be436300ea5df33.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/ActionNotAllowed.wav"
+dest_files=[ "res://.import/ActionNotAllowed.wav-51db0485d1b6373d9be436300ea5df33.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

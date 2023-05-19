@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/RockDestroyed.wav-a8a8fe3d03b7e18c93a4df25e407a904.sample"
+
+[deps]
+
+source_file="res://Audios/Environment/RockDestroyed.wav"
+dest_files=[ "res://.import/RockDestroyed.wav-a8a8fe3d03b7e18c93a4df25e407a904.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

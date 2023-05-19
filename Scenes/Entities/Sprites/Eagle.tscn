@@ -1,0 +1,95 @@
+[gd_scene load_steps=40 format=2]
+
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Down/2.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/1.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/6.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/7.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/7.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Up/1.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Up/1.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/3.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Down/1.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/6.png" type="Texture" id=13]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/1.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Up/2.png" type="Texture" id=15]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Up/4.png" type="Texture" id=16]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Down/3.png" type="Texture" id=18]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Down/4.png" type="Texture" id=20]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Right/3.png" type="Texture" id=22]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/3.png" type="Texture" id=23]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Right/1.png" type="Texture" id=24]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Right/2.png" type="Texture" id=27]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/1.png" type="Texture" id=29]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/3.png" type="Texture" id=30]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/4.png" type="Texture" id=31]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Right/4.png" type="Texture" id=32]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/2.png" type="Texture" id=34]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/4.png" type="Texture" id=35]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Walk/Up/3.png" type="Texture" id=36]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/5.png" type="Texture" id=38]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Right/2.png" type="Texture" id=39]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/2.png" type="Texture" id=40]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Down/5.png" type="Texture" id=41]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/4.png" type="Texture" id=42]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/5.png" type="Texture" id=43]
+[ext_resource path="res://Textures/Enemies/Eagle/Movement/Hit/Up/7.png" type="Texture" id=44]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Right/2.png" type="Texture" id=45]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Right/1.png" type="Texture" id=47]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Down/1.png" type="Texture" id=49]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Down/2.png" type="Texture" id=50]
+[ext_resource path="res://Textures/Enemies/Eagle/Attack/Up/2.png" type="Texture" id=51]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 49 ), ExtResource( 50 ) ],
+"loop": false,
+"name": "Attack Down",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 47 ), ExtResource( 45 ) ],
+"loop": false,
+"name": "Attack Right",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 9 ), ExtResource( 51 ) ],
+"loop": false,
+"name": "Attack Up",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 29 ), ExtResource( 34 ), ExtResource( 30 ), ExtResource( 31 ), ExtResource( 41 ), ExtResource( 3 ), ExtResource( 5 ) ],
+"loop": false,
+"name": "Hit Down",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 14 ), ExtResource( 39 ), ExtResource( 23 ), ExtResource( 35 ), ExtResource( 38 ), ExtResource( 13 ), ExtResource( 7 ) ],
+"loop": false,
+"name": "Hit Right",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 2 ), ExtResource( 40 ), ExtResource( 11 ), ExtResource( 42 ), ExtResource( 43 ), ExtResource( 9 ), ExtResource( 44 ) ],
+"loop": false,
+"name": "Hit Up",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 12 ), ExtResource( 1 ), ExtResource( 18 ), ExtResource( 20 ) ],
+"loop": true,
+"name": "Walk Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 24 ), ExtResource( 27 ), ExtResource( 22 ), ExtResource( 32 ) ],
+"loop": true,
+"name": "Walk Right",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 10 ), ExtResource( 15 ), ExtResource( 36 ), ExtResource( 16 ) ],
+"loop": true,
+"name": "Walk Up",
+"speed": 10.0
+} ]
+
+[node name="Sprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Walk Down"
+frame = 2
+playing = true
+offset = Vector2( -0.5, 0 )

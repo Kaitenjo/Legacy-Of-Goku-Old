@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Scripts/Entities/Rocks/SmallRock.gd" type="Script" id=1]
+[ext_resource path="res://Textures/SpecificAreas/Rock Effects/3.png" type="Texture" id=2]
+[ext_resource path="res://Textures/SpecificAreas/Rock Effects/4.png" type="Texture" id=3]
+[ext_resource path="res://Textures/SpecificAreas/Rock Effects/Piccola.png" type="Texture" id=4]
+[ext_resource path="res://Textures/SpecificAreas/Rock Effects/1.png" type="Texture" id=5]
+[ext_resource path="res://Textures/SpecificAreas/Rock Effects/2.png" type="Texture" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 9.35375, 5.45304 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 13, 13 )
+
+[sub_resource type="SpriteFrames" id=3]
+animations = [ {
+"frames": [ ExtResource( 5 ), ExtResource( 6 ), ExtResource( 2 ), ExtResource( 3 ) ],
+"loop": false,
+"name": "Destroyed",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 4 ) ],
+"loop": false,
+"name": "Rock",
+"speed": 0.0
+} ]
+
+[node name="StaticBody2D" type="StaticBody2D"]
+position = Vector2( 0, -15 )
+collision_layer = 0
+script = ExtResource( 1 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 20.1 )
+shape = SubResource( 1 )
+
+[node name="Area2D" type="Area2D" parent="." groups=["Rock"]]
+position = Vector2( 0, 15 )
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2( 0, 1 )
+shape = SubResource( 2 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 0, 15 )
+frames = SubResource( 3 )
+animation = "Rock"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]

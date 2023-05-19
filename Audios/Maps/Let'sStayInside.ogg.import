@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/Let'sStayInside.ogg-5245c97d13fd9177dc45f0d150c64539.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/Let'sStayInside.ogg"
+dest_files=[ "res://.import/Let'sStayInside.ogg-5245c97d13fd9177dc45f0d150c64539.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

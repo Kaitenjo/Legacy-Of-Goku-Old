@@ -1,0 +1,136 @@
+[gd_scene load_steps=16 format=2]
+
+[ext_resource path="res://Scripts/Interface/Gui.gd" type="Script" id=1]
+[ext_resource path="res://Textures/Gui/Player/Log2/Empty Experience Bar.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Gui/Player/Log2/Full Experience Bar.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Gui/Player/Log2/Empty bar.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Gui/Player/Log2/Remains.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Gui/Player/Log2/Full Health Bar.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Gui/Player/Log2/Empty Energy Bar.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Gui/Player/Log2/Full Energy Bar.png" type="Texture" id=8]
+[ext_resource path="res://Scripts/Interface/PlayerBars.gd" type="Script" id=9]
+[ext_resource path="res://Textures/Gui/Enemy/Log2/Boss empty bar.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Gui/Enemy/Log2/BossFullBar.png" type="Texture" id=11]
+[ext_resource path="res://Scripts/Interface/BossBar.gd" type="Script" id=12]
+[ext_resource path="res://Textures/Gui/Enemy/Log2/ExternBossBar.png" type="Texture" id=13]
+[ext_resource path="res://Scenes/Interface/BaseLabel.tscn" type="PackedScene" id=14]
+[ext_resource path="res://Scenes/Interface/ScreenTransition.tscn" type="PackedScene" id=15]
+
+[node name="Gui" type="CanvasLayer"]
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_vertical_guides_": [  ]
+}
+
+[node name="PlayerBars" type="Control" parent="."]
+margin_top = -125.0
+margin_right = 430.0
+rect_scale = Vector2( 1.25, 1.25 )
+rect_pivot_offset = Vector2( 0, 125 )
+script = ExtResource( 9 )
+
+[node name="Life" type="TextureProgress" parent="PlayerBars"]
+anchor_top = 1.199
+anchor_bottom = 1.199
+margin_left = 51.0
+margin_top = -123.875
+margin_right = 99.0
+margin_bottom = -116.875
+rect_scale = Vector2( 5, 5 )
+step = 0.01
+texture_under = ExtResource( 4 )
+texture_progress = ExtResource( 6 )
+
+[node name="Energy" type="TextureProgress" parent="PlayerBars"]
+anchor_top = 1.197
+anchor_bottom = 1.197
+margin_left = 46.0
+margin_top = -88.625
+margin_right = 95.0001
+margin_bottom = -83.625
+rect_scale = Vector2( 5, 5 )
+step = 0.01
+texture_under = ExtResource( 7 )
+texture_progress = ExtResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Experience" type="TextureProgress" parent="PlayerBars"]
+anchor_top = 1.187
+anchor_bottom = 1.187
+margin_left = 41.0
+margin_top = -72.375
+margin_right = 110.0
+margin_bottom = -66.375
+rect_scale = Vector2( 5, 5 )
+texture_under = ExtResource( 2 )
+texture_progress = ExtResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="PlayerBars"]
+anchor_top = 1.205
+anchor_bottom = 1.205
+margin_left = 11.0
+margin_top = -124.625
+margin_right = 91.0001
+margin_bottom = -108.625
+rect_scale = Vector2( 5, 5 )
+texture = ExtResource( 5 )
+
+[node name="Tween" type="Tween" parent="PlayerBars"]
+
+[node name="BossBar" type="Control" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -358.0
+margin_top = -125.0
+rect_scale = Vector2( 1.129, 1.125 )
+rect_pivot_offset = Vector2( 358, 125 )
+script = ExtResource( 12 )
+
+[node name="Life" type="TextureProgress" parent="BossBar"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -347.0
+margin_top = -105.0
+margin_right = -287.0
+margin_bottom = -97.0
+rect_scale = Vector2( 5, 5 )
+value = 100.0
+texture_under = ExtResource( 10 )
+texture_progress = ExtResource( 11 )
+
+[node name="TextureRect" type="TextureRect" parent="BossBar"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -357.0
+margin_top = -105.0
+margin_right = -293.0
+margin_bottom = -97.0
+rect_scale = Vector2( 5, 5 )
+texture = ExtResource( 13 )
+
+[node name="NameBoss" parent="BossBar" instance=ExtResource( 14 )]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -228.0
+margin_top = -125.0
+margin_right = -228.0
+margin_bottom = -9.99996
+
+[node name="BossPortrait" type="Sprite" parent="BossBar"]
+position = Vector2( 85, -5 )
+scale = Vector2( 1.5, 1.5 )
+z_index = -1
+
+[node name="Tween" type="Tween" parent="BossBar"]
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="ScreenTransition" parent="." instance=ExtResource( 15 )]

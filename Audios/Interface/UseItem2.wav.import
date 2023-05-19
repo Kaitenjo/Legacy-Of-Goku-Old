@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/UseItem2.wav-3c2c05d823eb2c036c91ec21ae2e85ab.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/UseItem2.wav"
+dest_files=[ "res://.import/UseItem2.wav-3c2c05d823eb2c036c91ec21ae2e85ab.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

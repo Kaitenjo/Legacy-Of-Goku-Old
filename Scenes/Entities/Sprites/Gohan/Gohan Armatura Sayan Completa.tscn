@@ -1,0 +1,303 @@
+[gd_scene load_steps=104 format=2]
+
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Left Punch 1.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Kick 1.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Kick 4.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Front Punch 3.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Back Punch 3.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Back Punch 4.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Back Punch 4.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Kick 1.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Kick 4.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Front Punch 3.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Right Punch 3.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Right Punch 2.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Kick 1.png" type="Texture" id=13]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Left Punch 3.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Left Punch 2.png" type="Texture" id=15]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Kick 2.png" type="Texture" id=16]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Kick 3.png" type="Texture" id=17]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Front Punch 4.png" type="Texture" id=18]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Front Punch 2.png" type="Texture" id=19]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Kick 3.png" type="Texture" id=20]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Left Punch 4.png" type="Texture" id=21]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Front Punch 4.png" type="Texture" id=22]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Kick 2.png" type="Texture" id=23]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Kick 3.png" type="Texture" id=24]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Back Punch 3.png" type="Texture" id=25]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Right Punch 4.png" type="Texture" id=26]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Back Punch 2.png" type="Texture" id=27]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Up/Right Punch 1.png" type="Texture" id=28]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Front Punch 1.png" type="Texture" id=29]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Back Punch 2.png" type="Texture" id=30]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Back Punch 1.png" type="Texture" id=31]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Front Punch 2.png" type="Texture" id=32]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Left Punch 3.png" type="Texture" id=33]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Front Punch 1.png" type="Texture" id=34]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Left/Kick 2.png" type="Texture" id=35]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Kick 4.png" type="Texture" id=36]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Right/Back Punch 1.png" type="Texture" id=37]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Left Punch 2.png" type="Texture" id=38]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Down/3.png" type="Texture" id=39]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Up/1.png" type="Texture" id=40]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Right/1.png" type="Texture" id=41]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Down 4.png" type="Texture" id=42]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Down 2.png" type="Texture" id=43]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Up/3.png" type="Texture" id=44]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Left 2.png" type="Texture" id=45]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Right/2.png" type="Texture" id=46]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Down 2.png" type="Texture" id=47]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Kick 1.png" type="Texture" id=48]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Up 1.png" type="Texture" id=49]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Left 2.png" type="Texture" id=50]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Up 3.png" type="Texture" id=51]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Up 4.png" type="Texture" id=52]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Stand/Gohan Stand Left.png" type="Texture" id=53]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Right Punch 2.png" type="Texture" id=54]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Stand/Gohan Stand Down.png" type="Texture" id=55]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Stand/Gohan Stand Right.png" type="Texture" id=56]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Left 1.png" type="Texture" id=57]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Up 4.png" type="Texture" id=58]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Left 3.png" type="Texture" id=59]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Left 3.png" type="Texture" id=60]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Left 4.png" type="Texture" id=61]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Left Punch 4.png" type="Texture" id=62]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Right 2.png" type="Texture" id=63]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Up 2.png" type="Texture" id=64]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Right 1.png" type="Texture" id=65]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Right 4.png" type="Texture" id=66]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Right 4.png" type="Texture" id=67]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Up 1.png" type="Texture" id=68]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Stand/Gohan Stand Up.png" type="Texture" id=69]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Left 4.png" type="Texture" id=70]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Down 3.png" type="Texture" id=71]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Up 3.png" type="Texture" id=72]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Up 2.png" type="Texture" id=73]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Right 3.png" type="Texture" id=74]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Right 2.png" type="Texture" id=75]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Right 3.png" type="Texture" id=76]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Right Punch 1.png" type="Texture" id=77]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Down 1.png" type="Texture" id=78]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Down 3.png" type="Texture" id=79]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Left 1.png" type="Texture" id=80]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Right 1.png" type="Texture" id=81]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Run/Gohan Run Down 4.png" type="Texture" id=82]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Left Punch 1.png" type="Texture" id=83]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Right Punch 3.png" type="Texture" id=84]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Right Punch 4.png" type="Texture" id=85]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Down/2.png" type="Texture" id=86]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Kick 3.png" type="Texture" id=87]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Down/1.png" type="Texture" id=88]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Left/1.png" type="Texture" id=89]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Left/3.png" type="Texture" id=90]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Up/2.png" type="Texture" id=91]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Kick 2.png" type="Texture" id=92]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Movement/Walk/Gohan Walk Down 1.png" type="Texture" id=93]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Left/2.png" type="Texture" id=94]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Ki Blast/Right/3.png" type="Texture" id=95]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Attack/Base Attack/Down/Kick 4.png" type="Texture" id=96]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Right/1.png" type="Texture" id=97]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Left/1.png" type="Texture" id=98]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Left/2.png" type="Texture" id=99]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Left/3.png" type="Texture" id=100]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Right/2.png" type="Texture" id=101]
+[ext_resource path="res://Textures/Gohan Sprites/Gohan Full Sayan Armor/Flying/Right/3.png" type="Texture" id=102]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 97 ), ExtResource( 101 ), ExtResource( 102 ), ExtResource( 101 ) ],
+"loop": true,
+"name": "Fly Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 34 ), ExtResource( 19 ), ExtResource( 10 ), ExtResource( 18 ), ExtResource( 53 ) ],
+"loop": false,
+"name": "Attack 1 Left",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 83 ), ExtResource( 38 ), ExtResource( 33 ), ExtResource( 62 ), ExtResource( 55 ) ],
+"loop": false,
+"name": "Attack 2 Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 65 ), ExtResource( 75 ), ExtResource( 76 ), ExtResource( 66 ) ],
+"loop": true,
+"name": "run_right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 80 ), ExtResource( 50 ), ExtResource( 59 ), ExtResource( 61 ) ],
+"loop": true,
+"name": "run_left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 40 ), ExtResource( 91 ) ],
+"loop": false,
+"name": "Ki Blast Up 1",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 78 ), ExtResource( 47 ), ExtResource( 79 ), ExtResource( 82 ) ],
+"loop": true,
+"name": "run_down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 37 ), ExtResource( 30 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 56 ) ],
+"loop": false,
+"name": "Attack 1 Right",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 46 ) ],
+"loop": false,
+"name": "Ki Blast Right 3",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 95 ) ],
+"loop": false,
+"name": "Ki Blast Right 2",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 39 ) ],
+"loop": false,
+"name": "Ki Blast Down 2",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 77 ), ExtResource( 54 ), ExtResource( 84 ), ExtResource( 85 ), ExtResource( 55 ) ],
+"loop": false,
+"name": "Attack 3 Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 49 ), ExtResource( 73 ), ExtResource( 51 ), ExtResource( 58 ) ],
+"loop": true,
+"name": "run_up",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 29 ), ExtResource( 32 ), ExtResource( 4 ), ExtResource( 22 ), ExtResource( 56 ) ],
+"loop": false,
+"name": "Attack 2 Right",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 2 ), ExtResource( 16 ), ExtResource( 24 ), ExtResource( 36 ), ExtResource( 56 ) ],
+"loop": false,
+"name": "Attack 3 Right",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 13 ), ExtResource( 35 ), ExtResource( 17 ), ExtResource( 3 ), ExtResource( 53 ) ],
+"loop": false,
+"name": "Attack 3 Left",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 94 ) ],
+"loop": false,
+"name": "Ki Blast Left 3",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 68 ), ExtResource( 64 ), ExtResource( 72 ), ExtResource( 52 ) ],
+"loop": true,
+"name": "walk_up",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 8 ), ExtResource( 23 ), ExtResource( 20 ), ExtResource( 9 ), ExtResource( 69 ) ],
+"loop": false,
+"name": "Attack 1 Up",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 91 ) ],
+"loop": false,
+"name": "Ki Blast Up 3",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 98 ), ExtResource( 99 ), ExtResource( 100 ), ExtResource( 99 ) ],
+"loop": true,
+"name": "Fly Left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 48 ), ExtResource( 92 ), ExtResource( 87 ), ExtResource( 96 ), ExtResource( 55 ) ],
+"loop": false,
+"name": "Attack 1 Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 90 ) ],
+"loop": false,
+"name": "Ki Blast Left 2",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 31 ), ExtResource( 27 ), ExtResource( 25 ), ExtResource( 7 ), ExtResource( 53 ) ],
+"loop": false,
+"name": "Attack 2 Left",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 44 ) ],
+"loop": false,
+"name": "Ki Blast Up 2",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 89 ), ExtResource( 94 ) ],
+"loop": false,
+"name": "Ki Blast Left 1",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 1 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 21 ), ExtResource( 69 ) ],
+"loop": false,
+"name": "Attack 2 Up",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 41 ), ExtResource( 46 ) ],
+"loop": false,
+"name": "Ki Blast Right 1",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 86 ) ],
+"loop": false,
+"name": "Ki Blast Down 3",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 28 ), ExtResource( 12 ), ExtResource( 11 ), ExtResource( 26 ), ExtResource( 69 ) ],
+"loop": false,
+"name": "Attack 3 Up",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 88 ), ExtResource( 86 ) ],
+"loop": false,
+"name": "Ki Blast Down 1",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 93 ), ExtResource( 43 ), ExtResource( 71 ), ExtResource( 42 ) ],
+"loop": true,
+"name": "walk_down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 55 ) ],
+"loop": false,
+"name": "stand_down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 53 ) ],
+"loop": false,
+"name": "stand_left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 57 ), ExtResource( 45 ), ExtResource( 60 ), ExtResource( 70 ) ],
+"loop": true,
+"name": "walk_left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 81 ), ExtResource( 63 ), ExtResource( 74 ), ExtResource( 67 ) ],
+"loop": true,
+"name": "walk_right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 56 ) ],
+"loop": false,
+"name": "stand_right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 69 ) ],
+"loop": false,
+"name": "stand_up",
+"speed": 5.0
+} ]
+
+[node name="GohanArmaturaSayanCompleta" type="AnimatedSprite"]
+position = Vector2( -0.176838, -0.353884 )
+frames = SubResource( 1 )
+animation = "walk_left"
+frame = 3

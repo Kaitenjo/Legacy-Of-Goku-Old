@@ -1,0 +1,26 @@
+
+Npc Collision Layer 10 Mask 0
+
+Bounds Map Layer /11, Mask 0
+Tile Map Layer /11, Mask 0
+
+Kamehameha, KiBlast, CannoneSpeciale
+    Struggle 7/7
+
+Charge Collision Layer 9,  Mask 0
+ColumnThrexHitBox Layer 0, Mask 9
+
+Butterfly Body Layer 11, Mask 0
+
+
+Npc Collision Layer 0 Mask 10
+
+
+        LAYER               MASK
+3   Player HitBox       All enemies attack hitbox
+        
+4    Player Check        Sight Nemici,  All enemies check hitbox
+
+5   Enemies HitBox       All player attack hitbox
+
+6    Rocks Areas         All player attack and player hitbox   

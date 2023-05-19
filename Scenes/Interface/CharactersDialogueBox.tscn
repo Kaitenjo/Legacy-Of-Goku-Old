@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Scripts/Interface/DialogueBox.gd" type="Script" id=1]
+[ext_resource path="res://Font/Font.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Scenes/Interface/CommandLabel.tscn" type="PackedScene" id=3]
+
+[node name="DialogueBox" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.771484
+anchor_right = 0.5
+anchor_bottom = 0.771484
+rect_scale = Vector2( 1e-05, 1e-05 )
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Background" type="TextureRect" parent="."]
+anchor_left = -0.376812
+anchor_top = -0.50144
+anchor_right = 0.376812
+anchor_bottom = 0.501441
+margin_left = -274.0
+margin_top = -78.5
+margin_right = 139.045
+margin_bottom = 78.5
+expand = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchor_left = 0.043
+anchor_top = 0.111
+anchor_right = 0.727
+anchor_bottom = 0.884
+margin_left = -254.803
+margin_top = -60.28
+margin_right = 120.441
+margin_bottom = 60.28
+custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_y = 3
+custom_fonts/normal_font = ExtResource( 2 )
+bbcode_enabled = true
+bbcode_text = "PLACEHOLDER"
+visible_characters = 0
+percent_visible = 0.0
+text = "PLACEHOLDER"
+scroll_active = false
+
+[node name="NpcIcon" type="TextureRect" parent="."]
+anchor_left = 0.754
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 139.0
+margin_top = -78.5
+margin_right = 274.057
+margin_bottom = 78.5
+expand = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="CommandLabel" parent="." instance=ExtResource( 3 )]
+visible = true
+margin_left = 292.0
+margin_top = 61.0
+margin_right = 292.0
+margin_bottom = 61.0
+rect_scale = Vector2( 1e-05, 1e-05 )
+rect_pivot_offset = Vector2( -18, 17.5 )
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/ChangeOption.wav-9d6092a2f50a7de0598ff90fdc2bf8ba.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/ChangeOption.wav"
+dest_files=[ "res://.import/ChangeOption.wav-9d6092a2f50a7de0598ff90fdc2bf8ba.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

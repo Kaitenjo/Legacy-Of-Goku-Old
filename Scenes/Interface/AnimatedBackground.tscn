@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Scripts/Interface/BackgroundAnimated.gd" type="Script" id=2]
+
+[node name="Background" type="Control"]
+margin_right = 40.0
+margin_bottom = 40.0
+script = ExtResource( 2 )
+
+[node name="Textures" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="TextureRect" parent="Textures"]
+margin_right = 768.0
+margin_bottom = 768.0
+expand = true
+
+[node name="Sprite2" type="TextureRect" parent="Textures"]
+margin_left = 768.0
+margin_right = 1536.0
+margin_bottom = 768.0
+expand = true
+
+[node name="Sprite3" type="TextureRect" parent="Textures"]
+margin_left = 1536.0
+margin_right = 2304.0
+margin_bottom = 768.0
+expand = true
+
+[node name="Sprite4" type="TextureRect" parent="Textures"]
+margin_top = 768.0
+margin_right = 768.0
+margin_bottom = 1536.0
+expand = true
+
+[node name="Sprite5" type="TextureRect" parent="Textures"]
+margin_left = 768.0
+margin_top = 768.0
+margin_right = 1536.0
+margin_bottom = 1536.0
+expand = true
+
+[node name="Sprite6" type="TextureRect" parent="Textures"]
+margin_left = 1536.0
+margin_top = 768.0
+margin_right = 2304.0
+margin_bottom = 1536.0
+expand = true
+
+[node name="Tween" type="Tween" parent="."]

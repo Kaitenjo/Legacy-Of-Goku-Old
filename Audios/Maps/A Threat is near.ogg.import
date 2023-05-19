@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/A Threat is near.ogg-c39b68fd6c0d125822f78f0cb97eb111.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/A Threat is near.ogg"
+dest_files=[ "res://.import/A Threat is near.ogg-c39b68fd6c0d125822f78f0cb97eb111.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

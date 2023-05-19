@@ -1,0 +1,113 @@
+[gd_scene load_steps=17 format=2]
+
+[ext_resource path="res://Textures/Gui/TitleScreen/BarUnselected.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Gui/TitleScreen/BarSelected.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Gui/TitleScreen/StepUnselected.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Gui/TitleScreen/StepSelected.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Gui/ChangeCharacter/Arrow1.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Gui/ChangeCharacter/Arrow3.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Gui/TitleScreen/Arrow2Disabled.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Gui/ChangeCharacter/Arrow6.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Gui/ChangeCharacter/Arrow5.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Gui/TitleScreen/ArrowDisabled.png" type="Texture" id=10]
+[ext_resource path="res://Scripts/Interface/Menu/MenuBar.gd" type="Script" id=11]
+[ext_resource path="res://Scenes/Interface/OptionButton.tscn" type="PackedScene" id=12]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 1 ) ],
+"loop": false,
+"name": "Disabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 2 ) ],
+"loop": false,
+"name": "Enabled",
+"speed": 0.0
+} ]
+
+[sub_resource type="SpriteFrames" id=2]
+animations = [ {
+"frames": [ ExtResource( 3 ) ],
+"loop": false,
+"name": "Disabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 4 ) ],
+"loop": false,
+"name": "Enabled",
+"speed": 0.0
+} ]
+
+[sub_resource type="SpriteFrames" id=3]
+animations = [ {
+"frames": [ ExtResource( 7 ) ],
+"loop": false,
+"name": "Disabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 6 ) ],
+"loop": false,
+"name": "Enabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 8 ) ],
+"loop": false,
+"name": "Pressed",
+"speed": 5.0
+} ]
+
+[sub_resource type="SpriteFrames" id=4]
+animations = [ {
+"frames": [ ExtResource( 10 ) ],
+"loop": false,
+"name": "Disabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 9 ) ],
+"loop": false,
+"name": "Enabled",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 5 ) ],
+"loop": false,
+"name": "Pressed",
+"speed": 5.0
+} ]
+
+[node name="Control" type="Control"]
+rect_scale = Vector2( 3, 3 )
+script = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Control" parent="." instance=ExtResource( 12 )]
+margin_top = -20.0
+margin_bottom = -20.0
+icons = false
+
+[node name="Sprites" type="Control" parent="."]
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Bar" type="AnimatedSprite" parent="Sprites"]
+frames = SubResource( 1 )
+animation = "Disabled"
+
+[node name="Pointer" type="AnimatedSprite" parent="Sprites"]
+position = Vector2( -29, 0 )
+frames = SubResource( 2 )
+animation = "Disabled"
+offset = Vector2( 0.5, 0 )
+
+[node name="Arrow" type="AnimatedSprite" parent="Sprites"]
+position = Vector2( -40, -0.5 )
+frames = SubResource( 3 )
+animation = "Disabled"
+
+[node name="Arrow2" type="AnimatedSprite" parent="Sprites"]
+position = Vector2( 40, -0.5 )
+frames = SubResource( 4 )
+animation = "Disabled"

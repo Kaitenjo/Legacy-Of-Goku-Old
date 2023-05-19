@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Scripts/Control/AudioManager.gd" type="Script" id=1]
+[ext_resource path="res://Audios/Maps/TitleScreen.ogg" type="AudioStream" id=2]
+
+[node name="Control" type="Control"]
+margin_right = 40.0
+margin_bottom = 40.0
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Soundtrack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 2 )
+autoplay = true
+
+[node name="Sounds" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Effect" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect2" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect3" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect4" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect5" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect6" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect7" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect8" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect9" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect10" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect11" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect12" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect13" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect14" type="AudioStreamPlayer" parent="Sounds"]
+
+[node name="Effect15" type="AudioStreamPlayer" parent="Sounds"]

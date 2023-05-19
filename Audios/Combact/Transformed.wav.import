@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/Transformed.wav-73680d0ea3e83266e62d302769a50895.sample"
+
+[deps]
+
+source_file="res://Audios/Combact/Transformed.wav"
+dest_files=[ "res://.import/Transformed.wav-73680d0ea3e83266e62d302769a50895.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

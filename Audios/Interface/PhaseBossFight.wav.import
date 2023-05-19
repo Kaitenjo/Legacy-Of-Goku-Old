@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/PhaseBossFight.wav-918b172a4905d0b5c845a494539d7978.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/PhaseBossFight.wav"
+dest_files=[ "res://.import/PhaseBossFight.wav-918b172a4905d0b5c845a494539d7978.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

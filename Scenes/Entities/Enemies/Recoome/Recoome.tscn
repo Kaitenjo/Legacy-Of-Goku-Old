@@ -1,0 +1,107 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Scripts/Entities/Abilities/Area.gd" type="Script" id=1]
+[ext_resource path="res://Scenes/Entities/Enemies/Recoome/Sprite.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scripts/Entities/Enemies/Recoome/Statistics.gd" type="Script" id=3]
+[ext_resource path="res://Scripts/Entities/Enemies/Raditz/Raditz.gd" type="Script" id=4]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 6, 19.501 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 14.4282, 0.849984 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 6, 21.5 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 13, 21.5 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 23.6021, 28.678 )
+
+[node name="KinematicBody2D" type="KinematicBody2D" groups=["Enemy"]]
+collision_layer = 17
+collision_mask = 0
+script = ExtResource( 4 )
+
+[node name="AnimatedSprite" parent="." instance=ExtResource( 2 )]
+
+[node name="VerticalCollision" type="CollisionShape2D" parent="."]
+position = Vector2( 2.38419e-07, -6.49895 )
+shape = SubResource( 1 )
+disabled = true
+
+[node name="HorizontalCollision" type="CollisionShape2D" parent="."]
+position = Vector2( -1, 15 )
+shape = SubResource( 2 )
+disabled = true
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="ResetAggro" type="Timer" parent="."]
+one_shot = true
+
+[node name="KiBlastTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Statistics" type="Node2D" parent="."]
+script = ExtResource( 3 )
+
+[node name="Check" type="Area2D" parent="Statistics"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Statistics/Check"]
+position = Vector2( -8.86103, -6.438 )
+scale = Vector2( 1.44745, 1.633 )
+polygon = PoolVector2Array( -6.56266, 17.7136, -6.45084, -16.9607, -14.317, -12.1848, -14.317, 14.2228 )
+
+[node name="BaseAttack" type="Area2D" parent="Statistics" groups=["EnemyAttack"]]
+visible = false
+collision_layer = 136
+collision_mask = 0
+script = ExtResource( 1 )
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Statistics/BaseAttack"]
+position = Vector2( -4.96049, -6.438 )
+scale = Vector2( 2.4009, 1.633 )
+polygon = PoolVector2Array( -6.56266, 17.7136, -6.45084, -16.9607, -14.317, -12.1848, -14.317, 14.2228 )
+disabled = true
+
+[node name="VerticalHitBox" type="Area2D" parent="Statistics" groups=["Enemy"]]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Statistics/VerticalHitBox"]
+position = Vector2( 0, -4.5 )
+shape = SubResource( 3 )
+disabled = true
+
+[node name="HorizontalHitBox" type="Area2D" parent="Statistics" groups=["Enemy"]]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Statistics/HorizontalHitBox"]
+position = Vector2( 0, -4.5 )
+shape = SubResource( 4 )
+disabled = true
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2( 0, 28.1159 )
+shape = SubResource( 5 )
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
+[connection signal="timeout" from="ResetAggro" to="." method="_on_ResetAggro_timeout"]
+[connection signal="timeout" from="KiBlastTimer" to="." method="_on_KiBlastTimer_timeout"]
+[connection signal="area_entered" from="Statistics/Check" to="Statistics" method="_on_Check_area_entered"]
+[connection signal="area_exited" from="Statistics/Check" to="Statistics" method="_on_Check_area_exited"]
+[connection signal="area_entered" from="Statistics/VerticalHitBox" to="Statistics" method="_on_VerticalHitBox_area_entered"]
+[connection signal="area_exited" from="Statistics/VerticalHitBox" to="Statistics" method="_on_VerticalHitBox_area_exited"]
+[connection signal="area_entered" from="Statistics/HorizontalHitBox" to="Statistics" method="_on_HorizontalHitBox_area_entered"]
+[connection signal="area_exited" from="Statistics/HorizontalHitBox" to="Statistics" method="_on_HorizontalHitBox_area_exited"]

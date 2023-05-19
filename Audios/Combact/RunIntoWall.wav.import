@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/RunIntoWall.wav-d27ae802025f47101742b7c8158f91b3.sample"
+
+[deps]
+
+source_file="res://Audios/Combact/RunIntoWall.wav"
+dest_files=[ "res://.import/RunIntoWall.wav-d27ae802025f47101742b7c8158f91b3.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

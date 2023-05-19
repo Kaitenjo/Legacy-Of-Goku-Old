@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/LevelUp.wav-c7f7f0b6d19ef456528a17867171888a.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/LevelUp.wav"
+dest_files=[ "res://.import/LevelUp.wav-c7f7f0b6d19ef456528a17867171888a.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

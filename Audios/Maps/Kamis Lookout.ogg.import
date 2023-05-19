@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/Kamis Lookout.ogg-a79f8dc29b55a6ea0319bef7d06bdbec.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/Kamis Lookout.ogg"
+dest_files=[ "res://.import/Kamis Lookout.ogg-a79f8dc29b55a6ea0319bef7d06bdbec.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

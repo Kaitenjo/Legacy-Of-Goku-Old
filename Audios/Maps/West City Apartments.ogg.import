@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/West City Apartments.ogg-6e61dd1f156712ef27d5762cdac12836.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/West City Apartments.ogg"
+dest_files=[ "res://.import/West City Apartments.ogg-6e61dd1f156712ef27d5762cdac12836.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

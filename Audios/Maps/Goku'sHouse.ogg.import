@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/Goku'sHouse.ogg-ae312953a07837582a88b557288aa754.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/Goku'sHouse.ogg"
+dest_files=[ "res://.import/Goku'sHouse.ogg-ae312953a07837582a88b557288aa754.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

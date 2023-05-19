@@ -1,0 +1,230 @@
+[gd_scene load_steps=11 format=2]
+
+[ext_resource path="res://Scripts/Interface/Menu/Inventory.gd" type="Script" id=1]
+[ext_resource path="res://Textures/Gui/Menu/Inventory.png" type="Texture" id=2]
+[ext_resource path="res://Scenes/Interface/BaseLabel.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Font/Font2.tres" type="DynamicFont" id=4]
+[ext_resource path="res://Textures/Gui/Menu/UnselectedBorder.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Gui/Menu/SelectedBorder.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Gui/Menu/Indicator.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Gui/Menu/Bar.png" type="Texture" id=8]
+[ext_resource path="res://Scenes/Interface/OptionButton.tscn" type="PackedScene" id=9]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 6 ) ],
+"loop": false,
+"name": "selected",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 5 ) ],
+"loop": false,
+"name": "unselected",
+"speed": 1.0
+} ]
+
+[node name="Control" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Background" type="TextureRect" parent="."]
+anchor_left = 0.0441176
+anchor_right = 0.0441176
+margin_left = -620.0
+margin_top = -365.0
+margin_right = -395.0
+margin_bottom = -243.0
+rect_scale = Vector2( 5.5, 5.5 )
+texture = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Items" type="Control" parent="."]
+margin_left = -550.0
+margin_top = -200.0
+margin_right = -454.0
+margin_bottom = -115.0
+rect_scale = Vector2( 5, 5 )
+
+[node name="NoItemsLabel" parent="." instance=ExtResource( 3 )]
+anchor_left = 0.5
+anchor_top = 0.616
+anchor_right = 0.5
+anchor_bottom = 0.616
+margin_left = -230.0
+margin_right = 40.0
+margin_bottom = 73.0
+rect_scale = Vector2( 0.315, 0.315 )
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_left = 0.676
+anchor_top = 0.352
+anchor_right = 0.676
+anchor_bottom = 0.352
+margin_left = 140.0
+margin_top = -180.0
+margin_right = 172.0
+margin_bottom = -148.0
+rect_scale = Vector2( 5, 5 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Name" parent="." instance=ExtResource( 3 )]
+anchor_left = 0.404
+anchor_top = 0.505
+anchor_right = 0.404
+anchor_bottom = 0.505
+margin_left = -35.0
+margin_top = 30.0
+margin_right = -35.0
+margin_bottom = 145.0
+rect_scale = Vector2( 0.315, 0.315 )
+
+[node name="Description" parent="." instance=ExtResource( 3 )]
+anchor_left = 0.463
+anchor_top = 0.602
+anchor_right = 0.463
+anchor_bottom = 0.602
+margin_left = -35.0
+margin_top = 120.0
+margin_right = -35.0
+margin_bottom = 235.0
+rect_scale = Vector2( 0.219, 0.219 )
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2( -525, 254.139 )
+scale = Vector2( 0.25, 0.25 )
+z_index = 2
+
+[node name="Label" type="Label" parent="Node2D"]
+anchor_left = 0.643
+anchor_top = 0.8
+anchor_right = 0.643
+anchor_bottom = 0.8
+margin_left = 850.0
+margin_right = 1748.0
+margin_bottom = 100.0
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 4 )
+text = "E  UNSELECT"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label2" type="Label" parent="Node2D"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_right = 676.0
+margin_bottom = 101.0
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 4 )
+text = "Q SELECT"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label3" type="Label" parent="Node2D"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_left = 1759.07
+margin_top = -2300.56
+margin_right = 2259.07
+margin_bottom = -2199.56
+rect_scale = Vector2( 1.35, 1.35 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 4 )
+text = "ITEMS"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Categories" type="Node2D" parent="."]
+position = Vector2( -525, -265 )
+scale = Vector2( 0.25, 0.25 )
+z_index = 2
+
+[node name="Label3" type="Label" parent="Categories"]
+anchor_left = 0.643
+anchor_top = 0.8
+anchor_right = 0.643
+anchor_bottom = 0.8
+margin_left = -200.0
+margin_right = -100.0
+margin_bottom = 100.0
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 4 )
+text = "J"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Control2" parent="Categories" instance=ExtResource( 9 )]
+margin_left = 1200.0
+margin_top = 60.0
+margin_right = 1200.0
+margin_bottom = 60.0
+rect_scale = Vector2( 14, 14 )
+text = "STORY MODE"
+icons = false
+
+[node name="Control" parent="Categories" instance=ExtResource( 9 )]
+margin_left = 300.0
+margin_top = 60.0
+margin_right = 300.0
+margin_bottom = 60.0
+rect_scale = Vector2( 14, 14 )
+text = "SUPPLIES"
+icons = false
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( -310.992, 12.259 )
+scale = Vector2( 4.643, 4.831 )
+frames = SubResource( 1 )
+animation = "unselected"
+
+[node name="SideBar" type="TextureRect" parent="."]
+visible = false
+margin_left = -66.0
+margin_top = -192.0
+margin_right = -61.0
+margin_bottom = -111.0
+rect_scale = Vector2( 5, 5 )
+texture = ExtResource( 8 )
+
+[node name="Indicator" type="TextureRect" parent="."]
+visible = false
+margin_left = -59.0
+margin_top = -187.0
+margin_right = -58.0
+margin_bottom = -186.0
+rect_scale = Vector2( 5, 395 )
+rect_pivot_offset = Vector2( 0.5, 0 )
+texture = ExtResource( 7 )

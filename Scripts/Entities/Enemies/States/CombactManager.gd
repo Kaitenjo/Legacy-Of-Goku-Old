@@ -1,0 +1,15 @@
+extends EnemyStateManager
+
+func init(enemy: BaseEnemy) -> void:
+	states = {
+		CombactState.State.Idle: $Idle,
+		CombactState.State.Walk: $Walk,
+		CombactState.State.BaseAttack: $BaseAttack,
+		CombactState.State.Hit: $Hit,
+		CombactState.State.HitRay: $HitRay,
+		CombactState.State.HitWall: $HitWall,
+		CombactState.State.Dead: $Dead,
+	}
+	set_enemy(enemy)
+
+	

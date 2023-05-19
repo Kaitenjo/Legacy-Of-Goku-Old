@@ -1,0 +1,90 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/Throne.png" type="Texture" id=1]
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/ThroneRoomBounds.png" type="Texture" id=2]
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/ThroneRoom.png" type="Texture" id=3]
+[ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scripts/Entities/Maps/Kami'sLookout/ThroneRoom.gd" type="Script" id=5]
+[ext_resource path="res://New Tileset.tres" type="TileSet" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 14.8793, 10 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 15.8027, 8.65021 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 20.9295, 10.2072 )
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 5 )
+
+[node name="ThroneRoom" type="Sprite" parent="."]
+position = Vector2( 0, -4.975 )
+texture = ExtResource( 3 )
+
+[node name="ThroneRoomBounds" type="Sprite" parent="."]
+z_index = 1
+texture = ExtResource( 2 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 60, 60 )
+collision_layer = 0
+format = 1
+tile_data = PoolIntArray( -262151, 445, 0, -262150, 445, 0, -262149, 445, 0, -262148, 445, 0, -262147, 445, 0, -262146, 445, 0, -262145, 445, 0, -327680, 445, 0, -327679, 445, 0, -327678, 445, 0, -327677, 445, 0, -327676, 445, 0, -327675, 445, 0, -196615, 445, 0, -196614, 445, 0, -196613, 445, 0, -196612, 445, 0, -196611, 445, 0, -196610, 445, 0, -196609, 445, 0, -262144, 445, 0, -262143, 445, 0, -262142, 445, 0, -262141, 445, 0, -262140, 445, 0, -262139, 445, 0, -131079, 445, 0, -131078, 445, 0, -131077, 445, 0, -131076, 445, 0, -131075, 445, 0, -131074, 445, 0, -131073, 445, 0, -196608, 445, 0, -196607, 445, 0, -196606, 445, 0, -196605, 445, 0, -196604, 445, 0, -196603, 445, 0, -65543, 445, 0, -65542, 445, 0, -65541, 445, 0, -65540, 445, 0, -65539, 445, 0, -131070, 445, 0, -131069, 445, 0, -131068, 445, 0, -131067, 445, 0, -7, 445, 0, -6, 445, 0, -5, 445, 0, -4, 445, 0, -3, 445, 0, -65534, 445, 0, -65533, 445, 0, -65532, 445, 0, -65531, 445, 0, 65529, 445, 0, 65530, 445, 0, 65531, 445, 0, 65532, 445, 0, 65533, 445, 0, 2, 445, 0, 3, 445, 0, 4, 445, 0, 5, 445, 0, 131065, 445, 0, 131066, 445, 0, 131067, 445, 0, 131068, 445, 0, 131069, 445, 0, 65538, 445, 0, 65539, 445, 0, 65540, 445, 0, 65541, 445, 0, 196601, 445, 0, 196602, 445, 0, 196603, 445, 0, 196604, 445, 0, 196605, 445, 0, 196606, 445, 0, 196607, 445, 0, 131072, 445, 0, 131073, 445, 0, 131074, 445, 0, 131075, 445, 0, 131076, 445, 0, 131077, 445, 0, 262137, 445, 0, 262138, 445, 0, 262139, 445, 0, 262140, 445, 0, 262141, 445, 0, 262142, 445, 0, 262143, 445, 0, 196608, 445, 0, 196609, 445, 0, 196610, 445, 0, 196611, 445, 0, 196612, 445, 0, 196613, 445, 0 )
+
+[node name="YSort" parent="." instance=ExtResource( 4 )]
+
+[node name="Throne" type="StaticBody2D" parent="YSort"]
+position = Vector2( 0, -23.5 )
+collision_layer = 0
+
+[node name="Throne" type="Sprite" parent="YSort/Throne"]
+texture = ExtResource( 1 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Throne"]
+position = Vector2( 0, 13.449 )
+shape = SubResource( 1 )
+
+[node name="Bounds" type="StaticBody2D" parent="YSort"]
+collision_layer = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Bounds"]
+polygon = PoolVector2Array( 18.7019, 107.602, 18.8915, 95.5523, 28.7346, 95.7098, 51.3344, 91.3001, 66.926, 83.6618, 82.5496, 72.5215, 97.6469, 59.8079, 102.017, 43.6511, 106.917, 24.4483, 107.117, 9.24932, 107.117, -0.0714397, 156.556, -0.126518, 157.342, 145.981, -0.288605, 145.072, -0.122658, 107.514 )
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="YSort/Bounds"]
+scale = Vector2( 1, -1 )
+polygon = PoolVector2Array( 18.7019, 107.602, 18.8915, 95.5523, 28.7346, 95.7098, 51.3344, 91.3001, 66.926, 83.6618, 82.5496, 72.5215, 97.6469, 59.8079, 102.017, 43.6511, 106.917, 24.4483, 107.117, 9.24932, 107.117, -0.0714397, 156.556, -0.126518, 157.342, 145.981, -0.288605, 145.072, -0.122658, 107.514 )
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="YSort/Bounds"]
+scale = Vector2( -1, -1 )
+polygon = PoolVector2Array( 18.7019, 107.602, 18.8915, 95.5523, 28.7346, 95.7098, 51.3344, 91.3001, 66.926, 83.6618, 82.5496, 72.5215, 97.6469, 59.8079, 102.017, 43.6511, 106.917, 24.4483, 107.117, 9.24932, 107.117, -0.0714397, 156.556, -0.126518, 157.342, 145.981, -0.288605, 145.072, -0.122658, 107.514 )
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="YSort/Bounds"]
+scale = Vector2( -1, 1 )
+polygon = PoolVector2Array( 18.7019, 107.602, 18.8915, 95.5523, 28.7346, 95.7098, 51.3344, 91.3001, 66.926, 83.6618, 82.5496, 72.5215, 97.6469, 59.8079, 102.017, 43.6511, 106.917, 24.4483, 107.117, 9.24932, 107.117, -0.0714397, 156.556, -0.126518, 157.342, 145.981, -0.288605, 145.072, -0.122658, 107.514 )
+
+[node name="Gate1" type="Area2D" parent="."]
+position = Vector2( -1.4583, 95.5202 )
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate1"]
+position = Vector2( 1.24617, 1.34979 )
+shape = SubResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Gate2" type="Area2D" parent="."]
+position = Vector2( 0, -96.194 )
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate2"]
+position = Vector2( -0.114611, -3.05981 )
+shape = SubResource( 3 )
+
+[connection signal="body_entered" from="Gate1" to="." method="_on_Gate1_body_entered"]
+[connection signal="body_entered" from="Gate2" to="." method="_on_Gate2_body_entered"]

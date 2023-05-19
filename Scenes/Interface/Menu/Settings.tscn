@@ -1,0 +1,124 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Scripts/Interface/Menu/SettingsInGame.gd" type="Script" id=1]
+[ext_resource path="res://Scenes/Interface/OptionButton.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Font/Font2.tres" type="DynamicFont" id=3]
+[ext_resource path="res://Textures/Gui/Menu/Inventory.png" type="Texture" id=4]
+[ext_resource path="res://Scenes/Interface/Menu/MenuBar.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Scenes/Interface/CheckBox.tscn" type="PackedScene" id=6]
+
+[node name="Control" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Background" type="TextureRect" parent="."]
+margin_left = -620.0
+margin_top = -365.0
+margin_right = -394.0
+margin_bottom = -242.0
+rect_scale = Vector2( 5.5, 5.5 )
+texture = ExtResource( 4 )
+
+[node name="Options" type="Control" parent="."]
+
+[node name="Music" parent="Options" instance=ExtResource( 5 )]
+margin_left = -375.0
+margin_top = -140.0
+margin_right = -375.0
+margin_bottom = -140.0
+text = "MUSIC"
+
+[node name="Sfx" parent="Options" instance=ExtResource( 5 )]
+margin_left = -375.0
+margin_right = -375.0
+text = "SFX"
+
+[node name="TextSpeed" parent="Options" instance=ExtResource( 5 )]
+margin_left = -375.0
+margin_top = 140.0
+margin_right = -375.0
+margin_bottom = 140.0
+text = "TEXT SPEED"
+
+[node name="Zoom" parent="Options" instance=ExtResource( 5 )]
+margin_top = -140.0
+margin_bottom = -140.0
+text = "ZOOM CAMERA"
+
+[node name="CheckBox" parent="Options" instance=ExtResource( 6 )]
+rect_scale = Vector2( 3, 3 )
+
+[node name="Exit" parent="Options" instance=ExtResource( 2 )]
+margin_top = 140.0
+margin_bottom = 140.0
+rect_scale = Vector2( 3, 3 )
+text = "EXIT THE GAME"
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2( -200, 257.5 )
+scale = Vector2( 0.25, 0.25 )
+z_index = 2
+
+[node name="Label" type="Label" parent="Node2D"]
+anchor_left = 0.643
+anchor_top = 0.8
+anchor_right = 0.643
+anchor_bottom = 0.8
+margin_left = 850.0
+margin_right = 1748.0
+margin_bottom = 100.0
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 3 )
+text = "E  UNSELECT"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label2" type="Label" parent="Node2D"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_right = 676.0
+margin_bottom = 101.0
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 3 )
+text = "Q SELECT"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label3" type="Label" parent="Node2D"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_left = 348.0
+margin_top = -2326.0
+margin_right = 1043.0
+margin_bottom = -2225.0
+rect_scale = Vector2( 1.35, 1.35 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 3 )
+text = "OPTIONS"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}

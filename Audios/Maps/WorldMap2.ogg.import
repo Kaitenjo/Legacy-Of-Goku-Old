@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/WorldMap2.ogg-1e55b832f34400c8a3a730737c0a199b.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/WorldMap2.ogg"
+dest_files=[ "res://.import/WorldMap2.ogg-1e55b832f34400c8a3a730737c0a199b.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

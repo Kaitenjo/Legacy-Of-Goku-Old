@@ -1,0 +1,30 @@
+extends PlayerBaseState
+
+func physics_process(delta: float) -> int:
+	if player.hit:
+		return State.Hit
+		
+	if ended:
+		if get_input_vector():
+			return State.Run if Input.is_action_pressed("running") else State.Walk
+		else:
+			return State.Idle
+			
+	return State.Null
+
+func enter() -> void:
+	Events.emit_signal("check_collision", get_direction_vector())
+	var position: Vector2 = yield(Events, "checked_collision")
+	
+	if player.position != position:
+		play_animation(animations)
+		if not yield(player.wait(0.3), "completed"): return
+		
+		player.position = position
+		play_animation(animations, true)
+		player.use_energy(20)
+		
+		if not yield(player.wait(0.3), "completed"): return
+
+	ended = true
+

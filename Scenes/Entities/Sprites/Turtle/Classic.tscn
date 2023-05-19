@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Textures/Npc/Turtle/Up.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Npc/Turtle/Right.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Npc/Turtle/Down.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Npc/Turtle/RightEyesClosed.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Npc/Turtle/DownEyesClosed.png" type="Texture" id=5]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 5 ) ],
+"loop": true,
+"name": "Stand Down",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 2 ), ExtResource( 2 ), ExtResource( 2 ), ExtResource( 2 ), ExtResource( 2 ), ExtResource( 2 ), ExtResource( 2 ), ExtResource( 4 ) ],
+"loop": true,
+"name": "Stand Right",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 1 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 1.0
+} ]
+
+[node name="AnimatedSprite" type="AnimatedSprite"]
+position = Vector2( 0, 13 )
+frames = SubResource( 1 )
+animation = "Stand Down"
+frame = 4
+playing = true

@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://Font/Dialogue-Description.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Scenes/Interface/CommandLabel.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Textures/Gui/Dialogue/Narrator.png" type="Texture" id=3]
+[ext_resource path="res://Scripts/Interface/DialogueBox.gd" type="Script" id=5]
+
+[node name="NarratorDialogueBox" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.772
+anchor_right = 0.5
+anchor_bottom = 0.772
+margin_top = -0.395996
+margin_bottom = -0.395996
+rect_scale = Vector2( 1e-05, 1e-05 )
+script = ExtResource( 5 )
+
+[node name="Background" type="TextureRect" parent="."]
+margin_left = -212.5
+margin_top = -62.0
+margin_right = 212.5
+margin_bottom = 84.0
+texture = ExtResource( 3 )
+expand = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchor_left = -0.414511
+anchor_top = -0.356164
+anchor_right = 0.409019
+anchor_bottom = 0.5
+margin_left = -188.088
+margin_top = -48.012
+margin_right = 189.839
+margin_bottom = 72.548
+custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_y = 3
+custom_fonts/normal_font = ExtResource( 1 )
+bbcode_enabled = true
+visible_characters = 0
+percent_visible = 0.0
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="CommandLabel" parent="." instance=ExtResource( 2 )]
+visible = true
+margin_left = 230.0
+margin_top = 66.0
+margin_right = 230.0
+margin_bottom = 66.0
+rect_scale = Vector2( 1e-05, 1e-05 )
+rect_pivot_offset = Vector2( -18, 18.5 )

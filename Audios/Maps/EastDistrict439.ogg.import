@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/EastDistrict439.ogg-77af3d527fdccfd9a8ed6d8178591e69.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/EastDistrict439.ogg"
+dest_files=[ "res://.import/EastDistrict439.ogg-77af3d527fdccfd9a8ed6d8178591e69.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

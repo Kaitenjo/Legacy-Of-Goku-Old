@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/DoorUnlocked.wav-8755a6e890d8afd9b80a82226b6b4e4b.sample"
+
+[deps]
+
+source_file="res://Audios/Environment/DoorUnlocked.wav"
+dest_files=[ "res://.import/DoorUnlocked.wav-8755a6e890d8afd9b80a82226b6b4e4b.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

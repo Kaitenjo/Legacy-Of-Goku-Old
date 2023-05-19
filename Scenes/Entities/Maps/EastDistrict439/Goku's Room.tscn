@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=2]
+
+[ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/GokuRoom.png" type="Texture" id=2]
+[ext_resource path="res://Scripts/Entities/Maps/EastDistrict439/Goku's Room.gd" type="Script" id=3]
+[ext_resource path="res://Roba.tres" type="TileSet" id=4]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/GokuRoomBounds.png" type="Texture" id=5]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/Chair.png" type="Texture" id=6]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/TableBedroom.png" type="Texture" id=7]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/PezzoMobile1.png" type="Texture" id=8]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/PezzoMobile2.png" type="Texture" id=9]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 16.4117, 1.72703 )
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="Map" type="TileMap" parent="."]
+tile_set = ExtResource( 4 )
+collision_layer = 0
+format = 1
+tile_data = PoolIntArray( -327688, 103, 0, -327687, 103, 0, -327686, 103, 0, -327685, 103, 0, -327684, 103, 0, -327683, 103, 0, -327682, 103, 0, -327681, 103, 0, -393216, 103, 0, -393215, 103, 0, -393214, 103, 0, -393213, 103, 0, -393212, 103, 0, -393211, 103, 0, -393210, 103, 0, -393209, 103, 0, -262152, 103, 0, -262151, 103, 0, -262150, 103, 0, -262149, 103, 0, -262148, 103, 0, -262147, 103, 0, -262146, 103, 0, -262145, 103, 0, -327680, 103, 0, -327679, 103, 0, -327678, 103, 0, -327677, 103, 0, -327676, 103, 0, -327675, 103, 0, -327674, 103, 0, -327673, 103, 0, -196616, 103, 0, -196615, 103, 0, -196614, 103, 0, -196613, 103, 0, -196612, 103, 0, -196611, 103, 0, -196610, 103, 0, -196609, 103, 0, -262144, 103, 0, -262143, 103, 0, -262142, 103, 0, -262141, 103, 0, -262140, 103, 0, -262139, 103, 0, -262138, 103, 0, -262137, 103, 0, -131080, 103, 0, -131079, 103, 0, -131078, 103, 0, -131077, 103, 0, -131076, 103, 0, -196605, 1610612839, 0, -196604, 103, 0, -196603, 103, 0, -196602, 103, 0, -196601, 103, 0, -65544, 103, 0, -65543, 103, 0, -65542, 103, 0, -65541, 103, 0, -65540, 103, 0, -131069, 103, 0, -131068, 103, 0, -131067, 103, 0, -131066, 103, 0, -131065, 103, 0, -8, 103, 0, -7, 103, 0, -6, 103, 0, -5, 103, 0, -4, 103, 0, -65533, 103, 0, -65532, 103, 0, -65531, 103, 0, -65530, 103, 0, -65529, 103, 0, 65528, 103, 0, 65529, 103, 0, 65530, 103, 0, 65531, 103, 0, 65532, 103, 0, 3, 103, 0, 4, 103, 0, 5, 103, 0, 6, 103, 0, 7, 103, 0, 131064, 103, 0, 131065, 103, 0, 131066, 103, 0, 131067, 103, 0, 131068, 103, 0, 65538, 1610612839, 0, 65539, 103, 0, 65540, 103, 0, 65541, 103, 0, 65542, 103, 0, 65543, 103, 0, 196600, 103, 0, 196601, 103, 0, 196602, 103, 0, 196603, 103, 0, 196604, 103, 0, 196605, 1610612839, 0, 196606, 1610612839, 0, 131073, 1610612839, 0, 131074, 1610612839, 0, 131075, 103, 0, 131076, 103, 0, 131077, 103, 0, 131078, 103, 0, 131079, 103, 0, 262136, 103, 0, 262137, 103, 0, 262138, 103, 0, 262139, 103, 0, 262140, 103, 0, 262141, 103, 0, 262142, 103, 0, 262143, 103, 0, 196608, 103, 0, 196609, 103, 0, 196610, 103, 0, 196611, 103, 0, 196612, 103, 0, 196613, 103, 0, 196614, 103, 0, 196615, 103, 0, 327672, 103, 0, 327673, 103, 0, 327674, 103, 0, 327675, 103, 0, 327676, 103, 0, 327677, 103, 0, 327678, 103, 0, 327679, 103, 0, 262144, 103, 0, 262145, 103, 0, 262146, 103, 0, 262147, 103, 0, 262148, 103, 0, 262149, 103, 0, 262150, 103, 0, 262151, 103, 0, 393208, 103, 0, 393209, 103, 0, 393210, 103, 0, 393211, 103, 0, 393212, 103, 0, 393213, 103, 0, 393214, 103, 0, 393215, 103, 0, 327680, 103, 0, 327681, 103, 0, 327682, 103, 0, 327683, 103, 0, 327684, 103, 0, 327685, 103, 0, 327686, 103, 0, 327687, 103, 0, 458744, 103, 0, 458745, 103, 0, 458746, 103, 0, 458747, 103, 0, 458748, 103, 0, 458749, 103, 0, 458750, 103, 0, 458751, 103, 0, 393216, 103, 0, 393217, 103, 0, 393218, 103, 0, 393219, 103, 0, 393220, 103, 0, 393221, 103, 0, 393222, 103, 0, 393223, 103, 0 )
+
+[node name="GokuChichiRoom" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+
+[node name="YSort" parent="." instance=ExtResource( 1 )]
+
+[node name="Bounds" type="StaticBody2D" parent="YSort"]
+position = Vector2( 0, 163.29 )
+collision_layer = 0
+collision_mask = 5
+
+[node name="BordoStanzaGoku" type="Sprite" parent="YSort/Bounds"]
+position = Vector2( 0, -163.294 )
+z_index = 1
+texture = ExtResource( 5 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Bounds"]
+position = Vector2( 0.398582, 0.605469 )
+polygon = PoolVector2Array( -41.9757, -27.6631, -41.9487, -90.8734, -138.01, -90.8492, -137.888, -134.898, -121.73, -134.858, -121.831, -190.906, -137.902, -190.746, -137.885, -239.859, -129.896, -239.899, -129.805, -230.895, -105.751, -230.864, -105.752, -238.859, -97.7851, -238.859, -97.7581, -206.856, -38.7665, -206.861, -38.8405, -239.2, -16.8666, -239.288, -16.9371, -217.839, 13.0743, -217.826, 13.1397, -239.857, 142.101, -239.856, 142.601, -142.895, 109.601, -142.895, 110.039, -194.908, 62.0608, -194.875, 62.1194, -171.929, 46.1063, -171.902, 46.515, -96.0173, 62.0863, -95.825, 62.1131, -27.1477, -41.9479, -27.6352, -44.3611, 289.032, 510.013, 286.035, 510.013, -547.023, -514.83, -544.027, -505.84, 286.035, -44.3516, 289.053 )
+
+[node name="Chair" type="StaticBody2D" parent="YSort"]
+position = Vector2( -19.027, 87.98 )
+collision_layer = 0
+
+[node name="Sedia" type="Sprite" parent="YSort/Chair"]
+position = Vector2( 6.027, -1.482 )
+texture = ExtResource( 6 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Chair"]
+polygon = PoolVector2Array( -5.47258, -0.0361328, 16.4801, 0.177666, 16.404, 14.024, -5.329, 14.102 )
+
+[node name="Table" type="StaticBody2D" parent="YSort"]
+position = Vector2( 9.75, 92.337 )
+collision_layer = 0
+
+[node name="Tavolino" type="Sprite" parent="YSort/Table"]
+position = Vector2( 0.741, 4.157 )
+texture = ExtResource( 7 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Table"]
+polygon = PoolVector2Array( -11.2342, 0.586792, 12.7667, 0.641647, 10.681, 5.56387, 7.80272, 7.60784, 4.79933, 7.60784, 2.77116, 8.65818, 2.83015, 12.6696, -1.2993, 12.7286, -1.24031, 8.65818, -3.42302, 7.59632, -6.07766, 7.65531, -9.14525, 5.70857 )
+
+[node name="Furniture1" type="Sprite" parent="YSort"]
+position = Vector2( -129.499, -10.5 )
+texture = ExtResource( 8 )
+offset = Vector2( 0, -20 )
+
+[node name="Furniture2" type="Sprite" parent="YSort"]
+position = Vector2( 54.505, -4.496 )
+texture = ExtResource( 9 )
+offset = Vector2( 0, -4 )
+
+[node name="Gate1" type="Area2D" parent="."]
+position = Vector2( 126.392, 16.59 )
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate1"]
+shape = SubResource( 1 )
+
+[connection signal="body_entered" from="Gate1" to="." method="_on_Gate1_body_entered"]

@@ -1,0 +1,279 @@
+[gd_scene load_steps=101 format=2]
+
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/Left/1.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Right/1.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftDown/1.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Up/1.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Left/4.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Down/4.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/Left.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Down/1.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/Left/4.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/Left/3.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/Down.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/Right.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Left/2.png" type="Texture" id=13]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/Left/2.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/LeftEyesClosed.png" type="Texture" id=15]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Right/3.png" type="Texture" id=16]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftDown/3.png" type="Texture" id=17]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Up/4.png" type="Texture" id=18]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Left/3.png" type="Texture" id=19]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Left/1.png" type="Texture" id=20]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/RightDown/2.png" type="Texture" id=21]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Right/2.png" type="Texture" id=22]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Right/4.png" type="Texture" id=23]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Up/2.png" type="Texture" id=24]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Down/2.png" type="Texture" id=25]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/RIghtEyesClosed.png" type="Texture" id=26]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Right/2.png" type="Texture" id=27]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftDown/2.png" type="Texture" id=28]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Down/4.png" type="Texture" id=29]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/RightDown/1.png" type="Texture" id=30]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/RightDown/3.png" type="Texture" id=31]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Right/3.png" type="Texture" id=32]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/DownEyesClosed.png" type="Texture" id=33]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Down/3.png" type="Texture" id=34]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Up/3.png" type="Texture" id=35]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Stand/Up.png" type="Texture" id=36]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Right/4.png" type="Texture" id=37]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Walk/Left/1.png" type="Texture" id=38]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Up/3.png" type="Texture" id=39]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Left/4.png" type="Texture" id=40]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Down/2.png" type="Texture" id=41]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Up/4.png" type="Texture" id=42]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftDown/4.png" type="Texture" id=43]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Down/3.png" type="Texture" id=44]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Left/3.png" type="Texture" id=45]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Down/1/1.png" type="Texture" id=46]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Down/1/3.png" type="Texture" id=47]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Left/1/2.png" type="Texture" id=48]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Down/1/4.png" type="Texture" id=49]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Down/1/2.png" type="Texture" id=50]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Right/1/3.png" type="Texture" id=51]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Left/1/4.png" type="Texture" id=52]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Up/1/2.png" type="Texture" id=53]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Up/1/3.png" type="Texture" id=54]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Left/1/1.png" type="Texture" id=55]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Right/1/2.png" type="Texture" id=56]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Up/1/1.png" type="Texture" id=57]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Up/1/4.png" type="Texture" id=58]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Left/1/3.png" type="Texture" id=59]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Right/1/4.png" type="Texture" id=60]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/BaseAttack/Right/1/1.png" type="Texture" id=61]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/RightDown/4.png" type="Texture" id=62]
+[ext_resource path="res://Textures/Raditz/Movement/MapTransition/Left/3.png" type="Texture" id=63]
+[ext_resource path="res://Textures/Raditz/Movement/MapTransition/Left/1.png" type="Texture" id=64]
+[ext_resource path="res://Textures/Raditz/Movement/MapTransition/Left/2.png" type="Texture" id=65]
+[ext_resource path="res://Textures/Raditz/Movement/MapTransition/Left/4.png" type="Texture" id=66]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Up/2.png" type="Texture" id=67]
+[ext_resource path="res://Textures/Enemies/Raditz/Attack/KiBlast/Up/1.png" type="Texture" id=68]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/1.png" type="Texture" id=69]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/2.png" type="Texture" id=70]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/3.png" type="Texture" id=71]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/4.png" type="Texture" id=72]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/5.png" type="Texture" id=73]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/6.png" type="Texture" id=74]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Down/7.png" type="Texture" id=75]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/2.png" type="Texture" id=76]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/7.png" type="Texture" id=78]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/3.png" type="Texture" id=80]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/5.png" type="Texture" id=81]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/2.png" type="Texture" id=82]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/7.png" type="Texture" id=83]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/5.png" type="Texture" id=84]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/3.png" type="Texture" id=86]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/6.png" type="Texture" id=87]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/5.png" type="Texture" id=88]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/2.png" type="Texture" id=89]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/6.png" type="Texture" id=90]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/4.png" type="Texture" id=91]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Up/6.png" type="Texture" id=92]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/4.png" type="Texture" id=93]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/3.png" type="Texture" id=94]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Left/4.png" type="Texture" id=95]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Hit/Right/7.png" type="Texture" id=96]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftUp/3.png" type="Texture" id=97]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftUp/4.png" type="Texture" id=98]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftUp/1.png" type="Texture" id=99]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Fly/LeftUp/2.png" type="Texture" id=100]
+[ext_resource path="res://Textures/Characters/Goku/Classic/Movement/Teleport/Right/2.png" type="Texture" id=101]
+[ext_resource path="res://Textures/Enemies/Raditz/Movement/Teleport/Left/1.png" type="Texture" id=102]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 32 ) ],
+"loop": false,
+"name": "Ki Blast 3 Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 42 ) ],
+"loop": false,
+"name": "Ki Blast 2 Up",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 61 ), ExtResource( 56 ), ExtResource( 51 ), ExtResource( 60 ) ],
+"loop": false,
+"name": "Attack 1 Right",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 57 ), ExtResource( 53 ), ExtResource( 54 ), ExtResource( 58 ) ],
+"loop": false,
+"name": "Attack 1 Up",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 41 ), ExtResource( 44 ) ],
+"loop": false,
+"name": "Ki Blast 1 Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 12 ), ExtResource( 12 ), ExtResource( 12 ), ExtResource( 12 ), ExtResource( 12 ), ExtResource( 12 ), ExtResource( 12 ), ExtResource( 26 ) ],
+"loop": true,
+"name": "Stand Right",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 69 ), ExtResource( 70 ), ExtResource( 71 ), ExtResource( 72 ), ExtResource( 73 ), ExtResource( 74 ), ExtResource( 75 ), ExtResource( 75 ) ],
+"loop": false,
+"name": "Hit Down",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 34 ), ExtResource( 6 ), ExtResource( 8 ), ExtResource( 25 ) ],
+"loop": true,
+"name": "Walk Down",
+"speed": 6.0
+}, {
+"frames": [ ExtResource( 37 ) ],
+"loop": false,
+"name": "Ki Blast 2 Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 27 ), ExtResource( 32 ) ],
+"loop": false,
+"name": "Ki Blast 1 Right",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 7 ), ExtResource( 7 ), ExtResource( 7 ), ExtResource( 7 ), ExtResource( 7 ), ExtResource( 7 ), ExtResource( 7 ), ExtResource( 15 ) ],
+"loop": true,
+"name": "Stand Left",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 36 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 29 ) ],
+"loop": false,
+"name": "Ki Blast 2 Down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 55 ), ExtResource( 48 ), ExtResource( 59 ), ExtResource( 52 ) ],
+"loop": false,
+"name": "Attack 1 Left",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 39 ) ],
+"loop": false,
+"name": "Ki Blast 3 Up",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 38 ), ExtResource( 13 ), ExtResource( 19 ), ExtResource( 5 ) ],
+"loop": true,
+"name": "Walk Left",
+"speed": 6.0
+}, {
+"frames": [ ExtResource( 76 ), ExtResource( 94 ), ExtResource( 95 ), ExtResource( 81 ), ExtResource( 90 ), ExtResource( 83 ), ExtResource( 83 ) ],
+"loop": false,
+"name": "Hit Left",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 44 ) ],
+"loop": false,
+"name": "Ki Blast 3 Down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 24 ), ExtResource( 35 ), ExtResource( 18 ) ],
+"loop": true,
+"name": "Walk Up",
+"speed": 6.0
+}, {
+"frames": [ ExtResource( 46 ), ExtResource( 50 ), ExtResource( 47 ), ExtResource( 49 ) ],
+"loop": false,
+"name": "Attack 1 Down",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 68 ), ExtResource( 67 ) ],
+"loop": false,
+"name": "Ki Blast 1 Up",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 89 ), ExtResource( 86 ), ExtResource( 93 ), ExtResource( 84 ), ExtResource( 87 ), ExtResource( 96 ), ExtResource( 96 ) ],
+"loop": false,
+"name": "Hit Right",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 2 ), ExtResource( 22 ), ExtResource( 16 ), ExtResource( 23 ) ],
+"loop": true,
+"name": "Walk Right",
+"speed": 7.5
+}, {
+"frames": [ ExtResource( 82 ), ExtResource( 80 ), ExtResource( 91 ), ExtResource( 88 ), ExtResource( 92 ), ExtResource( 78 ), ExtResource( 78 ) ],
+"loop": false,
+"name": "Hit Up",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 33 ) ],
+"loop": true,
+"name": "Stand Down",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 20 ), ExtResource( 45 ) ],
+"loop": false,
+"name": "Ki Blast 1 Left",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 40 ) ],
+"loop": false,
+"name": "Ki Blast 2 Left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 55 ), ExtResource( 101 ), ExtResource( 102 ) ],
+"loop": false,
+"name": "Short Teleport Left",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 45 ) ],
+"loop": false,
+"name": "Ki Blast 3 Left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 99 ), ExtResource( 100 ), ExtResource( 97 ), ExtResource( 98 ) ],
+"loop": true,
+"name": "Fly Left Up",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 64 ), ExtResource( 65 ), ExtResource( 63 ), ExtResource( 66 ), ExtResource( 63 ), ExtResource( 66 ), ExtResource( 63 ), ExtResource( 66 ) ],
+"loop": false,
+"name": "Enter Map Left",
+"speed": 8.0
+}, {
+"frames": [ ExtResource( 3 ), ExtResource( 28 ), ExtResource( 17 ), ExtResource( 43 ) ],
+"loop": true,
+"name": "Fly Left Down",
+"speed": 10.0
+}, {
+"frames": [ ExtResource( 1 ), ExtResource( 14 ), ExtResource( 10 ), ExtResource( 9 ) ],
+"loop": true,
+"name": "Fly Left",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 30 ), ExtResource( 21 ), ExtResource( 31 ), ExtResource( 62 ) ],
+"loop": true,
+"name": "Fly Right Down",
+"speed": 10.0
+} ]
+
+[node name="Sprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Stand Down"
+offset = Vector2( 0, 1 )

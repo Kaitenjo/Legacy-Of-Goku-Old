@@ -1,0 +1,59 @@
+[gd_scene load_steps=19 format=2]
+
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Up/3.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Down/4.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Right/3.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Right/4.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Stand/Up.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Down/1.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Right/2.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Up/1.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Up/4.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Stand/DownEyesClosed.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Stand/Right.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Stand/RightEyesClosed.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Down/2.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Right/1.png" type="Texture" id=17]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Down/3.png" type="Texture" id=18]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Stand/Down.png" type="Texture" id=19]
+[ext_resource path="res://Textures/Npc/GohanRaditzSaga/Walk/Up/2.png" type="Texture" id=20]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 6 ), ExtResource( 14 ), ExtResource( 18 ), ExtResource( 2 ) ],
+"loop": true,
+"name": "Walk Down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 17 ), ExtResource( 7 ), ExtResource( 3 ), ExtResource( 4 ) ],
+"loop": true,
+"name": "Walk Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 11 ), ExtResource( 12 ) ],
+"loop": true,
+"name": "Stand Right",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 19 ), ExtResource( 19 ), ExtResource( 19 ), ExtResource( 19 ), ExtResource( 19 ), ExtResource( 19 ), ExtResource( 19 ), ExtResource( 10 ) ],
+"loop": true,
+"name": "Stand Down",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 8 ), ExtResource( 20 ), ExtResource( 1 ), ExtResource( 9 ) ],
+"loop": true,
+"name": "Walk Up",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 5 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 0.0
+} ]
+
+[node name="AnimatedSprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Stand Down"
+frame = 1
+playing = true
+offset = Vector2( 0, 6 )

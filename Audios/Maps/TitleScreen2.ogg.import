@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/TitleScreen2.ogg-3aae693746b1357c79b8345c47496094.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/TitleScreen2.ogg"
+dest_files=[ "res://.import/TitleScreen2.ogg-3aae693746b1357c79b8345c47496094.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

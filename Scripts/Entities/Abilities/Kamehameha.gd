@@ -1,0 +1,123 @@
+extends Node2D
+
+class_name Kamehameha
+
+var last_position: Vector2
+var enemies_hit: int = 0
+var run_out_of_energy: bool = false
+
+var vector: Vector2
+var length: float = 1
+var increase_length: Vector2
+const INCREASE: int = 250
+var ended: bool = false
+var hitting: bool = false
+var colliding: bool = false
+
+var cooldown_explosion: bool = true
+var random: RandomNumberGenerator = RandomNumberGenerator.new()
+
+func init(caster: KinematicBody2D,  attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
+	Events.connect("stop_long_attack", self, "run_out_of_energy") 
+	var positions: Array = [Vector2(-30, 4),  Vector2(29.5, 4), Vector2(-1, -27.5), Vector2(-0.5, 31), 
+	[Vector2(-25, -13), Vector2(-15, -23)], [Vector2(25, -13), Vector2(15, -23)],
+	[Vector2(-22, 22), Vector2(-16, 25)],[Vector2(22, 22), Vector2(16, 25)]]
+	
+	vector = Direction.get_vector(attack_direction) * INCREASE
+	rotation_degrees = Direction.get_degrees(attack_direction)
+	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, null, 0.1, "Ray")
+	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, null, 0.1, "Ray")
+	play_sound()
+	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if character_direction in [0, 1] else 1]
+
+func play_sound() -> void:
+	yield(Utility.pause(0), "completed")
+	AudioManager.play_combact_sound("KamehamehaFire")
+	yield(Utility.pause(2.44), "completed")
+	AudioManager.play_combact_sound("KamehamehaLoop")
+
+func _physics_process(delta: float) -> void:
+	if not ended:
+		if Input.is_action_pressed("kamehameha") and not run_out_of_energy:
+			last_position = $Body.position
+			increase_length = vector * delta
+					
+			if not colliding:
+				length += get_increase()
+				$Body/Body.region_rect = Rect2(0, 0, length, 6)
+				$Body/BodyArea.scale.x += get_increase()
+				$Body/BodyArea.position.x = 8 + $Body/BodyArea.scale.x/2
+						
+			if not colliding and $Body.move_and_collide(increase_length):
+				colliding = true
+				$Body/Collision.disabled = true
+				$Body.position = last_position
+				cooldown_explosion = true
+		else:
+			stop()
+			Events.emit_signal("enable_player")
+	else:
+		increase_length = vector * delta
+		length -= get_increase()
+		$Body/Body.region_rect = Rect2(0, 0, length, 6)
+		$Body/BodyArea.scale.x -= get_increase()
+		$Body/BodyArea.position.x = 8 + $Body/BodyArea.scale.x/2
+				
+		if length < get_increase():
+			AudioManager.stop_combact_sound("KamehamehaFire")
+			AudioManager.stop_combact_sound("KamehamehaLoop")
+			$Body/Head.visible = false
+			queue_free()
+
+	if hitting or colliding:
+		collided_kamehameha()
+			
+func _on_HeadArea_area_entered(_area: Area2D) -> void:
+	enemies_hit += 1
+	if not hitting:
+		hitting = true
+		vector /= 10
+
+func _on_HeadArea_area_exited(_area: Area2D) -> void:
+	enemies_hit -= 1
+	
+	if !enemies_hit:
+		hitting = false
+		
+		for child in get_children():
+			if child.is_in_group("Explosion"):
+				child.queue_free()
+				
+		vector *= 10
+		
+func collided_kamehameha() -> void:
+	$Body/Head.play("Hit")
+	
+	if cooldown_explosion:
+		$CooldownExplosion.start()
+		cooldown_explosion = false
+		random.randomize()
+		Events.emit_signal("show_explosion", $Body/Head.global_position  + Vector2(random.randf_range(-15, 15), random.randf_range(-15, 15)))
+
+func get_increase() -> float:
+	if increase_length.x and increase_length.y: return abs(increase_length.x * sqrt(2))
+	return abs(increase_length.x if increase_length.x else increase_length.y)
+	
+func update_knockback():
+	$Body/HeadArea.update_knockback(0)
+
+func stop():
+	ended = true
+	if hitting:
+		vector *= 10
+		hitting = false
+	if self.has_node("Tail"): $Tail.queue_free()
+	Events.emit_signal("stop_use_energy")
+	update_knockback()
+			
+func _on_CooldownExplosion_timeout() -> void:
+	cooldown_explosion = true
+
+func run_out_of_energy() -> void:
+	run_out_of_energy = true
+

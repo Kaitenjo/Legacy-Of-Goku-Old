@@ -1,0 +1,147 @@
+[gd_scene load_steps=19 format=2]
+
+[ext_resource path="res://Scripts/Entities/Player/States/StateManager.gd" type="Script" id=1]
+[ext_resource path="res://Scripts/Entities/Player/BasePlayer.gd" type="Script" id=2]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Idle.gd" type="Script" id=3]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Walk.gd" type="Script" id=4]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/ChangeMap.gd" type="Script" id=5]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Run.gd" type="Script" id=6]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/HitWall.gd" type="Script" id=7]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/BaseAttack.gd" type="Script" id=9]
+[ext_resource path="res://Scenes/Entities/Abilities/Punch.tscn" type="PackedScene" id=10]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/KiBlast.gd" type="Script" id=11]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/FastAttack.gd" type="Script" id=13]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Teleport.gd" type="Script" id=14]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Hit.gd" type="Script" id=15]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Dead.gd" type="Script" id=17]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 3.9, 1 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 7.534, 12 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 6.48191, 2.28551 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 525, 300 )
+
+[node name="Player" type="KinematicBody2D"]
+collision_layer = 257
+collision_mask = 2
+script = ExtResource( 2 )
+
+[node name="StateManager" type="Node" parent="."]
+script = ExtResource( 1 )
+
+[node name="Idle" type="Node" parent="StateManager"]
+script = ExtResource( 3 )
+animations = [ "Stand" ]
+
+[node name="Walk" type="Node" parent="StateManager"]
+script = ExtResource( 4 )
+animations = [ "Walk" ]
+
+[node name="ChangeMap" type="Node" parent="StateManager"]
+script = ExtResource( 5 )
+animations = [ "Walk" ]
+
+[node name="Run" type="Node" parent="StateManager"]
+script = ExtResource( 6 )
+animations = [ "Run" ]
+
+[node name="BaseAttack" type="Node" parent="StateManager"]
+script = ExtResource( 9 )
+animations = [ "Attack 1", "Attack 2" ]
+
+[node name="FastAttack" type="Node" parent="StateManager"]
+script = ExtResource( 13 )
+animations = [ "Attack 1", "Attack 2" ]
+
+[node name="KiBlast" type="Node" parent="StateManager"]
+script = ExtResource( 11 )
+animations = [ "Ki Blast 1", "Ki Blast 2", "Ki Blast 3" ]
+
+[node name="Teleport" type="Node" parent="StateManager"]
+script = ExtResource( 14 )
+animations = [ "Short Teleport" ]
+
+[node name="Hit" type="Node" parent="StateManager"]
+script = ExtResource( 15 )
+animations = [ "Hit" ]
+
+[node name="HitWall" type="Node" parent="StateManager"]
+script = ExtResource( 7 )
+animations = [ "Hit Wall" ]
+
+[node name="Dead" type="Node" parent="StateManager"]
+script = ExtResource( 17 )
+animations = [ "Death" ]
+
+[node name="BaseAttack" parent="." instance=ExtResource( 10 )]
+collision_mask = 48
+
+[node name="HitWall" type="Area2D" parent="."]
+position = Vector2( 0, 16 )
+z_index = 2
+collision_mask = 0
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="CollisionShape" type="CollisionShape2D" parent="HitWall"]
+shape = SubResource( 1 )
+disabled = true
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="VerticalHitBox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="HitBox" type="CollisionShape2D" parent="VerticalHitBox"]
+shape = SubResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="CheckHitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="HitBox" type="CollisionShape2D" parent="CheckHitBox"]
+shape = SubResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="VerticalCollision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 14.5 )
+z_index = 2
+shape = SubResource( 3 )
+
+[node name="Sight" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+position = Vector2( 0, 2 )
+shape = SubResource( 4 )
+
+[node name="Camera" type="Camera2D" parent="."]
+offset = Vector2( 0, 2 )
+current = true
+zoom = Vector2( 0.4, 0.4 )
+smoothing_enabled = true
+smoothing_speed = 5.5
+__meta__ = {
+"_edit_lock_": true
+}
+
+[connection signal="body_entered" from="HitWall" to="StateManager/Run" method="_on_HitWall_body_entered"]
+[connection signal="area_entered" from="VerticalHitBox" to="." method="_on_VerticalHitBox_area_entered"]
+[connection signal="body_entered" from="Sight" to="." method="_on_Sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_Sight_body_exited"]

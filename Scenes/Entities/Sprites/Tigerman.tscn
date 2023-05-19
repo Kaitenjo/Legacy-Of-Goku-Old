@@ -1,0 +1,118 @@
+[gd_scene load_steps=50 format=2]
+
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/7.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/4.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Right/1.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Stand/Right.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/5.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/3.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Down/1.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Up/3.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Down/4.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Up/4.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Right/4.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Right/3.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/2.png" type="Texture" id=13]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Down/3.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/4.png" type="Texture" id=15]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Down/2.png" type="Texture" id=16]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Right/1.png" type="Texture" id=17]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Down/1.png" type="Texture" id=18]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/5.png" type="Texture" id=19]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/5.png" type="Texture" id=20]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/1.png" type="Texture" id=21]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/6.png" type="Texture" id=22]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Up/2.png" type="Texture" id=23]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/1.png" type="Texture" id=24]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Up/3.png" type="Texture" id=25]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/2.png" type="Texture" id=26]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/3.png" type="Texture" id=27]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Right/4.png" type="Texture" id=28]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/2.png" type="Texture" id=29]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Up/4.png" type="Texture" id=30]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Up/2.png" type="Texture" id=31]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Stand/Down.png" type="Texture" id=32]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/1.png" type="Texture" id=33]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Down/4.png" type="Texture" id=34]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/4.png" type="Texture" id=35]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Right/6.png" type="Texture" id=36]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Right/3.png" type="Texture" id=37]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/7.png" type="Texture" id=38]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Down/2.png" type="Texture" id=39]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Up/3.png" type="Texture" id=40]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Right/2.png" type="Texture" id=41]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Stand/Up.png" type="Texture" id=42]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Down/3.png" type="Texture" id=43]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/7.png" type="Texture" id=44]
+[ext_resource path="res://Textures/Enemies/TigerMan/Attacco/Up/1.png" type="Texture" id=45]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Up/1.png" type="Texture" id=46]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Hit/Down/6.png" type="Texture" id=47]
+[ext_resource path="res://Textures/Enemies/TigerMan/Movimento/Walk/Right/2.png" type="Texture" id=48]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 18 ), ExtResource( 39 ), ExtResource( 43 ), ExtResource( 34 ), ExtResource( 34 ) ],
+"loop": false,
+"name": "Attack Down",
+"speed": 20.0
+}, {
+"frames": [ ExtResource( 17 ), ExtResource( 41 ), ExtResource( 12 ), ExtResource( 28 ), ExtResource( 28 ) ],
+"loop": false,
+"name": "Attack Right",
+"speed": 20.0
+}, {
+"frames": [ ExtResource( 45 ), ExtResource( 31 ), ExtResource( 25 ), ExtResource( 30 ), ExtResource( 30 ) ],
+"loop": false,
+"name": "Attack Up",
+"speed": 20.0
+}, {
+"frames": [ ExtResource( 21 ), ExtResource( 26 ), ExtResource( 27 ), ExtResource( 15 ), ExtResource( 20 ), ExtResource( 47 ), ExtResource( 44 ) ],
+"loop": false,
+"name": "Hit Down",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 33 ), ExtResource( 29 ), ExtResource( 6 ), ExtResource( 35 ), ExtResource( 5 ), ExtResource( 36 ), ExtResource( 1 ) ],
+"loop": false,
+"name": "Hit Right",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 24 ), ExtResource( 13 ), ExtResource( 40 ), ExtResource( 2 ), ExtResource( 19 ), ExtResource( 22 ), ExtResource( 38 ) ],
+"loop": false,
+"name": "Hit Up",
+"speed": 13.0
+}, {
+"frames": [ ExtResource( 32 ) ],
+"loop": false,
+"name": "Stand Down",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 4 ) ],
+"loop": false,
+"name": "Stand Right",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 42 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 7 ), ExtResource( 16 ), ExtResource( 14 ), ExtResource( 9 ) ],
+"loop": true,
+"name": "Walk Down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 3 ), ExtResource( 48 ), ExtResource( 37 ), ExtResource( 11 ) ],
+"loop": true,
+"name": "Walk Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 46 ), ExtResource( 23 ), ExtResource( 8 ), ExtResource( 10 ) ],
+"loop": true,
+"name": "Walk Up",
+"speed": 5.0
+} ]
+
+[node name="Sprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Stand Down"
+offset = Vector2( -0.5, 0 )

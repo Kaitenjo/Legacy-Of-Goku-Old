@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/OpenDoor.wav-b1b73fa4c6126caa673d418ba20a8cb7.sample"
+
+[deps]
+
+source_file="res://Audios/Environment/OpenDoor.wav"
+dest_files=[ "res://.import/OpenDoor.wav-b1b73fa4c6126caa673d418ba20a8cb7.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Scripts/Interface/BaseLabel.gd" type="Script" id=1]
+[ext_resource path="res://Font/Font2.tres" type="DynamicFont" id=2]
+
+[node name="Control" type="Control"]
+margin_bottom = 115.0
+rect_scale = Vector2( 0.175, 0.175 )
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Label" type="RichTextLabel" parent="."]
+margin_bottom = 125.0
+custom_colors/default_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 0
+custom_constants/shadow_offset_y = 17
+custom_constants/line_separation = 30
+custom_fonts/normal_font = ExtResource( 2 )
+bbcode_enabled = true
+scroll_active = false

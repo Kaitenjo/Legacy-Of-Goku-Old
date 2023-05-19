@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Font/Font4.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Font/Font3.tres" type="DynamicFont" id=3]
+[ext_resource path="res://Scripts/Interface/DamageLabel.gd" type="Script" id=4]
+
+[node name="DamageLabel" type="Node2D"]
+position = Vector2( 0, -25 )
+scale = Vector2( 0.5, 0.5 )
+z_index = 10
+script = ExtResource( 4 )
+
+[node name="Control" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+
+[node name="Label" type="RichTextLabel" parent="Control"]
+modulate = Color( 0, 0, 0, 1 )
+margin_right = 72.0
+margin_bottom = 20.0
+custom_fonts/normal_font = ExtResource( 3 )
+bbcode_enabled = true
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Control" type="Control" parent="Node2D"]
+margin_right = 40.0
+margin_bottom = 16.0
+
+[node name="Label" type="RichTextLabel" parent="Node2D/Control"]
+modulate = Color( 1, 0, 0, 1 )
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 74.0
+margin_bottom = 16.0
+custom_fonts/normal_font = ExtResource( 2 )
+bbcode_enabled = true

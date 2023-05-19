@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/BadGuys.ogg-ee9d4c1138d1fde2108942614a2960ab.oggstr"
+
+[deps]
+
+source_file="res://Audios/Maps/BadGuys.ogg"
+dest_files=[ "res://.import/BadGuys.ogg-ee9d4c1138d1fde2108942614a2960ab.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

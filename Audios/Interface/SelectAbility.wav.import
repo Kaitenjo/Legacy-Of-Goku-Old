@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/SelectAbility.wav-f68e8bc021006a19d422266faf91d16c.sample"
+
+[deps]
+
+source_file="res://Audios/Interface/SelectAbility.wav"
+dest_files=[ "res://.import/SelectAbility.wav-f68e8bc021006a19d422266faf91d16c.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0
