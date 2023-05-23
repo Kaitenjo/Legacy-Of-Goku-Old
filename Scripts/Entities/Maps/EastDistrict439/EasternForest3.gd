@@ -82,9 +82,9 @@ func gohan_attacked_cutscene() -> void:
 				}
 			}
 		})
-	$Camera.queue_free()
-	$YSort/Goku.queue_free()
-	$YSort/TRex.queue_free()
+		
+	for node in [$Camera, $YSort/Goku, $YSort/TRex]:
+		node.queue_free()
 
 func bossfight(boss_data: EnemyData) -> void:
 	yield(Utility.pause(0), "completed")

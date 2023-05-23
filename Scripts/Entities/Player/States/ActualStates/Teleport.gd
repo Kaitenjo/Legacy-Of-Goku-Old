@@ -22,7 +22,7 @@ func enter() -> void:
 		
 		player.position = position
 		play_animation(animations, true)
-		player.use_energy(20)
+		player.base_use_energy(20)
 		
 		if not yield(player.wait(0.3), "completed"): return
 

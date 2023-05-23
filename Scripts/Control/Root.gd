@@ -282,17 +282,17 @@ func load_character(character: String, first_load: bool = false) -> void:
 
 func game_over() -> void:
 	AudioManager.play_music("Death")
-	yield(Utility.pause(2), "completed")
+	yield(Utility.pause(1.5), "completed")
 	yield($Gui.fade_transition(), "completed")
 	$Gui.move_up()
 	ysort.remove_child(player)
 	set_area("Other World")
 	set_map("North Kai's Planet")
-	yield(Utility.pause(1), "completed")
 	player.position = Vector2(-72, 20)
 	ysort.add_child(player)
 	player.sprite.flip_h = false
 	player.sprite.play("Halo")
+	yield(Utility.pause(1.5), "completed")
 	yield($Gui.show_transition(), "completed")
 	Events.emit_signal("open_interface", "GameOver", [])
 	

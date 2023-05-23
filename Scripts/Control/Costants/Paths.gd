@@ -8,7 +8,6 @@ const LOCAL_MAPS: String = "user://local/maps/"
 const LOCAL_CHARACTERS: String = "user://local/characters/"
 const SAVE: String = "user://save.save"
 const CHARACTERS_UNLOCKED: String = "unlocked.save"
-const UPDATE_VERSION: String = "user://updatesVersion.save"
 const SETTINGS: String = "user://settings.cfg"
 const UPDATE: String = "user://Updates.txt"
 #END REGION FILES

@@ -3,20 +3,21 @@ class_name Info
 
 static func get_new_game_data() ->  Dictionary:
 	return {
-	"Tutorial": {
-		"Start": true,
-		"CheckPoint": true,
-		"MapAccessPoint": true,
-	},
-	"Character": "Goku",
-	"Map" : "East District 439",
-	"Area": "East District 439",
-	"X": 0,
-	"Y": 0,
-	"Inventory": {
-		"Equipment": {}, 
-		"Keys": {},
-		"Consumable": {}}
+		"Tutorial": {
+			"Start": true,
+			"CheckPoint": true,
+			"MapAccessPoint": true,
+		},
+		"Character": "Goku",
+		"Map" : "East District 439",
+		"Area": "East District 439",
+		"X": 0,
+		"Y": 0,
+		"Inventory": {
+			"Equipment": {}, 
+			"Keys": {},
+			"Consumable": {}
+		}
 	}
 
 #region maps

@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=2]
 
-[ext_resource path="res://Textures/SpecificAreas/OtherWorld/Car.png" type="Texture" id=1]
+[ext_resource path="res://Textures/SpecificAreas/OtherWorld/car.png" type="Texture" id=1]
 [ext_resource path="res://Textures/SpecificAreas/OtherWorld/Garage.png" type="Texture" id=2]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/Well.png" type="Texture" id=3]
 [ext_resource path="res://Textures/SpecificAreas/OtherWorld/Bench.png" type="Texture" id=4]

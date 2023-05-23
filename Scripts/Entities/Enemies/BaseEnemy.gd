@@ -1,5 +1,4 @@
 extends BaseEntity
-
 class_name BaseEnemy
 
 const LAYER: int = 2 #set_collision_mask 0 BASED
@@ -32,6 +31,7 @@ func _ready():
 	if is_boss:
 		change_state_machine(1)
 		player = get_parent().get_node("Player")
+		enable()
 		disable()
 		yield(Utility.pause(0.5), "completed")
 		enable()

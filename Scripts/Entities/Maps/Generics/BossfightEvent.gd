@@ -1,11 +1,8 @@
 extends BaseEvent
-
 class_name BossfightEvent
 
 var boss_data: EnemyData
 var post_boss_function: Object
-
-signal post_boss_exec
 
 func _init(function: Object, boss_name: String, position: Vector2, direction: int, velocity: int, post_function: Object, left_animation = false).(function) -> void:
 	boss_data = EnemyData.new(boss_name, position, velocity, [], direction, left_animation, true)

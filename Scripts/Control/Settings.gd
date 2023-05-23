@@ -12,7 +12,8 @@ const settings: Dictionary = {
 	},
 	"text_speed": 4,
 	"zoom_camera": 8,
-	"ux": false
+	"ux": false,
+	"version": 0
 }
 
 func _ready() -> void:

@@ -285,7 +285,7 @@ Signals="*res://Scripts/Control/Costants/Signals.gd"
 Utility="*res://Scripts/Control/Utility.gd"
 Settings="*res://Scripts/Control/Settings.gd"
 AudioManager="*res://Scenes/Control/AudioManager.tscn"
-UpdateManager="res://Scripts/Control/UpdateManager.gd"
+UpdateManager="*res://Scripts/Control/UpdateManager.gd"
 
 [display]
 

@@ -30,7 +30,7 @@ func physics_process(delta: float) -> int:
 	return State.Null
 	
 func enter():
-	player.use_energy(2)
+	player.base_use_energy(2)
 	var direction: int = Direction.Directions.NONE
 	
 	direction = set_ki_blast_direction(direction)

@@ -19,7 +19,7 @@ func physics_process(delta: float) -> int:
 	return State.Null
 	
 func specific_enter() -> void:
-	player.use_energy(10)
+	player.base_use_energy(10)
 	vector_direction = get_direction_vector()
 	player.enable_base_attack()
 	

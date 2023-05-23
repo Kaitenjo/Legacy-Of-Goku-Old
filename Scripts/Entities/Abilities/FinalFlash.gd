@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		reduce(delta)
 
 func set_max_length(max_length: Vector2) -> void:
-	self.max_length = max_length + Vector2(20, 0)
+	self.max_length = max_length
 	
 func reduce(delta: float) -> void:
 	set_physics_process(false)
@@ -60,8 +60,7 @@ func set_next_frame(path: String, y: int, offset_y: int) -> void:
 	$Body.offset = Vector2(-0.5, offset_y)
 	
 func get_increase() -> float:
-	if max_length.x and max_length.y: return abs(max_length.x * sqrt(2))
-	return abs(max_length.x if max_length.x else max_length.y)
+	return (abs(max_length.x * sqrt(2)) if max_length.x and max_length.y else abs(max_length.x if max_length.x else max_length.y)) + 20
 	
 func stop():
 	ended = true

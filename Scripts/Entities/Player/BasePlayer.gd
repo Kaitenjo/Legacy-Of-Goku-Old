@@ -9,6 +9,7 @@ var hit_wall_positions: Dictionary = {
 	Direction.Directions.UP: Vector2(0, 13),
 	Direction.Directions.DOWN: Vector2(0, 16)
 }
+var long_attack_running: bool = false
 var is_rigenerating: bool = false
 var state_unchanged: bool = true
 var direction8: int 
@@ -152,22 +153,22 @@ func energy_regeneration():
 		return
 		
 	is_rigenerating = true
-	var recharge_energy: int = ceil(stats["Max Energy"]/20)
+	var recharge_energy: int = ceil(stats.get("Max Energy")/20)
 	
-	while stats["Actual Energy"] + recharge_energy <= stats["Max Energy"]:
+	while stats.get("Actual Energy") + recharge_energy <= stats.get("Max Energy"):
 		yield(Utility.pause(5), "completed")
 		stats["Actual Energy"] += recharge_energy
-		Events.emit_signal("update_energy", stats["Actual Energy"])
+		Events.emit_signal("update_energy", stats.get("Actual Energy"))
 		
 	stats["Actual Energy"] = stats["Max Energy"]
-	Events.emit_signal("update_energy", stats["Actual Energy"])
+	Events.emit_signal("update_energy", stats.get("Actual Energy"))
 	is_rigenerating = false
 	
 func set_damage(area: AttackArea) -> void:
-	var damage: int = ceil(2 * pow(area.damage, 2) / (area.damage + stats["Endurance"])) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
+	var damage: int = ceil(2 * pow(area.damage, 2) / (area.damage + stats.get("Endurance"))) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
 	damage = 1 if damage < 1 else damage
 	
-	if stats["Actual Health"] - damage > 0:
+	if stats.get("Actual Health") - damage > 0:
 		stats["Actual Health"] -= damage
 		Events.emit_signal("show_damage_label", self.position, damage)
 	else:
@@ -175,44 +176,50 @@ func set_damage(area: AttackArea) -> void:
 			
 	Events.emit_signal("update_health", stats["Actual Health"])
 
-func use_energy(val: int) -> void:
-	stats["Actual Energy"] = stats["Actual Energy"] - val if stats["Actual Energy"] - val >= 0 else 0
-	Events.emit_signal("update_energy", stats["Actual Energy"])
+func base_use_energy(val: int) -> void:
+	use_energy(val)
 	energy_regeneration()
-		
-var long_attack_running: bool = false
-
+	
+func ray_use_energy(val: int) -> void:
+	use_energy(val)
+	
+func use_energy(val: int) -> void:
+	stats["Actual Energy"] = stats.get("Actual Energy") - val if stats.get("Actual Energy") - val >= 0 else 0
+	Events.emit_signal("update_energy", stats.get("Actual Energy"))
+	
 func long_attack_use_energy() -> void:
 	long_attack_running = true
 	usage_long_energy()
-
+	
 	yield(Events, "stop_use_energy")
 	long_attack_running = false
 	
 func usage_long_energy() -> void:
 	yield(Utility.pause(0), "completed") #HANDLE ASYNCRONYSM
 	while long_attack_running:
-		use_energy(1)
-		if stats["Actual Energy"] == 0:
+		ray_use_energy(0)
+		if not stats.get("Actual Energy"):
 			Events.emit_signal("stop_long_attack")
 		yield(Utility.pause(0.05), "completed")
 		
+	energy_regeneration()
+	
 func use_item(bonus_stats: Dictionary) -> void:
 	for string in ["Health", "Energy"]:
 		if not bonus_stats.has("Actual " + string):
 			bonus_stats["Actual " + string] = 0
 		
-		update_life_or_energy("Actual " + string, stats["Max " + string], bonus_stats["Actual " + string], "update_" + string.to_lower())
+		update_life_or_energy("Actual " + string, stats.get("Max " + string), bonus_stats.get("Actual " + string), "update_" + string.to_lower())
 		bonus_stats.erase("Actual " + string)
 
 	for key in bonus_stats.keys():
 		stats[key] += bonus_stats[key]
 			
 func grab_health_drop(percentage: int) -> void:
-	update_life_or_energy("Actual Health", stats["Max Health"], percentage, "update_health", true)
+	update_life_or_energy("Actual Health", stats.get("Max Health"), percentage, "update_health", true)
 	
 func grab_energy_drop(percentage: int) -> void:
-	update_life_or_energy("Actual Energy", stats["Max Energy"], percentage, "update_energy", true)
+	update_life_or_energy("Actual Energy", stats.get("Max Energy"), percentage, "update_energy", true)
 
 func update_life_or_energy(actual_stat: String, max_stat: int, new_value: int, name_signal: String, drop: bool = false) -> void:
 	stats[actual_stat] += ceil(max_stat / 100.0 * new_value) if drop else new_value
