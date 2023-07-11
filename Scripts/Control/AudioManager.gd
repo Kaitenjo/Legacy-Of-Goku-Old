@@ -4,9 +4,9 @@ func _ready() -> void:
 	Events.connect("music_value_changed", self, "set_music_volume")
 	Events.connect("sfx_value_changed", self, "set_sfx_volume")
 	var settings: Dictionary =  FileManager.load_file(Paths.SETTINGS)
-	$Soundtrack.volume_db = step_to_music_volume(settings["audio"]["music"])
+	$Soundtrack.volume_db = step_to_music_volume(settings.get("audio").get("music"))
 	
-	var volume_sfx: int = step_to_sfx_volume(settings["audio"]["sfx"])
+	var volume_sfx: int = step_to_sfx_volume(settings.get("audio").get("sfx"))
 	for child in $Sounds.get_children():
 		child.volume_db = volume_sfx
 

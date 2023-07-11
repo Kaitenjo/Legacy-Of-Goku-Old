@@ -1,3 +1,4 @@
+
 extends BaseMap
 
 func _init() -> void:
@@ -116,8 +117,15 @@ func gohan_lost_cutscene() -> void:
 	
 func start_game() -> void:
 	yield(Utility.pause(0), "completed")
-	$YSort.add_child(load(Paths.NPC).instance().init("Chichi/Classic", "Chichi/Classic", Vector2(225, 75), 1, {"Default" :[["Please, find our Gohan, i'm so worried. He was playing in the southeast area of the wood."]]}, "Chichi"))
-	$YSort/Chichi.set_movement(25, [Vector2(-1, 0), 0, 2.5, Vector2(-0.5, 1), 3, 3, Vector2(1, 0), 1, 2.5, Vector2(), 3, 4, Vector2(0.5, -1), 2, 3])
+	load_npcs([
+		NpcData.new("Chichi/Classic", Vector2(225, 75), {"Default" :[["Please, find our Gohan, i'm so worried. He was playing in the southeast area of the wood."]]}, [
+			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(155, 75)), 
+			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(125, 120)),
+			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(200, 120)), 
+			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(), 0, 4),
+			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(225, 75)), 
+		])
+	])
 	Events.emit_signal("open_interface", "Tutorial", ["Start", ["                Use WASD to Move  \n                 J - > basic attacks\n                      K  -> Ki Blast \n                  L - > Special Ability", "                  Hold Shift - > Run\n       	       Space -> Teleport\n      		    Escape - > Status", "    Combining Teleport, KiBlast and\n        Special attacks + two keys of\n       movement  -> Diagonal abilities\n             - Example:  L + W + D"]])	
 
 func _on_AreaPorta1_body_entered(_body: KinematicBody2D) -> void:

@@ -98,16 +98,6 @@ func load_standard_entities() -> void:
 		EnemyData.new("Tigerman", Vector2(500, 1380), 50, [BaseEnemy.PathMovement.new(1)])
 	])
 
-#
-#	enemies.append(wolf_scene.instance())
-#	enemies[16].init(Vector2(500, 1330), [Vector2(1, 0), 1, 3, Vector2(1, -0.5), 1, 3, Vector2(), 1, 2, Vector2(-1, 0.5), 0, 3, Vector2(-1, 0), 0, 3], 1, "Walk", 60)
-#
-#	enemies.append(tigerman_scene.instance())
-#	enemies[18].init(Vector2(782, 1200), [Vector2(0, 1), 3, 1.3, Vector2(0, -1), 2, 1.3], 1, "Stand", 50)
-#
-#	enemies.append(tigerman_scene.instance())
-#	enemies[19].init(Vector2(680, 1400), [Vector2(0, -1), 2, 1.5, Vector2(0, 1), 3, 1.5], 2, "Stand", 50)
-
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	Events.emit_signal("change_map", "Eastern Forest 1", Vector2(1248, 493) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP, null)
 

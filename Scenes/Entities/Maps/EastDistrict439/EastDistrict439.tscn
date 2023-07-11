@@ -145,7 +145,6 @@ texture = ExtResource( 30 )
 position = Vector2( 993.995, -436.007 )
 z_index = 1
 frames = SubResource( 2 )
-frame = 1
 playing = true
 
 [node name="YSort" parent="." instance=ExtResource( 2 )]

@@ -17,7 +17,7 @@ func physics_process(delta: float) -> int:
 	if enemy.move_and_collide(vector_direction * increase * delta):
 		return State.HitWall
 				
-	if ended:
+	if completed:
 		return State.Idle
 
 	return State.Null
@@ -33,7 +33,7 @@ func enter() -> void:
 	set_frame_animation(0)
 	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)) )
 	if not yield(enemy.wait(enemy.hit_area.time_knockback), "completed"): return
-	ended = true
+	completed = true
 
 #USED ONLY IN THE BOSS HIT
 func increase_knockback() -> void:

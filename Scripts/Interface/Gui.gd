@@ -166,7 +166,7 @@ func level_up(data: Array) -> void:
 	AudioManager.play_interface_sound("LevelUp")
 	
 	yield(Events, "close_dialogue_box")
-	Events.emit_signal("ended_update_experience") #Used only for bossfights
+	Events.emit_signal("update_experience_completed") #Used only for bossfights
 	enable_entities()
 	level_up_in_queue = false
 	Events.emit_signal("start_level_up")
@@ -183,8 +183,7 @@ func obtained_item(data: Array) -> void:
 	Events.emit_signal("closed_new_item_dialogue_box")
 	enable_entities()
 	
-	if inventory[data[0]].has(data[1]): inventory[data[0]][data[1]] += 1
-	else:                               inventory[data[0]][data[1]] = 1
+	inventory[data[0]][data[1]] = inventory[data[0]][data[1]] + 1 if inventory[data[0]].has(data[1]) else 1
 	level_up_in_queue = false
 	Events.emit_signal("start_level_up")
 	

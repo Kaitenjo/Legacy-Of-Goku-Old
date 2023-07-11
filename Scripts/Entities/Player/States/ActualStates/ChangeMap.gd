@@ -7,7 +7,7 @@ func input(event: InputEvent) -> int:
 	return State.Null
 
 func physics_process(delta: float) -> int:
-	if ended:
+	if completed:
 		return State.Idle
 		
 	player.move_and_collide(vector_direction * 50 * delta)
@@ -19,6 +19,6 @@ func set_direction(direction: int) -> void:
 func specific_enter() -> void:
 	vector_direction = Direction.get_vector(player.direction)
 
-func ended() -> void:
-	ended = true
+func completed() -> void:
+	completed = true
 	player.play_animation(["Stand"])

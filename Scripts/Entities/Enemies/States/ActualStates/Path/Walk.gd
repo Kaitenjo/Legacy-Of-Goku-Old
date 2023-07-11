@@ -1,4 +1,4 @@
-extends PathState
+extends EnemyPathState
 
 var path: Array
 var increase: int 
@@ -15,7 +15,7 @@ func enter() -> void:
 	enemy.direction = movement.direction
 	increase = movement.increase if movement.increase else enemy.increase
 	yield(has_arrived(), "completed") 
-	ended = true
+	completed = true
 
 func has_arrived() -> void:
 	while !path or (abs(enemy.position.x - movement.vector.x) > 2 or abs(enemy.position.y - movement.vector.y) > 2):

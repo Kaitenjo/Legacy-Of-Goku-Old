@@ -1,8 +1,7 @@
 extends EnemyBaseState
+class_name EnemyPathState
 
-class_name PathState
-
-var movement: BaseEnemy.PathMovement 
+var movement: BaseEntity.PathMovement 
 
 enum State {
 	Null,
@@ -11,7 +10,7 @@ enum State {
 	Back
 }
 
-signal movement_ended
+signal movement_completed
  
 func physics_process(delta: float) -> int:
 	if enemy.hit:
@@ -20,8 +19,8 @@ func physics_process(delta: float) -> int:
 	if enemy.seen_player:
 		enemy.change_state_machine(CombactState.State.Idle)
 		
-	if ended:
-		emit_signal("movement_ended")
+	if completed:
+		emit_signal("movement_completed")
 	
 	specific_process(delta)
 	
@@ -34,4 +33,4 @@ func enter() -> void:
 	enemy.direction = movement.direction
 	if movement.time:
 		if not yield(enemy.wait(movement.time), "completed"): return
-		ended = true 
+		completed = true 

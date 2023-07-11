@@ -1,6 +1,6 @@
 extends Animal
 		
-func post_action_ended() -> void:
+func post_action_completed() -> void:
 	if Utility.random_int(0, 1) == 1:
 		set_physics_process(false)
 		play_animation("Stand")

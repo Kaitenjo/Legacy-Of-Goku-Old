@@ -19,4 +19,4 @@ func specific_enter() -> void:
 		Events.emit_signal("add_entity_attack", ability)
 		player.long_attack_use_energy()
 		yield(Events, "enable_player")
-	ended = true
+	completed = true

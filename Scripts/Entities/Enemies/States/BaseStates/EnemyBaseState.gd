@@ -1,5 +1,4 @@
 extends BaseState
-
 #ABSTRACT
 class_name EnemyBaseState
 

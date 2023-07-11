@@ -19,31 +19,21 @@ func _init() -> void:
 
 func roshi_porn_magazine_mission():
 	yield(Utility.pause(0), "completed")
-	var npc_scene: PackedScene = load(Paths.NPC)
-	$YSort.add_child(npc_scene.instance().init("MasterRoshi/RaditzSaga", "MasterRoshi/RaditzSaga", Vector2(-50, 20.5), 1, {"Default" :[]}, "MasterRoshi"))
+	load_npcs([
+		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}, [], "Ally", true),
+		NpcData.new("Krilin/Classic", Vector2(-90, 71.5), {"Default": [["Ehy Goku, you look much stronger than the last time i saw you!"]]}, [], "Ally", true),
+		NpcData.new("Bulma/Classic", Vector2(85, 62), {"Default": [["Is Gohan going to be a great martial artist like you?"]]}, [], "Ally", true),
+		NpcData.new("Gohan/Kid", Vector2(-15, 130), {"Default": [["..."]]}, [], "Ally", true)
+	])
+	
 	$YSort/MasterRoshi.set_mission(
-		{
-			"Keys" : {
-				"Porn Magazine #1": 1, 
-				"Porn Magazine #2": 1, 
-				"Porn Magazine #3": 1
-				}
-		},
+		{ "Keys" : {"Porn Magazine #1": 1, "Porn Magazine #2": 1, "Porn Magazine #3": 1 }},
 		{
 			"Start" : ["MASTER ROSHI: Ehy Goku! Can i ask you a favor? Recently i have started building up my porn magazine collection" , "But i seem to have lost a few. If you come across any will you bring them to me?"],
 			"Progress": ["I'm still missing", "placeholder"],
 			"Completed": []},
 		 {}, true, funcref(self, "post_porn_magazine_mission")
 	)
-
-	$YSort.add_child(npc_scene.instance().init("Krilin/Classic", "Krilin/Classic",  Vector2(-90, 71.5), 3, {"Default" :[["Ehy Goku, you look much stronger than the last time i saw you!"]]}, "Krilin"))
-	$YSort/Krilin.set_movement(10, [])
-	
-	$YSort.add_child(npc_scene.instance().init("Bulma/Classic", "Bulma/Classic", Vector2(85, 62), 0, {"Default" :[["Is Gohan going to be a great martial artist like you?"]]}, "Bulma"))
-	$YSort/Bulma.set_movement(10, [])
-	
-	$YSort.add_child(npc_scene.instance().init("Gohan/Kid", "Gohan/Kid", Vector2(-15, 130), 3, {"Default" :[["..."]]}, "Gohan"))
-	$YSort/Gohan.set_movement(10, [])
 	
 	var item_scene: PackedScene = load(Paths.ITEM)
 	$YSort.add_child(item_scene.instance().init(0, "Keys", "Porn Magazine #1", Vector2(240, -185)))
@@ -285,7 +275,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	yield(open_dialogue([piccolo_icon, ["I've been keeping an eye on your last visitor, i've followed him here, the only chance we have to winning is to fight together", "I know we are enemies but you've seen how much powerful he is."], "Ally", true, "Cutscene"], 0.25), "completed")
 	yield(open_dialogue([serious_goku, ["I don't know, why should i trust you? How do i know you won't turn on me?"], "Player", false, "Cutscene"], 0.25), "completed")
 	yield(open_dialogue([piccolo_icon, ["I couldn't care less for your child, honestly my reason it's selfish. I won't him to take over the earth, i plan to do it myself", "The idea to fight with you disgust me but this resprite is only temporary, the next time we'll meet it'll as enemies."], "Ally", true, "Cutscene"], 0.25), "completed")
-	yield(open_dialogue([serious_goku, ["I promise i'll do everything in mu power to stop you from taking over the world but until then we'are a team, we have a deal"], "Player", false, "Cutscene"], 0.25), "completed")
+	yield(open_dialogue([serious_goku, ["I promise i'll do everything in my power to stop you from taking over the world but until then we'are a team, we have a deal"], "Player", false, "Cutscene"], 0.25), "completed")
 	yield(open_dialogue([angry_Krilin_icon, ["Unbelievable..."], "Ally", false, "Cutscene"], 0.25), "completed")
 	
 	AudioManager.play_environment_sound("Fly")
@@ -311,16 +301,16 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 		
 func gohan_kidnapped():
 	yield(Utility.pause(0), "completed")
-	var npc_scene: PackedScene = load(Paths.NPC)
-	$YSort.add_child(npc_scene.instance().init("MasterRoshi/RaditzSaga", "MasterRoshi/RaditzSaga", Vector2(75, 100), 0, {"Goku" :[["What happened is terrible, you have to rescue the little Gohan or Chichi is going to cut off your balls"]], "Piccolo": [["I could be old, but if you'll betray Goku you won't be forgotten"]]}, "MasterRoshi"))
-	$YSort.add_child(npc_scene.instance().init("Krilin/Classic", "Krilin/Classic",  Vector2(75, 135), 0, {"Goku" :[["I'm sorry Goku, i couldn't do anything against him. He's too strong."]], "Piccolo": [["Dont try anything, you monster"]]}, "Krilin"))
-	$YSort.add_child(npc_scene.instance().init("Bulma/Classic", "Bulma/Classic", Vector2(105, 100), 0, {"Goku" :[["I'm so worried for your little son... I can't even imagine how much he is scared"]], "Piccolo": [["STAY AWAY FROM ME"]]}, "Bulma"))
-	
-	for npc in [$YSort/MasterRoshi, $YSort/Krilin, $YSort/Bulma]:
-		npc.set_movement(10, [])
+	load_npcs([
+		NpcData.new("MasterRoshi/RaditzSaga", Vector2(75, 100),  {"Goku" :[["What happened is terrible, you have to rescue the little Gohan or Chichi is going to cut off your balls"]], "Piccolo": [["I could be old, but if you'll betray Goku you won't be forgotten"]]}, [], "Ally", true),
+		NpcData.new("Krilin/Classic", Vector2(75, 135), {"Goku" :[["I'm sorry Goku, i couldn't do anything against him. He's too strong."]], "Piccolo": [["Dont try anything, you monster"]]}, [], "Ally", true),
+		NpcData.new("Bulma/Classic", Vector2(105, 100), {"Goku" :[["I'm so worried for your little son... I can't even imagine how much he is scared"]], "Piccolo": [["STAY AWAY FROM ME"]]}, [], "Ally", true)
+	])
 
 func load_standard_entities() -> void:
-	$YSort.add_child(load(Paths.NPC).instance().init("Turtle/Classic", "Turtle/Classic",  Vector2(-70, 180), 3, {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, "Turtle"))
+	load_npcs([
+		NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally")
+	])
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

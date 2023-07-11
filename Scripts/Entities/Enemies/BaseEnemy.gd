@@ -5,7 +5,6 @@ const LAYER: int = 2 #set_collision_mask 0 BASED
 var life_bar: EnemyLifeBar
 var stats: Dictionary = {} 
 var enemy_name: String
-var states: Node
 var seen_player: bool = false
 var initial_position: Vector2 = Vector2()
 var increase: int = 0
@@ -18,29 +17,32 @@ var waiting_for_attack: bool = false
 var hit_by_long_attack: bool = false
 var long_attack_exited: bool = false
 var hit_area: AttackArea
-var timerAggro: Timer = Timer.new()
+var timer_aggro: Timer = Timer.new()
 var timer_decision: Timer = Timer.new()
 var can_decide: bool = true
 var is_boss: bool = false
+var boss_initial_direction: int = Direction.Directions.NONE
 
 func _ready():
-	add_child(timerAggro)
-	add_child(timer_decision)
-	timerAggro.connect("timeout", self, "reset_aggro")
+	for timer in [state_timer, timer_aggro, timer_decision]:
+		add_child(timer)
+	states.connect("state_changed", state_timer, "state_changed")
+	timer_aggro.connect("timeout", self, "reset_aggro")
 	timer_decision.connect("timeout", self, "active_decide")
 	if is_boss:
-		change_state_machine(1)
 		player = get_parent().get_node("Player")
-		enable()
+		change_state_machine(1)
+		self.direction = boss_initial_direction
 		disable()
 		yield(Utility.pause(0.5), "completed")
 		enable()
-	else: states.change_state()
+	else: states.start()
 	
-func init(name: String, position: Vector2, increase: int, navigation: Navigation2D, path: Array = [], direction: int = 0, exist_left_animation = false, is_boss: bool = false) -> BaseEnemy:
+func init(name: String, position: Vector2, increase: int, navigation: Navigation2D, path: Array = [], exist_left_animation = false, is_boss: bool = false, boss_initial_direction: int = Direction.Directions.NONE) -> BaseEnemy:
 	set_sprite(name)
 	load_collisions(name)
 	load_specific_states(name)
+	
 	self.enemy_name = name
 	self.initial_position = position
 	self.position = position
@@ -49,18 +51,21 @@ func init(name: String, position: Vector2, increase: int, navigation: Navigation
 	self.navigation = navigation
 	self.is_boss = is_boss
 	
+	if is_boss:
+		self.boss_initial_direction = boss_initial_direction;
+		
 	var temp_stats: Dictionary = Info.get_enemy_stats().get(name)
 	for key in temp_stats.keys():
 		stats[key] = temp_stats[key]
 	
 	states = $PathManager
-	states.init(path, self, direction)
+	states.init(path, self)
 	$CombactManager.init(self)
 	
-	create_life_bar()
+	set_life_bar()
 	return self
 
-func create_life_bar() -> void:
+func set_life_bar() -> void:
 	if is_boss: return
 	life_bar = load(Paths.ENEMY_LIFE_BAR).instance().init(stats.get("Max Health"), Vector2(-16, 17))
 	add_child(life_bar)
@@ -109,14 +114,17 @@ func instance_collision(collision_info: Dictionary, area: String) -> void:
 		self.add_child(collision)
 	else: get_node(area).add_child(collision)
 	
-func _physics_process(delta: float) -> void:
-	states.physics_process(delta)
-
 func disable():
 	set_physics_process(false)
+	state_timer.pause()
+	for timer in [timer_aggro, timer_decision]:
+		timer.paused = true
 
 func enable():
 	set_physics_process(true)
+	state_timer.resume()
+	for timer in [timer_aggro, timer_decision]:
+		timer.paused = false
 
 func change_state_machine(state: int = 0):
 	states = $PathManager if states == $CombactManager else $CombactManager
@@ -202,11 +210,6 @@ func enable_base_attack() -> void:
 	
 func disable_base_attack() -> void:
 	$BaseAttack.disable()
-
-func wait(time: float) -> bool:
-	var timer = StateTimer.new()
-	states.connect("state_changed", timer, "state_changed")
-	return yield(timer.wait(time), "completed")
 	
 #ANIMATIONS REGION
 func set_frame_animation(frame: int) -> void:
@@ -253,11 +256,11 @@ func death_boss() -> void:
 	death_boss_explosions()
 	death_boss_animation()
 	death_boss_sound()
-	yield(Utility.pause(5.5), "completed")
+	yield(Utility.pause(6), "completed")
 	visible = false
-	Events.emit_signal("send_experience_to_player", stats.get("Experience"))
 	Events.emit_signal("hide_boss_bar")
-	yield(Events, "ended_update_experience")
+	Events.emit_signal("send_experience_to_player", stats.get("Experience"))
+	yield(Events, "update_experience_completed")
 	Events.emit_signal("boss_defeated")
 	queue_free()
 
@@ -291,8 +294,8 @@ func death_boss_sound() -> void:
 	yield(Utility.pause(1), "completed")
 	AudioManager.play_combact_sound("Explosion1")
 
-func map_entity_scouter() -> EntityScouter.MappedEntity:
-	return EntityScouter.MappedEntity.new(enemy_name, get_global_transform_with_canvas().origin, "Enemy", stats, sprite.animation, sprite.flip_h)
+func map_entity_scouter() -> BaseEntity.MappedEntity:
+	return BaseEntity.MappedEntity.new(enemy_name, get_global_transform_with_canvas().origin, "Enemy", stats, sprite.animation, sprite.flip_h)
 	
 func _on_BaseAttack_area_entered(area: Area2D) -> void:
 	on_BaseAttack_area_entered(area)
@@ -336,23 +339,11 @@ func _on_Check_area_exited(area):
 
 func aggro_left() -> void:
 	if is_boss: return
-	timerAggro.stop()
-	timerAggro.wait_time = Utility.random_int(5, 15)
-	timerAggro.start()
+	timer_aggro.stop()
+	timer_aggro.wait_time = Utility.random_int(5, 15)
+	timer_aggro.start()
 
 #value 3 of PathState = Back. Didn't use the explicit value cause cicle-dependency error
 func reset_aggro() -> void:
 	change_state_machine(3) if not hit and not seen_player else aggro_left() 
 		
-class PathMovement:
-	
-	var vector: Vector2
-	var direction: int
-	var time: float
-	var increase: int
-
-	func _init(direction: int, vector: Vector2 = Vector2.ZERO, increase: int = 0, time: float = 0) -> void:
-		self.vector = vector
-		self.direction = direction
-		self.increase = increase
-		self.time = time

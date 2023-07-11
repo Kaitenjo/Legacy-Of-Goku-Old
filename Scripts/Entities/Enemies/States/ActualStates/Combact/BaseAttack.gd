@@ -4,7 +4,7 @@ func physics_process(delta: float) -> int:
 	if enemy.hit:
 		return State.Hit
 		
-	if ended:
+	if completed:
 		return State.Idle
 	
 	return State.Null 
@@ -17,7 +17,7 @@ func specific_enter():
 	enemy.disable_base_attack()
 	if not yield(enemy.wait(0.16), "completed"): return
 	play_animation(["Stand"])
-	ended = true
+	completed = true
 	
 func specific_exit():
 	enemy.disable_base_attack()

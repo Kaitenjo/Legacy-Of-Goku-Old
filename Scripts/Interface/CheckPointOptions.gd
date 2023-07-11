@@ -28,6 +28,5 @@ func movement(condition: int, limit: int, step: int) -> void:
 
 func select_action() -> void:
 	Events.emit_signal("close_interface")
-	if current_option == 0: Events.emit_signal("save_game")
-	else:                   Events.emit_signal("open_interface", "ChangeCharacter",  [])
+	Events.emit_signal("save_game") if current_option == 0 else Events.emit_signal("open_interface", "ChangeCharacter",  [])
 

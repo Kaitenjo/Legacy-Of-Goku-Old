@@ -17,12 +17,12 @@ func _physics_process(delta: float) -> void:
 		
 	if move_and_collide(actual_vector * increase):
 		$Timer.stop()
-		post_action_ended()
+		post_action_completed()
 		
 func _on_Timer_timeout() -> void:
-	post_action_ended()
+	post_action_completed()
 
-func post_action_ended() -> void:
+func post_action_completed() -> void:
 	pass
 
 func play_animation(animation: String) -> void:

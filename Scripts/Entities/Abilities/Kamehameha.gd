@@ -10,7 +10,7 @@ var vector: Vector2
 var length: float = 1
 var increase_length: Vector2
 const INCREASE: int = 250
-var ended: bool = false
+var completed: bool = false
 var hitting: bool = false
 var colliding: bool = false
 
@@ -37,7 +37,7 @@ func play_sound() -> void:
 	AudioManager.play_combact_sound("KamehamehaLoop")
 
 func _physics_process(delta: float) -> void:
-	if not ended:
+	if not completed:
 		if Input.is_action_pressed("kamehameha") and not run_out_of_energy:
 			last_position = $Body.position
 			increase_length = vector * delta
@@ -107,7 +107,7 @@ func update_knockback():
 	$Body/HeadArea.update_knockback(0)
 
 func stop():
-	ended = true
+	completed = true
 	if hitting:
 		vector *= 10
 		hitting = false

@@ -8,22 +8,22 @@ func _ready() -> void:
 	$Description.set_font()
 	disable()
 	
-func init(entity: EntityScouter.MappedEntity) -> void:
+func init(entity: BaseEntity.MappedEntity) -> void:
 	set_sprite(entity)
 	set_icon(entity)
 	set_values(entity)
 	animate_sprite()
 
-func set_sprite(entity: EntityScouter.MappedEntity) -> void:
+func set_sprite(entity: BaseEntity.MappedEntity) -> void:
 	sprite = Utility.load_sprite(entity.name)
 	sprite.scale = Vector2(3, 3)
 	sprite.position = Vector2(230, 205)
 	add_child(sprite)
 
-func set_icon(entity: EntityScouter.MappedEntity) -> void:
+func set_icon(entity: BaseEntity.MappedEntity) -> void:
 	$Icon.texture = Utility.load_icon_texture(entity.name) if Info.get_computer_data().get(entity.name).get("Icon") else null
 	
-func set_values(entity: EntityScouter.MappedEntity) -> void:
+func set_values(entity: BaseEntity.MappedEntity) -> void:
 	$Name.init(entity.name.split("/")[0], 20, "Center")
 	$Hp.init(entity.stats.get("Actual Health"))
 	$Strength.init(entity.stats.get("Attack"))

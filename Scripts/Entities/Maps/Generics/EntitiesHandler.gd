@@ -3,9 +3,8 @@ class_name EntitiesHandler
 
 var damage_label_scene: PackedScene = load(Paths.DAMAGE_LABEL)
 var explosion_effect_scene: PackedScene = load(Paths.EXPLOSION)
-var actual_entity: Node2D
 var item_icon: Sprite = Sprite.new()
-var npcs: Array = []
+var interaction_entities: Array = []
 var entities_in_scouter_range: Array = []
 
 func _ready() -> void:
@@ -27,13 +26,13 @@ func _ready() -> void:
 	Events.connect("show_entities_sprite", self, "show_entities_sprite")
 	Events.connect("check_collision_final_flash", self, "check_collision_final_flash")
 	Events.connect("show_damage_label", self, "show_damage_label")
+	Events.connect("load_character", self, "reset_index_dialogues_npc")
 
 func open_npc_dialogue() -> void:
 	disable_entities()
 	$Player.play_animation(["Cutscene Stand"])
 	
 func end_npc_dialogue() -> void:
-	npcs[0].end_dialog()
 	enable_entities()
 
 func update_npc(new_character_data: Dictionary) -> void:
@@ -56,7 +55,16 @@ func show_item(item_icon_path: String) -> void:
 func hide_item() -> void:
 	remove_child(item_icon)
 	$Player.play_animation(["Stand"])
-	
+
+func set_state_items(data):
+	if not data.empty():
+		for child in get_children():
+			if child.is_in_group("Item"): child.set_state_item(data[child.id])
+
+func set_state_mission_npcs(data):
+	for value in data.keys():
+		get_node(value).load_state_mission(data[value])
+		
 func add_entity_attack(entity_attack: Node2D) -> void:
 	add_child(entity_attack)
 
@@ -77,19 +85,18 @@ func show_explosion(position: Vector2) -> void:
 	explosion_effect.queue_free()
 		
 func disable_entities() -> void:
-	if actual_entity: actual_entity.disable_input()
-	for child in get_children(): 
-		if child is BaseEnemy or child is BaseNpc: child.disable()
+	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
+	
 	disable_player()
+	for child in get_children(): if child is BaseEnemy: child.disable()
 			
 func enable_entities() -> void:
 	enable_player()
-	if actual_entity: actual_entity.enable_input()
-	for child in get_children(): 
-		if child is BaseEnemy or child is BaseNpc: child.enable()
+	if interaction_entities.size(): interaction_entities[0].enable() if interaction_entities[0] is BaseNpc else interaction_entities[0].enable_input() 
+	for child in get_children(): if child is BaseEnemy: child.enable()
 
 func death():
-	if actual_entity: actual_entity.disable_input()
+	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
 	
 	yield(Utility.pause(0.5), "completed")
 	
@@ -109,25 +116,17 @@ func disable_player() -> void:
 	$Player.disable()
 
 func set_entity(entity: Node2D) -> void:
-	if entity is BaseNpc:
-		npcs.append(entity)
-	if npcs.size() <= 1:
-		actual_entity = entity
-		if actual_entity is BaseNpc:
-			actual_entity.enable_input()
+	interaction_entities.append(entity)
 		
 func reset_entity(entity: Node2D) -> void:
-	if entity is BaseNpc:
-		npcs.erase(entity)
-	if npcs.empty():
-		actual_entity = null
-		if entity is BaseNpc:
-			entity.disable_input()
-	else:
-		if entity == actual_entity:
-			actual_entity = npcs[0]
-			actual_entity.enable_input()
-
+	interaction_entities.erase(entity)
+	if interaction_entities.size() > 1: interaction_entities[0].enable_input()
+	
+func reset_index_dialogues_npc(new_character: String) -> void:
+	for child in get_children():
+		if child is BaseNpc:
+			child.reset_index_dialogues()
+			
 func entity_in_scouter_range(entity: KinematicBody2D) -> void:
 	entities_in_scouter_range.append(entity)
 
@@ -136,7 +135,7 @@ func entity_out_scouter_range(entity: KinematicBody2D) -> void:
 
 func get_entities_in_scouter_range() -> void:
 	yield(Utility.pause(0), "completed")
-	for entity in entities_in_scouter_range: entity.sprite.visible = false
+#	for entity in entities_in_scouter_range: entity.sprite.visible = false
 	Events.emit_signal("send_entities_in_scouter_range", entities_in_scouter_range)
 
 func show_entities_sprite() -> void:

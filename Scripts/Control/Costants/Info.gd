@@ -9,8 +9,8 @@ static func get_new_game_data() ->  Dictionary:
 			"MapAccessPoint": true,
 		},
 		"Character": "Goku",
-		"Map" : "East District 439",
-		"Area": "East District 439",
+		"Map" : "Space",
+		"Area": "Space",
 		"X": 0,
 		"Y": 0,
 		"Inventory": {

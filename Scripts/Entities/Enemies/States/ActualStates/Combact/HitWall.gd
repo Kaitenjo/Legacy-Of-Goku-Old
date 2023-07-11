@@ -1,7 +1,7 @@
 extends BaseHitState
 
 func physics_process(delta: float) -> int:
-	if ended:
+	if completed:
 		return State.Idle
 		
 	enemy.move_and_collide(vector_direction * increase * delta)
@@ -18,5 +18,5 @@ func specific_enter():
 	if vector_direction.x == 0: vector_direction.x = rng.randf_range(-0.6, 0.6) 
 	if vector_direction.y == 0: vector_direction.y = rng.randf_range(-0.6, 0.6) 
 	if not yield(enemy.wait(0.5), "completed"): return
-	ended = true
+	completed = true
 

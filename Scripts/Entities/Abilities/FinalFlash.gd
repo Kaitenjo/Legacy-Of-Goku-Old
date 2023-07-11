@@ -5,7 +5,7 @@ var collision_size: Vector2 = Vector2(0.5, 16)
 var direction: int
 var run_out_of_energy: bool = false
 var max_length: Vector2
-var ended: bool = false
+var completed: bool = false
 
 func init(caster: KinematicBody2D, attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
 	Events.connect("stop_long_attack", self, "run_out_of_energy") 
@@ -33,7 +33,7 @@ func play_sound() -> void:
 	AudioManager.play_combact_sound("FinalFlashLoop")
 	
 func _physics_process(delta: float) -> void:
-	if not ended:
+	if not completed:
 		if Input.is_action_just_released("kamehameha") or run_out_of_energy:
 			stop()
 			Events.emit_signal("enable_player")
@@ -49,11 +49,17 @@ func reduce(delta: float) -> void:
 	AudioManager.stop_combact_sound("FinalFlashLoop")
 	AudioManager.play_combact_sound("FinalFlashStop")
 	$Tail.play("default", true)
-	yield(set_next_frame(Paths.FINAL_FLASH_2, 25, -12.5), "completed")
+	yield(set_frame(Paths.FINAL_FLASH_2, 25, -12.5), "completed")
 	yield(set_next_frame(Paths.FINAL_FLASH_1, 13, -6.5), "completed")
 	queue_free()
 
 func set_next_frame(path: String, y: int, offset_y: int) -> void:
+	yield(Utility.pause(0.05), "completed")
+	$Body.texture = load(path)
+	$Body.region_rect = Rect2(0, 0, get_increase(), y)
+	$Body.offset = Vector2(-0.5, offset_y)
+
+func set_frame(path: String, y: int, offset_y: int) -> void:
 	yield(Utility.pause(0.05), "completed")
 	$Body.texture = load(path)
 	$Body.region_rect = Rect2(0, 0, get_increase(), y)
@@ -63,7 +69,7 @@ func get_increase() -> float:
 	return (abs(max_length.x * sqrt(2)) if max_length.x and max_length.y else abs(max_length.x if max_length.x else max_length.y)) + 20
 	
 func stop():
-	ended = true
+	completed = true
 	Events.emit_signal("stop_use_energy")
 
 func run_out_of_energy() -> void:

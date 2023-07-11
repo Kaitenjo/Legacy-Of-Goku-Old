@@ -10,7 +10,7 @@ var vector: Vector2
 var length: float = 1
 var increase_length: int = 8
 var INCREASE: int = 320
-var ended: bool = false
+var completed: bool = false
 var colliding: bool = false
 
 var cooldown_explosion: bool = true
@@ -45,7 +45,7 @@ func play_sound() -> void:
 	AudioManager.play_combact_sound("SpecialBeamCannon2")
 	
 func _physics_process(delta: float) -> void:
-	if not ended:
+	if not completed:
 		if Input.is_action_pressed("kamehameha") and not run_out_of_energy:
 			last_position = $Body.position
 				
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 					length += increase_length
 					last_sprite.region_rect = Rect2(0, 0, length, 8)
 					$Body/Area.scale.x += 0.25
-					$Body/Area.position.x -= 4.25
+					$Body/Area.position.x += 4.25
 				else:
 					var sprite: Sprite = Sprite.new()
 					sprite.texture = sprite_body
@@ -80,8 +80,8 @@ func _physics_process(delta: float) -> void:
 			length -= increase_length
 			last_sprite.region_rect = Rect2(0, 0, length, 8)
 			$Body/Area.scale.x -= 0.25
-			$Body/Area.position.x += 4.25
-		elif $Body/Bodies.get_child_count() - 1 != 0:
+			$Body/Area.position.x -= 4.25
+		elif $Body/Bodies.get_child_count() - 1:
 			$Body/Bodies.remove_child(last_sprite)
 			last_sprite = $Body/Bodies.get_child($Body/Bodies.get_child_count() - 1)
 			length = 16
@@ -101,7 +101,7 @@ func colliding_cannon() -> void:
 		Events.emit_signal("show_explosion", $Body/Head.global_position + Vector2(random.randf_range(-15, 15), random.randf_range(-15, 15)))
 
 func stop():
-	ended = true
+	completed = true
 	Events.emit_signal("stop_use_energy")
 	if self.has_node("Tail"): $Tail.queue_free()
 	length = 1

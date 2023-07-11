@@ -31,8 +31,21 @@ script = ExtResource( 3 )
 tile_set = ExtResource( 8 )
 cell_size = Vector2( 4, 4 )
 collision_layer = 0
+bake_navigation = true
 format = 1
 tile_data = PoolIntArray( -1441842, 1610612839, 0, -1376227, 1610612839, 0, -786403, 1610612839, 0, -393266, 1610612839, 0, 65564, 1610612839, 0, 524238, 1610612839, 0, 983068, 1610612839, 0, 1310669, 1610612839, 0, 1572814, 1610612839, 0, 1900509, 1610612839, 0, 1900515, 1610612839, 0, 1900525, 1610612839, 0, 1900541, 1610612839, 0, 1835021, 1610612839, 0, 1835036, 1610612839, 0 )
+
+[node name="Navigation" type="Navigation2D" parent="."]
+edge_connection_margin = 50.0
+
+[node name="Map" type="TileMap" parent="Navigation"]
+visible = false
+tile_set = ExtResource( 8 )
+cell_size = Vector2( 64, 32 )
+collision_layer = 0
+bake_navigation = true
+format = 1
+tile_data = PoolIntArray( -65538, 210, 0, -65537, 210, 0, -131072, 210, 0, -131071, 210, 0, -2, 210, 0, -1, 210, 0, -65536, 210, 0, -65535, 210, 0, 65534, 210, 0, 65535, 210, 0, 0, 210, 0, 1, 210, 0, 131070, 210, 0, 131071, 210, 0, 65536, 210, 0, 65537, 210, 0, 196606, 210, 0, 196607, 210, 0, 131072, 210, 0, 131073, 210, 0 )
 
 [node name="Kitchen" type="Sprite" parent="."]
 texture = ExtResource( 2 )

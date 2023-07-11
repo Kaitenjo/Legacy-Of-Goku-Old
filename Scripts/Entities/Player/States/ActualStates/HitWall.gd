@@ -9,7 +9,7 @@ func physics_process(delta):
 		
 	player.move_and_slide(base_vector.normalized() * increase * delta)
 	
-	if ended:
+	if completed:
 		return State.Idle
 
 	return State.Null
@@ -22,7 +22,7 @@ func specific_enter():
 	
 	if not yield(player.wait(0.5), "completed"): return
 	
-	ended = true
+	completed = true
 
 func specific_exit():
 	player.stop_shake()

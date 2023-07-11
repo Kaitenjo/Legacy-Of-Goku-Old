@@ -9,7 +9,7 @@ func physics_process(delta: float) -> int:
 	if player.hit:
 		return State.Hit
 		
-	if ended:
+	if completed:
 		if get_input_vector():
 			return State.Run if Input.is_action_pressed("running") else State.Walk
 		else:
@@ -29,7 +29,7 @@ func specific_enter() -> void:
 		player.long_attack_use_energy()
 		play_sound()
 		yield(Events, "enable_player")
-	ended = true
+	completed = true
 
 func calculate_direction() -> Array:
 	var attack_direction: int

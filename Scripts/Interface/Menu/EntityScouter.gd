@@ -1,10 +1,10 @@
 extends Area2D
 class_name EntityScouter
 
-var entity: EntityScouter.MappedEntity
+var entity: BaseEntity.MappedEntity
 var sprite: AnimatedSprite
 
-func init(entity: EntityScouter.MappedEntity, node_scale: Vector2) -> Node2D:
+func init(entity: BaseEntity.MappedEntity, node_scale: Vector2) -> Node2D:
 	self.entity = entity
 	position = entity.position / Settings.resolution
 	set_sprite(node_scale)
@@ -25,18 +25,3 @@ func select() -> void:
 func unselect() -> void:
 	sprite.material = load(Paths.SHADER + ".tres")
 	
-class MappedEntity:
-	var name: String
-	var position: Vector2
-	var type: String
-	var stats: Dictionary
-	var animation: String
-	var flip_h: bool
-	
-	func _init(name: String, position: Vector2, type: String, stats: Dictionary, animation: String, flip_h: bool):
-		self.name = name
-		self.position = position
-		self.type = type
-		self.stats = stats
-		self.animation = animation
-		self.flip_h = flip_h

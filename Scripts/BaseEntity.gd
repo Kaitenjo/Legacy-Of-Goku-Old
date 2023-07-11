@@ -4,7 +4,12 @@ class_name BaseEntity
 var sprite: AnimatedSprite
 var direction: int = Direction.Directions.DOWN setget set_direction, get_direction
 var exist_left_animation: bool = false
+var states: Node
+var state_timer: StateTimer = StateTimer.new()
 
+func _physics_process(delta: float) -> void:
+	states.physics_process(delta)
+	
 func set_direction(new_direction: int) -> void:
 	pass
 
@@ -18,4 +23,36 @@ func play_animation(animations, backward: bool = false) -> void:
 
 func get_animation(animations: Array) -> String:
 	return animations[0] if animations.size() == 1 else animations[Utility.random_int(0, animations.size() - 1)]
+
+func wait(time: float) -> bool:
+	state_timer.wait(time)
+	return yield(state_timer, "state_timer_completed")
+
+class PathMovement:
 	
+	var vector: Vector2
+	var direction: int
+	var time: float
+	var increase: int
+
+	func _init(direction: int, vector: Vector2 = Vector2.ZERO, increase: int = 0, time: float = 0) -> void:
+		self.vector = vector
+		self.direction = direction
+		self.increase = increase
+		self.time = time
+
+class MappedEntity:
+	var name: String
+	var position: Vector2
+	var type: String
+	var stats: Dictionary
+	var animation: String
+	var flip_h: bool
+	
+	func _init(name: String, position: Vector2, type: String, stats: Dictionary, animation: String, flip_h: bool):
+		self.name = name
+		self.position = position
+		self.type = type
+		self.stats = stats
+		self.animation = animation
+		self.flip_h = flip_h

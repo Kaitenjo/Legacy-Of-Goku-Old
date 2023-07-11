@@ -72,8 +72,18 @@ func gohan_return_home() -> void:
 
 func chichi_walking() -> void:
 	yield(Utility.pause(0), "completed")
-	$YSort.add_child(load(Paths.NPC).instance().init("Chichi/Classic", "Chichi/Classic",  Vector2(-70, -20), 3, {"Default" :[["Master Roshi and your friends are waiting on the island, aren't they? You two should go now"]]}, "Chichi"))
-	$YSort/Chichi.set_movement(25, [Vector2(0, 2.5), 3, 1.5, Vector2(2.5, 2.5), 1, 1.75, Vector2(2.5, 0), 1, 3, Vector2(), 0, 2, Vector2(), 3, 4, Vector2(0, -2.5), 2, 3.9, Vector2(-2.5, 0), 0, 3, Vector2(-2.5, 2.5), 3, 1.75])
+	load_npcs([
+		NpcData.new("Chichi/Classic", Vector2(-70, -20), {"Default" :[["Master Roshi and your friends are waiting on the island, aren't they? You two should go now"]]}, [
+			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(-70, 35)), 
+			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(-25, 42)),
+			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(35, 42)), 
+			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(), 0, 2),
+			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(), 0, 4), 
+			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(40, -50)), 
+			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(-40, -50)),
+			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(-70, -20)), 
+		])
+	])
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

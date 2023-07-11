@@ -124,6 +124,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Scripts/Interface/EnemyLifeBar.gd"
 }, {
+"base": "EnemyBaseState",
+"class": "EnemyPathState",
+"language": "GDScript",
+"path": "res://Scripts/Entities/Enemies/States/BaseStates/PathState.gd"
+}, {
 "base": "Node",
 "class": "EnemyStateManager",
 "language": "GDScript",
@@ -184,10 +189,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Scripts/Entities/Player/States/BaseStates/MoveState.gd"
 }, {
-"base": "EnemyBaseState",
-"class": "PathState",
+"base": "BaseState",
+"class": "NpcBaseState",
 "language": "GDScript",
-"path": "res://Scripts/Entities/Enemies/States/BaseStates/PathState.gd"
+"path": "res://Scripts/Entities/Npc/States/BaseStates/NpcBaseState.gd"
+}, {
+"base": "Reference",
+"class": "NpcData",
+"language": "GDScript",
+"path": "res://Scripts/Entities/Maps/Generics/NpcData.gd"
+}, {
+"base": "NpcBaseState",
+"class": "NpcPathState",
+"language": "GDScript",
+"path": "res://Scripts/Entities/Npc/States/BaseStates/BasePathState.gd"
 }, {
 "base": "BaseEntity",
 "class": "Player",
@@ -209,7 +224,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Scripts/Entities/Abilities/SpecialBeamCannon.gd"
 }, {
-"base": "Reference",
+"base": "Node2D",
 "class": "StateTimer",
 "language": "GDScript",
 "path": "res://Scripts/Entities/StateTimer.gd"
@@ -248,6 +263,7 @@ _global_script_class_icons={
 "EnemyBaseState": "",
 "EnemyData": "",
 "EnemyLifeBar": "",
+"EnemyPathState": "",
 "EnemyStateManager": "",
 "EntitiesHandler": "",
 "EntityScouter": "",
@@ -260,7 +276,9 @@ _global_script_class_icons={
 "KiBlast": "",
 "Mission": "",
 "MoveState": "",
-"PathState": "",
+"NpcBaseState": "",
+"NpcData": "",
+"NpcPathState": "",
 "Player": "",
 "PlayerBaseState": "",
 "Rock": "",
@@ -301,6 +319,8 @@ window/size/fullscreen=true
 Nomi=false
 Open=false
 gLOpen=false
+layer=false
+Mask=false
 
 [importer_defaults]
 
@@ -484,3 +504,4 @@ left_stick_up={
 
 2d_render/layer_1="Giocatore Body"
 2d_physics/layer_1="Giocatore Body"
+2d_physics/layer_9="Scouter Entities"

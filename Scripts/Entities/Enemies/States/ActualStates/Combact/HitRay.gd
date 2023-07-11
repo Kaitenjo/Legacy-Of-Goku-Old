@@ -10,7 +10,7 @@ func physics_process(delta: float) -> int:
 	if enemy.move_and_collide(vector_direction * increase * delta):
 		return State.HitWall
 		
-	if ended:
+	if completed:
 		return State.Idle
 
 	return State.Null
@@ -30,7 +30,7 @@ func enter() -> void:
 	if enemy.long_attack_exited:
 		play_animation(animations)
 		yield(enemy.sprite, "animation_finished")
-		ended = true
+		completed = true
 
 func specific_exit2():
 	enemy.hit_by_long_attack = false

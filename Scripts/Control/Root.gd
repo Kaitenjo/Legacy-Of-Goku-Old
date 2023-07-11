@@ -7,7 +7,7 @@ var local_game_data: Dictionary = {}
 var local_character_data: Dictionary = {}
 var local_area_data: Dictionary = {}
 var actual_map: BaseMap
-var ysort: EntitiesHandler
+var entities_handler: EntitiesHandler
 var area: String = ""
 var zone: String = ""
 var original_sprite_position: Vector2
@@ -50,7 +50,7 @@ func _ready() -> void:
 	if not actual_map.is_cutscene_event(event_occuring, actual_event):
 		actual_map.load_map(event_occuring, actual_event)
 		player.position = Vector2(local_game_data["X"], local_game_data["Y"])
-		ysort.add_child(player)
+		entities_handler.add_child(player)
 		$Gui.move_down()
 		yield($Gui.show_transition(), "completed")
 		$Gui.enable_menu()
@@ -67,7 +67,7 @@ func set_map(map_name: String, walking: bool = false) -> void:
 	if actual_map: actual_map.queue_free()
 	actual_map = load(Paths.MAPS_FOLDER + Paths.KEY_TO_SCENE[area]["Folder"] + Paths.KEY_TO_SCENE[area][map_name] + ".tscn").instance()
 	set_camera_bounds()
-	ysort = actual_map.get_node("YSort")
+	entities_handler = actual_map.get_node("YSort")
 	add_child(actual_map)
 	
 func set_camera_bounds() -> void:
@@ -85,31 +85,32 @@ func show_zone() -> void:
 func leave_map_walking(new_map: String, position: Vector2, direction: int, new_direction = null) -> void:
 	$Gui.level_up_in_queue = true
 	$Gui.disable_menu()
-	ysort.disable_entities()
+	entities_handler.disable_entities()
 	player.enable_change_map(direction)
 	yield($Gui.fade_transition(), "completed")
 	player.enable_change_map(Direction.Directions.NONE)
-	ysort.remove_child(player)
+	entities_handler.remove_child(player)
 	set_map(new_map)
 	
-	var event_occuring: bool = local_area_data[actual_map.map_name]["Event Occurring"]
-	var actual_event: int = local_area_data[actual_map.map_name]["Actual Event"]
+	var event_occuring: bool = local_area_data.get(actual_map.map_name).get("Event Occurring")
+	var actual_event: int = local_area_data.get(actual_map.map_name).get("Actual Event")
 	
 	if not actual_map.is_cutscene_event(event_occuring, actual_event):
 		actual_map.load_map(event_occuring, actual_event)
 		enter_map_walking(position, new_direction if new_direction else direction)
 	else: 
-		cutscene_handler(actual_map.get_event(actual_event))
+		yield(cutscene_handler(actual_map.get_event(actual_event)), "completed")
+		$Gui.level_up_in_queue = false
 		
 func enter_map_walking(position: Vector2, direction: int) -> void:
 	player.position = position
-	ysort.add_child(player)
+	entities_handler.add_child(player)
 	player.enable_change_map(direction)
 	yield($Gui.show_transition(), "completed")
 	player.end_change_map()
 		
 	yield(Utility.pause(0.1), "completed")
-	ysort.enable_player()
+	entities_handler.enable_player()
 
 	yield(Utility.pause(0.15), "completed")
 	
@@ -118,7 +119,7 @@ func enter_map_walking(position: Vector2, direction: int) -> void:
 	Events.emit_signal("start_level_up")
 
 func cutscene_handler(event: CutsceneEvent) -> void:
-	var ended: bool = false
+	var completed: bool = false
 	
 	var cutscene_info: CutsceneEvent.CutsceneInfo = event.get_start_info()
 	yield(start_cutscene(cutscene_info), "completed")
@@ -129,10 +130,10 @@ func cutscene_handler(event: CutsceneEvent) -> void:
 			player.sprite.flip_h
 			)), "completed") if cutscene_info.get_type() == "playing" and not cutscene_info.fade_transition() else yield(event.exec(), "completed")
 	
-	while not ended:
+	while not completed:
 		cutscene_info = event.get_end_info()
 		if cutscene_info.get_type() == "ending":
-			ended = true
+			completed = true
 			end_cutscene(cutscene_info)
 		else:
 			yield(start_cutscene(cutscene_info), "completed")
@@ -152,7 +153,7 @@ func start_cutscene(info: CutsceneEvent.CutsceneInfo) -> void:
 			$Gui.level_up_in_queue = true
 			$Gui.disable_menu()
 			$Gui.move_up()
-			ysort.disable_entities()
+			entities_handler.disable_entities()
 			
 			if info.is_this_map():
 				yield(Utility.pause(0), "completed")
@@ -171,7 +172,7 @@ func start_cutscene(info: CutsceneEvent.CutsceneInfo) -> void:
 				set_map(info.get_new_map())
 
 func remove_player() -> void:
-	ysort.remove_child(player)
+	entities_handler.remove_child(player)
 	
 func end_cutscene(info: CutsceneEvent.CutsceneEndInfo) -> void:
 	if not info.is_this_map():
@@ -185,20 +186,20 @@ func end_cutscene(info: CutsceneEvent.CutsceneEndInfo) -> void:
 	player.get_node("Camera").current = true
 	player.get_node("Camera").smoothing_enabled = false
 	player.visible = true #utile nel caso finisca una cutscene triggerata da un'entrata in una mappa, la cui azione mette il giocatore invisibile
-	ysort.add_child(player)
+	entities_handler.add_child(player)
 	
 	if not info.is_this_map(): yield($Gui.show_transition(), "completed")
 
 	$Gui.move_down()
 	$Gui.enable_menu()
-	ysort.enable_player()
+	entities_handler.enable_player()
 	player.get_node("Camera").smoothing_enabled = true
 	actual_map.load_map(local_area_data[actual_map.map_name]["Event Occurring"], local_area_data[actual_map.map_name]["Actual Event"])
 	
 func enter_world_map(spawn_coord: Vector2, spawn_coord_minimap: Vector2) -> void:
 	$Gui.level_up_in_queue = true
 	$Gui.disable_menu()
-	ysort.disable_entities()
+	entities_handler.disable_entities()
 	
 	original_sprite_position = player.sprite.position
 	player.play_animation(["Enter Map"])
@@ -214,7 +215,7 @@ func enter_world_map(spawn_coord: Vector2, spawn_coord_minimap: Vector2) -> void
 	
 	$Gui.hide()
 	player.disable_smoothing()
-	ysort.remove_child(player)
+	entities_handler.remove_child(player)
 	actual_map.queue_free()
 	actual_map = null
 	
@@ -241,7 +242,7 @@ func exit_world_map(new_area: String, new_map: String, position: Vector2) -> voi
 	
 	if not actual_map.is_cutscene_event(event_occuring, actual_event):
 		actual_map.load_map(event_occuring, actual_event)
-		ysort.add_child(player)
+		entities_handler.add_child(player)
 		player.position = position
 
 		$Gui.show()
@@ -252,7 +253,7 @@ func exit_world_map(new_area: String, new_map: String, position: Vector2) -> voi
 		yield(Utility.animate(player.sprite, "position", Vector2(0, -165), original_sprite_position, 0.55), "completed")
 		
 		player.play_animation(["Stand"])
-		ysort.enable_player()
+		entities_handler.enable_player()
 		player.enable_smoothing()
 		$Gui.enable_menu()
 		$Gui.level_up_in_queue = false
@@ -262,7 +263,7 @@ func exit_world_map(new_area: String, new_map: String, position: Vector2) -> voi
 	
 func close_dialogue_box() -> void:
 	match $Gui.dialogue_type:
-		"Interaction": ysort.end_npc_dialogue()
+		"Interaction": entities_handler.end_npc_dialogue()
 		"Cutscene": actual_map.close_dialogue_box()
 	
 	$Gui.dialogue_type = ""
@@ -285,11 +286,12 @@ func game_over() -> void:
 	yield(Utility.pause(1.5), "completed")
 	yield($Gui.fade_transition(), "completed")
 	$Gui.move_up()
-	ysort.remove_child(player)
+	$Gui.hide_boss_bar()
+	entities_handler.remove_child(player)
 	set_area("Other World")
 	set_map("North Kai's Planet")
 	player.position = Vector2(-72, 20)
-	ysort.add_child(player)
+	entities_handler.add_child(player)
 	player.sprite.flip_h = false
 	player.sprite.play("Halo")
 	yield(Utility.pause(1.5), "completed")
@@ -312,14 +314,14 @@ func update_tutorial_data(name_field: String) -> void:
 
 func load_state_item() -> void:
 	if local_area_data[actual_map.map_name].has("Items"):
-		actual_map.set_state_items(local_area_data[actual_map.map_name]["Items"])
+		entities_handler.set_state_items(local_area_data[actual_map.map_name]["Items"])
 		
 func update_state_item(id: int) -> void:
 	local_area_data[actual_map.map_name]["Items"][id] = false
 
 func load_state_npc_mission() -> void:
 	if local_area_data[actual_map.map_name].has("Npcs"):
-		actual_map.set_state_mission_npcs(local_area_data[actual_map.map_name]["Npcs"])
+		entities_handler.set_state_mission_npcs(local_area_data[actual_map.map_name]["Npcs"])
 
 func update_state_mission(name_npc: String, state: String) -> void:
 	local_area_data[actual_map.map_name]["Npcs"][name_npc] = state

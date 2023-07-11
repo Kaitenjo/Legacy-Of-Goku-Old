@@ -1,3 +1,4 @@
+
 extends Control
 
 onready var actual_interface: Control = $Detector
@@ -5,8 +6,8 @@ onready var actual_interface: Control = $Detector
 func _ready() -> void:
 	disable()
 	Events.connect("change_scouter_interface", self, "change_interface")
-	Events.emit_signal("get_entities_in_scouter_range")
 	Events.connect("send_entities_in_scouter_range", self, "set_entities")
+	Events.emit_signal("get_entities_in_scouter_range")
 	rect_scale = Settings.resolution
 
 func init() -> void:
@@ -50,7 +51,7 @@ func load_interface() -> void:
 	enable()
 
 func set_entities(entities: Array) -> void:
-	var val = FileManager.load_file(Paths.SETTINGS)["zoom_camera"]
+	var val = FileManager.load_file(Paths.SETTINGS).get("zoom_camera")
 	var scale: Vector2 = Vector2(5.5, 5.5) if val == 0 else Vector2(5.5, 5.5) - (val * (Vector2(3, 3)) / 8)
 	var entities_scouter_scenes = load(Paths.ENTITY_SCOUTER)
 	for entity in entities:

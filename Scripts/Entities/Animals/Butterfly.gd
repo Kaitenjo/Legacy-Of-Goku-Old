@@ -1,6 +1,6 @@
 extends Animal
 		
-func post_action_ended() -> void:
+func post_action_completed() -> void:
 	action_choosed = false
 
 func play_animation(name_animation: String) -> void:

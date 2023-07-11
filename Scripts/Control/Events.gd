@@ -12,7 +12,7 @@ signal level_up_animation
 signal start_level_up
 signal check_open_level_up(val)
 signal open_interface(type, data)
-signal check_collision(vector) #used to check if player can teleport player -> ysort
+signal check_collision(vector)
 signal checked_collision(position)
 signal is_colliding
 signal death
@@ -41,7 +41,7 @@ signal send_entities_in_scouter_range(enemies)
 signal show_entities_sprite
 
 signal boss_defeated
-signal ended_update_experience
+signal update_experience_completed
 signal initialize_boss_bar(boss_health, boss_name)
 signal update_boss_bar_health(val)
 signal hide_boss_bar

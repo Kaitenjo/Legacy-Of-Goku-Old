@@ -21,7 +21,7 @@ func physics_process(delta: float) -> int:
 	if player.hit:
 		return State.Hit
 		
-	if ended:
+	if completed:
 		if get_input_vector():
 			return State.Run if Input.is_action_pressed("running") else State.Walk
 		else:
@@ -37,14 +37,14 @@ func enter():
 	play_ki_blast_animation()
 	new_ki_blast(direction)
 	
-	AudioManager.play_combact_sound("KiBlast" + str(Utility.random_int(1, 2)) )
+	AudioManager.play_combact_sound("KiBlast" + str(Utility.random_int(1, 2)))
 	
 	if not yield(player.wait(0.3), "completed"): return
 	can_concatenate = true
 	
 	if not yield(player.wait(0.3), "completed"): return
 	can_concatenate = false
-	ended = true
+	completed = true
 	direction = Direction.Directions.NONE
 
 func set_ki_blast_direction(direction: int) -> int:

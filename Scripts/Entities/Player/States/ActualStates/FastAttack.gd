@@ -10,7 +10,7 @@ func physics_process(delta: float) -> int:
 		return State.Hit
 		
 	player.move_and_slide(vector_direction * INCREASE)
-	if ended:
+	if completed:
 		if get_input_vector():
 			return State.Run if Input.is_action_pressed("running") else State.Walk
 		else:
@@ -31,7 +31,7 @@ func specific_enter() -> void:
 	
 	vector_direction = Vector2.ZERO
 	if not yield(player.wait(0.25), "completed"): return
-	ended = true
+	completed = true
 	
 func specific_exit():
 	player.disable_base_attack()

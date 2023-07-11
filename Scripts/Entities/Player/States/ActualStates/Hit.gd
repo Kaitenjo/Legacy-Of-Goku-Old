@@ -6,7 +6,7 @@ var vector_direction: Vector2 = Vector2.ZERO
 func physics_process(delta: float) -> int:
 	player.move_and_slide(vector_direction * INCREASE)
 	
-	if ended:
+	if completed:
 		if not player.stats.get("Actual Health"):
 			return State.Dead
 			
@@ -33,7 +33,7 @@ func enter() -> void:
 	vector_direction = Direction.get_opposite_vector(player.direction)
 	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)) )
 	if not yield(player.wait(0.5), "completed"): return
-	ended = true
+	completed = true
 
 func specific_exit() -> void:
 	vector_direction = Vector2.ZERO

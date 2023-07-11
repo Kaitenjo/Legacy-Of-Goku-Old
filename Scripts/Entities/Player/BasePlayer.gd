@@ -15,7 +15,6 @@ var state_unchanged: bool = true
 var direction8: int 
 var hit: bool = false
 var hit_area: AttackArea
-var states: Node
 var sprite_name: String
 var character_name: String
 var actions: Array = [
@@ -36,6 +35,8 @@ func _ready() -> void:
 	Events.connect("use_item", self, "use_item")
 	Events.connect("grab_health_drop", self, "grab_health_drop")
 	Events.connect("grab_energy_drop", self ,"grab_energy_drop")
+	states.connect("state_changed", state_timer, "state_changed")
+	add_child(state_timer)
 	energy_regeneration()
 
 func load_character(character_name: String, character_data: Dictionary):
@@ -64,9 +65,6 @@ func reset():
 func _input(event: InputEvent) -> void:
 	states.input(event)
 
-func _physics_process(delta: float) -> void:
-	states.physics_process(delta)
-
 func disable():
 	set_process_input(false)
 	set_physics_process(false)
@@ -85,7 +83,7 @@ func enable_change_map(direction: int) -> void:
 	set_physics_process(true)
 
 func end_change_map() -> void:
-	states.states[PlayerBaseState.State.ChangeMap].ended()
+	states.states[PlayerBaseState.State.ChangeMap].completed()
 	set_physics_process(false)
 	set_collision_layer_bit(0, true)
 	set_collision_mask_bit(1, true)
@@ -141,11 +139,6 @@ func stop_shake() -> void:
 
 func save() -> Dictionary:
 	return stats
-		
-func wait(time: float) -> bool:
-	var timer = StateTimer.new()
-	states.connect("state_changed", timer, "state_changed")
-	return yield(timer.wait(time), "completed")
 
 #STATS REGION
 func energy_regeneration():
@@ -175,17 +168,6 @@ func set_damage(area: AttackArea) -> void:
 		stats["Actual Health"] = 0
 			
 	Events.emit_signal("update_health", stats["Actual Health"])
-
-func base_use_energy(val: int) -> void:
-	use_energy(val)
-	energy_regeneration()
-	
-func ray_use_energy(val: int) -> void:
-	use_energy(val)
-	
-func use_energy(val: int) -> void:
-	stats["Actual Energy"] = stats.get("Actual Energy") - val if stats.get("Actual Energy") - val >= 0 else 0
-	Events.emit_signal("update_energy", stats.get("Actual Energy"))
 	
 func long_attack_use_energy() -> void:
 	long_attack_running = true
@@ -197,12 +179,23 @@ func long_attack_use_energy() -> void:
 func usage_long_energy() -> void:
 	yield(Utility.pause(0), "completed") #HANDLE ASYNCRONYSM
 	while long_attack_running:
-		ray_use_energy(0)
+		ray_use_energy()
 		if not stats.get("Actual Energy"):
 			Events.emit_signal("stop_long_attack")
 		yield(Utility.pause(0.05), "completed")
 		
 	energy_regeneration()
+
+func base_use_energy(val: int) -> void:
+	use_energy(val)
+	energy_regeneration()
+	
+func ray_use_energy() -> void:
+	use_energy(0)
+
+func use_energy(val: int) -> void:
+	stats["Actual Energy"] = stats.get("Actual Energy") - val if stats.get("Actual Energy") - val >= 0 else 0
+	Events.emit_signal("update_energy", stats.get("Actual Energy"))
 	
 func use_item(bonus_stats: Dictionary) -> void:
 	for string in ["Health", "Energy"]:
@@ -231,11 +224,11 @@ func check_enough_energy(val: float) -> bool:
 	return true if stats["Actual Energy"] >= val else AudioManager.play_interface_sound("ActionNotAllowed")
 
 func update_experience(val: int) -> void:
-	if stats["Actual Exp"] + val < stats["Exp Next Level"]:
+	yield(Utility.pause(0), "completed")
+	if stats.get("Actual Exp") + val < stats.get("Exp Next Level"):
 		stats["Actual Exp"] += val
 		Events.emit_signal("update_experience", val)
-		yield(Utility.pause(0), "completed")
-		Events.emit_signal("ended_update_experience")
+		Events.emit_signal("update_experience_completed")
 	else:
 		level_up(val)
 
@@ -247,14 +240,14 @@ func level_up(val: int) -> void:
 	var increase_energy: int = 0
 	var new_val = val
 	
-	while new_val >= stats["Exp Next Level"] - stats["Actual Exp"]:
-		new_val -= (stats["Exp Next Level"] - stats["Actual Exp"])
+	while new_val >= stats.get("Exp Next Level") - stats.get("Actual Exp"):
+		new_val -= (stats.get("Exp Next Level") - stats.get("Actual Exp"))
 		
 		increase_attack += Utility.random_int(0, 3)
 		increase_power += Utility.random_int(0, 3)
 		increase_endurance += Utility.random_int(0, 3)
-		increase_health += Utility.random_int(1, 5) + ceil(stats["Max Health"]/20)
-		increase_energy += Utility.random_int(1, 5) + ceil(stats["Max Energy"]/20)
+		increase_health += Utility.random_int(1, 5) + ceil(stats.get("Max Health")/20)
+		increase_energy += Utility.random_int(1, 5) + ceil(stats.get("Max Energy")/20)
 		
 		stats["Actual Exp"] = 0
 		stats["Level"] += 1
@@ -267,26 +260,26 @@ func level_up(val: int) -> void:
 	stats["Max Energy"] += increase_energy
 	stats["Actual Exp"] += new_val
 	
-	stats["Actual Health"] = stats["Max Health"]
-	stats["Actual Energy"] = stats["Max Energy"]
+	stats["Actual Health"] = stats.get("Max Health")
+	stats["Actual Energy"] = stats.get("Max Energy")
 	
 	var in_queue: Array = []
 	Events.emit_signal("check_open_level_up", in_queue)
 	if in_queue[0]:
 		yield(Events, "start_level_up")
 	
-	Events.emit_signal("open_interface", "LevelUp", [stats["Level"], stats["Actual Exp"], 
-	stats["Exp Next Level"],stats["Attack"], increase_attack, stats["Power"], increase_power,
-	stats["Endurance"], increase_endurance, stats["Max Health"], increase_health, 
-	stats["Max Energy"], increase_energy])
+	Events.emit_signal("open_interface", "LevelUp", [stats.get("Level"), stats.get("Actual Exp"), 
+	stats.get("Exp Next Level"), stats.get("Attack"), increase_attack, stats.get("Power"), increase_power,
+	stats.get("Endurance"), increase_endurance, stats.get("Max Health"), increase_health, 
+	stats.get("Max Energy"), increase_energy])
 	
 	sprite.flip_h = false
 	sprite.play("Level Up")
 	yield(sprite, "animation_finished")
 	play_animation(["Stand"])
 
-func map_entity_scouter() -> EntityScouter.MappedEntity:
-	return EntityScouter.MappedEntity.new(character_name + "/" + sprite_name, get_global_transform_with_canvas().origin, "Player", stats, sprite.animation, sprite.flip_h)
+func map_entity_scouter() -> BaseEntity.MappedEntity:
+	return BaseEntity.MappedEntity.new(character_name + "/" + sprite_name, get_global_transform_with_canvas().origin, "Player", stats, sprite.animation, sprite.flip_h)
 	
 func _on_VerticalHitBox_area_entered(area):
 	if not hit:

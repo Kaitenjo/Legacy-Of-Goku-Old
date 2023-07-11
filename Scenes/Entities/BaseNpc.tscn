@@ -1,30 +1,49 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=8 format=2]
 
-[ext_resource path="res://Scripts/Entities/Npc/BaseNpc.gd" type="Script" id=1]
+[ext_resource path="res://Scripts/Entities/Npc/States/BaseStates/BasePathState.gd" type="Script" id=1]
 [ext_resource path="res://Scenes/Interface/CommandLabel.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scripts/Entities/Npc/BaseNpc.gd" type="Script" id=3]
+[ext_resource path="res://Scripts/Entities/Npc/States/ActualStates/Walk.gd" type="Script" id=4]
+[ext_resource path="res://Scripts/Entities/Npc/States/StateManager.gd" type="Script" id=5]
 
-[sub_resource type="RectangleShape2D" id=2]
+[sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 25, 27.5 )
 
-[sub_resource type="RectangleShape2D" id=4]
-extents = Vector2( 40, 36.25 )
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 1.635, 0.593 )
 
-[sub_resource type="RectangleShape2D" id=5]
-extents = Vector2( 5.5, 2 )
-
-[node name="Npc" type="KinematicBody2D" groups=["Npc"]]
-collision_layer = 257
+[node name="Node" type="KinematicBody2D"]
+collision_layer = 769
 collision_mask = 0
-script = ExtResource( 1 )
+script = ExtResource( 3 )
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="CommandLabel" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Control" parent="CommandLabel" instance=ExtResource( 2 )]
+margin_top = -27.0
+margin_bottom = -27.0
+rect_scale = Vector2( 0.4, 0.4 )
+
+[node name="StateManager" type="Node" parent="."]
+script = ExtResource( 5 )
+
+[node name="Idle" type="Node" parent="StateManager"]
+script = ExtResource( 1 )
+animations = [ "Stand" ]
+
+[node name="Walk" type="Node" parent="StateManager"]
+script = ExtResource( 4 )
+animations = [ "Walk" ]
+
+[node name="InteractionArea" type="Area2D" parent="."]
 position = Vector2( 0, 12 )
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 position = Vector2( 0, -2.5 )
-shape = SubResource( 2 )
+shape = SubResource( 1 )
 
 [node name="Down" type="Area2D" parent="."]
 position = Vector2( 0, 12 )
@@ -61,32 +80,12 @@ collision_mask = 0
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Up"]
 polygon = PoolVector2Array( -25, 30, -5.359, 5.9, 5.359, 5.9, 25, 30 )
 
-[node name="Timer" type="Timer" parent="."]
-one_shot = true
-
-[node name="NpcCollision" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 512
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcCollision"]
-position = Vector2( 0, 9 )
-shape = SubResource( 4 )
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 0, 16 )
-z_index = 2
-shape = SubResource( 5 )
+position = Vector2( 0, 17.3008 )
+shape = SubResource( 2 )
 
-[node name="CommandLabel" type="Node2D" parent="."]
-z_index = 10
-
-[node name="Control" parent="CommandLabel" instance=ExtResource( 2 )]
-margin_top = -27.0
-margin_bottom = -27.0
-rect_scale = Vector2( 0.4, 0.4 )
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_Area2D_body_exited"]
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_InteractionArea_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_InteractionArea_body_exited"]
 [connection signal="body_entered" from="Down" to="." method="_on_Down_body_entered"]
 [connection signal="body_exited" from="Down" to="." method="_on_Down_body_exited"]
 [connection signal="body_entered" from="Left" to="." method="_on_Left_body_entered"]
@@ -95,6 +94,3 @@ rect_scale = Vector2( 0.4, 0.4 )
 [connection signal="body_exited" from="Right" to="." method="_on_Right_body_exited"]
 [connection signal="body_entered" from="Up" to="." method="_on_Up_body_entered"]
 [connection signal="body_exited" from="Up" to="." method="_on_Up_body_exited"]
-[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
-[connection signal="area_entered" from="NpcCollision" to="." method="_on_NpcCollision_area_entered"]
-[connection signal="area_exited" from="NpcCollision" to="." method="_on_NpcCollision_area_exited"]

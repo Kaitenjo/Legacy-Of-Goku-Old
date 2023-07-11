@@ -7,7 +7,7 @@ var destroyed = false
 func _on_Area2D_area_entered(area):
 	if not area.type == "Ray" and hits > 0:
 		hits -= 1
-		yield(Utility.shake($AnimatedSprite, "position", $AnimatedSprite.position, 0.29, -7, -7), "completed")
+		yield(Utility.shake($AnimatedSprite, "position", $AnimatedSprite.position, 0.29, -7, 7), "completed")
 	elif not destroyed:
 		destroyed = true
 		remove_child($CollisionShape2D)

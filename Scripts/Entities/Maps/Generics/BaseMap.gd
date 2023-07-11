@@ -49,6 +49,24 @@ func load_enemies(enemies: Array) ->  void:
 		actual_enemy = enemy_scene.instance()
 		actual_enemy.script = load(Paths.ENEMIES_SCRIPTS + enemy.name + ".gd")
 		$YSort.add_child(actual_enemy.init(enemy.name, enemy.position, enemy.increase, $Navigation, enemy.path, enemy.direction, enemy.left_animation, enemy.is_boss))
+		
+func load_npcs(npcs: Array) ->  void:
+	var npc_scene = load(Paths.NPC)
+	for npc_data in npcs:
+		var npc = npc_scene.instance().init(npc_data.name, npc_data.position, $Navigation, npc_data.dialogues, npc_data.path, npc_data.type, npc_data.random_walk)
+		if npc_data.random_walk:
+			var area: Area2D = Area2D.new()
+			var collision: CollisionShape2D = CollisionShape2D.new()
+			collision.shape = RectangleShape2D.new()
+			collision.shape.extents = Vector2(20, 20)
+			area.position = npc_data.position + npc.get_node("InteractionArea").position
+			area.set_collision_mask_bit(0, false)
+			area.set_collision_layer_bit(0, false)
+			area.set_collision_mask_bit(9, true)
+			area.add_child(collision)
+			area.connect("body_exited", npc, "bounds_exited") 
+			$YSort.add_child(area)
+		$YSort.add_child(npc)
 	
 func open_dialogue(new_data, wait_time):
 	Events.emit_signal("open_interface", "Dialogue", new_data)
@@ -57,14 +75,5 @@ func open_dialogue(new_data, wait_time):
 	
 func close_dialogue_box():
 	emit_signal("end_action")
-
-func set_state_items(data):
-	if not data.empty():
-		for child in $YSort.get_children():
-			if child.is_in_group("Item"): child.set_state_item(data[child.id])
-
-func set_state_mission_npcs(data):
-	for value in data.keys():
-		$YSort.get_node(value).load_state_mission(data[value])
 	
 	

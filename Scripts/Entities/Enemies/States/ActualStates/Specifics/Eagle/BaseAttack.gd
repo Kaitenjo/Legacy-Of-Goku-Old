@@ -14,7 +14,7 @@ func physics_process(delta: float) -> int:
 		enemy.has_hit = false
 		enemy.states.emit_signal("state_changed")
 		
-	if ended:
+	if completed:
 		return State.Idle
 	
 	enemy.move_and_collide(vector_attack.normalized() * 200 * delta)
@@ -34,8 +34,8 @@ func enter():
 		vector_attack = Vector2.ZERO
 		enemy.disable_base_attack()
 		if not yield(enemy.wait(0.5 + randf()), "completed"): return
-		ended = true
+		completed = true
 	else:
 		if not yield(enemy.wait(0.8), "completed"): return
-		ended = true
+		completed = true
 		
