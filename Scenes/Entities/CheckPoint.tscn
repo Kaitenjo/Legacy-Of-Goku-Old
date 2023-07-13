@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Scripts/Entities/CheckPoint.gd" type="Script" id=1]
 [ext_resource path="res://Textures/Gui/CheckPoint.png" type="Texture" id=2]
@@ -7,9 +7,6 @@
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 21.1792
 height = 0.0
-
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 40, 36.25 )
 
 [node name="CheckPoint" type="Area2D" groups=["CheckPoint"]]
 position = Vector2( 529.574, 292.009 )
@@ -25,14 +22,6 @@ texture = ExtResource( 2 )
 [node name="Range" type="CollisionShape2D" parent="."]
 position = Vector2( 0.53302, 0.108185 )
 shape = SubResource( 1 )
-
-[node name="NpcCollision" type="Area2D" parent="."]
-collision_layer = 512
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcCollision"]
-position = Vector2( 0, 3.25 )
-shape = SubResource( 2 )
 
 [node name="CommandLabel" type="Node2D" parent="."]
 z_index = 10

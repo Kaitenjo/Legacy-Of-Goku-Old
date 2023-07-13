@@ -19,21 +19,18 @@ func _init() -> void:
 
 func roshi_porn_magazine_mission():
 	yield(Utility.pause(0), "completed")
+	var mission = Mission.new("MasterRoshi", { "Keys" : {"Porn Magazine #1": 1, "Porn Magazine #2": 1, "Porn Magazine #3": 1 }}, {
+			"Start" : ["MASTER ROSHI: Ehy Goku! Can i ask you a favor? Recently i have started building up my porn magazine collection" , "But i seem to have lost a few. If you come across any will you bring them to me?"],
+			"Progress": ["I'm still missing", "placeholder"],
+			"Completed": []
+		}, {}, true, funcref(self, "post_porn_magazine_mission"))
+		
 	load_npcs([
-		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}, [], "Ally", true),
+		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}, [], "Ally", true, mission),
 		NpcData.new("Krilin/Classic", Vector2(-90, 71.5), {"Default": [["Ehy Goku, you look much stronger than the last time i saw you!"]]}, [], "Ally", true),
 		NpcData.new("Bulma/Classic", Vector2(85, 62), {"Default": [["Is Gohan going to be a great martial artist like you?"]]}, [], "Ally", true),
 		NpcData.new("Gohan/Kid", Vector2(-15, 130), {"Default": [["..."]]}, [], "Ally", true)
 	])
-	
-	$YSort/MasterRoshi.set_mission(
-		{ "Keys" : {"Porn Magazine #1": 1, "Porn Magazine #2": 1, "Porn Magazine #3": 1 }},
-		{
-			"Start" : ["MASTER ROSHI: Ehy Goku! Can i ask you a favor? Recently i have started building up my porn magazine collection" , "But i seem to have lost a few. If you come across any will you bring them to me?"],
-			"Progress": ["I'm still missing", "placeholder"],
-			"Completed": []},
-		 {}, true, funcref(self, "post_porn_magazine_mission")
-	)
 	
 	var item_scene: PackedScene = load(Paths.ITEM)
 	$YSort.add_child(item_scene.instance().init(0, "Keys", "Porn Magazine #1", Vector2(240, -185)))

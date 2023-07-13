@@ -18,8 +18,8 @@ signal is_colliding
 signal death
 signal enable_player
 signal stop_long_attack
-signal player_entered(entity)
-signal player_exited(entity)
+signal player_enter(entity)
+signal player_leave(entity)
 
 signal get_item
 signal show_item(icon_item)

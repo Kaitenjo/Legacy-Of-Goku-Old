@@ -31,7 +31,7 @@
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/CaveEntrance.png" type="Texture" id=29]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/GokuHouseShadow.png" type="Texture" id=30]
 [ext_resource path="res://Scenes/Entities/Animals/Butterfly.tscn" type="PackedScene" id=31]
-[ext_resource path="res://Scenes/Entities/MapAccessPoint.tscn" type="PackedScene" id=32]
+[ext_resource path="res://Scenes/Entities/WorldMapAccess.tscn" type="PackedScene" id=32]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/Grass2.png" type="Texture" id=33]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/SonGohanRoof.png" type="Texture" id=34]
 

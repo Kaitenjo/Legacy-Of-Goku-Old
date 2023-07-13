@@ -11,7 +11,7 @@ func _ready() -> void:
 	if chest:
 		$Chest.visible = true
 	else:
-		$Item.texture = load(Paths.ITEMS_TEXTURES + Info.get_items()[item_class][item_name]["Icon"] + ".png")
+		$Item.texture = load(Paths.ITEMS_TEXTURES + Info.get_items().get(item_class).get(item_name).get("Icon") + ".png")
 		$Item.visible = true
 
 func init(id: int , item_class: String, item_name: String, position: Vector2) -> StaticBody2D:
@@ -34,7 +34,7 @@ func set_state_item(closed: bool) -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interaction"):
 		disable_input()
-		Events.emit_signal("player_exited", self)
+		Events.emit_signal("player_leave", self)
 		if chest:
 			$Chest.play("Open")
 			AudioManager.play_environment_sound("OpenChest")
@@ -55,12 +55,10 @@ func disable_input() -> void:
 	$CommandLabel/Control.hide()
 			
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
-	enable_input()
-	Events.emit_signal("player_entered", self)
+	Events.emit_signal("player_enter", self)
 
 func _on_Area2D_body_exited(body: KinematicBody2D) -> void:
-	disable_input()
-	Events.emit_signal("player_exited", self)
+	Events.emit_signal("player_leave", self)
 	if chest:
 		if $Chest.animation == "Open":
 			$Area2D.queue_free()

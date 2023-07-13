@@ -18,11 +18,12 @@ func _ready():
 	states.start()
 	disable_input()
 	
-func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false) -> BaseNpc:
+func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false, mission = null) -> BaseNpc:
 	self.position = position
 	self.dialogues = dialogues
 	self.type = type
 	self.navigation = navigation
+	self.mission = mission
 	set_name(name.split("/")[0])
 	
 	self.icon = Utility.load_icon_texture(name)
@@ -37,9 +38,6 @@ func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: 
 
 func load_state_mission(state: String) -> void:
 	mission.load_state(state)
-
-func set_mission(items_required: Dictionary, mission_dialogues: Dictionary, rewards: Dictionary, is_main_event: bool, post_main_mission: Object = null) -> void:
-	mission = Mission.new(name, items_required, mission_dialogues, rewards, is_main_event, post_main_mission)
 
 func _input(event):
 	if Input.is_action_just_pressed("interaction") and areas_entered[0] == Direction.get_opposite_direction(player.direction):
@@ -99,7 +97,6 @@ func disable_process() -> void:
 	
 func enable():
 	enable_process()
-	enable_input()
 	state_timer.resume()
 
 func disable():
@@ -117,10 +114,10 @@ func set_direction(new_direction: int) -> void:
 
 #AreaRegion
 func _on_InteractionArea_body_entered(body: Player) -> void:
-	Events.emit_signal("player_entered", self)
+	Events.emit_signal("player_enter", self)
 	
 func _on_InteractionArea_body_exited(body: Player) -> void:
-	Events.emit_signal("player_exited", self)
+	Events.emit_signal("player_leave", self)
 
 func _on_Down_body_entered(body: Player) -> void:
 	add(Direction.Directions.DOWN, body)

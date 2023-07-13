@@ -15,8 +15,8 @@ func _ready() -> void:
 	Events.connect("add_drop", self, "add_drop")
 	Events.connect("check_collision", self, "check_collision")
 	Events.connect("death", self, "death")
-	Events.connect("player_entered", self, "set_entity")
-	Events.connect("player_exited", self, "reset_entity")
+	Events.connect("player_enter", self, "add_interaction_entity")
+	Events.connect("player_leave", self, "remove_interaction_entity")
 	Events.connect("enable_entities", self, "enable_entities")
 	Events.connect("disable_entities", self, "disable_entities")
 	Events.connect("closed_new_item_dialogue_box", self, "hide_item")
@@ -88,12 +88,12 @@ func disable_entities() -> void:
 	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
 	
 	disable_player()
-	for child in get_children(): if child is BaseEnemy: child.disable()
+	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.disable()
 			
 func enable_entities() -> void:
 	enable_player()
 	if interaction_entities.size(): interaction_entities[0].enable() if interaction_entities[0] is BaseNpc else interaction_entities[0].enable_input() 
-	for child in get_children(): if child is BaseEnemy: child.enable()
+	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.enable()
 
 func death():
 	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
@@ -115,12 +115,14 @@ func enable_player() -> void:
 func disable_player() -> void:
 	$Player.disable()
 
-func set_entity(entity: Node2D) -> void:
+func add_interaction_entity(entity: Node2D) -> void:
 	interaction_entities.append(entity)
+	if interaction_entities.size() == 1: entity.enable_input()
 		
-func reset_entity(entity: Node2D) -> void:
+func remove_interaction_entity(entity: Node2D) -> void:
+	if entity == interaction_entities[0]: entity.disable_input()
 	interaction_entities.erase(entity)
-	if interaction_entities.size() > 1: interaction_entities[0].enable_input()
+	if interaction_entities.size() > 0: interaction_entities[0].enable_input()
 	
 func reset_index_dialogues_npc(new_character: String) -> void:
 	for child in get_children():
@@ -135,7 +137,7 @@ func entity_out_scouter_range(entity: KinematicBody2D) -> void:
 
 func get_entities_in_scouter_range() -> void:
 	yield(Utility.pause(0), "completed")
-#	for entity in entities_in_scouter_range: entity.sprite.visible = false
+	for entity in entities_in_scouter_range: entity.sprite.visible = false
 	Events.emit_signal("send_entities_in_scouter_range", entities_in_scouter_range)
 
 func show_entities_sprite() -> void:

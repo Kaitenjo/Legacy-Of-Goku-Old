@@ -18,13 +18,11 @@ func _input(_event: InputEvent) -> void:
 		Events.emit_signal("open_interface", "CheckPoint", [])
 
 func _on_CheckPoint_body_entered(body: KinematicBody2D) -> void:
-	enable_input()
-	Events.emit_signal("player_entered", self)
+	Events.emit_signal("player_enter", self)
 	Events.emit_signal("open_interface", "Tutorial", ["CheckPoint", ["\n                This is a Save Point", "          Whenever you step on one \n                  of these platforms,\n            you can press the Q key\n         to save or switch character", "\n             Go ahead and try it out!"]])
 
 func _on_CheckPoint_body_exited(body: KinematicBody2D) -> void:
-	disable_input()
-	Events.emit_signal("player_exited", self)
+	Events.emit_signal("player_leave", self)
 
 	
 

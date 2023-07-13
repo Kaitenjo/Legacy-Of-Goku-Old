@@ -44,9 +44,8 @@ func load_standard_entities() -> void:
 
 func load_enemies(enemies: Array) ->  void:
 	var enemy_scene = load(Paths.ENEMY)
-	var actual_enemy: BaseEnemy
 	for enemy in enemies:
-		actual_enemy = enemy_scene.instance()
+		var actual_enemy = enemy_scene.instance()
 		actual_enemy.script = load(Paths.ENEMIES_SCRIPTS + enemy.name + ".gd")
 		$YSort.add_child(actual_enemy.init(enemy.name, enemy.position, enemy.increase, $Navigation, enemy.path, enemy.direction, enemy.left_animation, enemy.is_boss))
 		

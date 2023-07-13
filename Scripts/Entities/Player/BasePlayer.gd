@@ -152,7 +152,8 @@ func energy_regeneration():
 		yield(Utility.pause(5), "completed")
 		stats["Actual Energy"] += recharge_energy
 		Events.emit_signal("update_energy", stats.get("Actual Energy"))
-		
+
+	yield(Utility.pause(5), "completed")
 	stats["Actual Energy"] = stats["Max Energy"]
 	Events.emit_signal("update_energy", stats.get("Actual Energy"))
 	is_rigenerating = false
@@ -191,7 +192,7 @@ func base_use_energy(val: int) -> void:
 	energy_regeneration()
 	
 func ray_use_energy() -> void:
-	use_energy(0)
+	use_energy(1)
 
 func use_energy(val: int) -> void:
 	stats["Actual Energy"] = stats.get("Actual Energy") - val if stats.get("Actual Energy") - val >= 0 else 0

@@ -21,10 +21,8 @@ func _input(_event: InputEvent) -> void:
 		Events.emit_signal("enter_world_map", player_coords,  player_minimap_coords)
 
 func _on_Access_body_entered(body: KinematicBody2D) -> void:
-	enable_input()
-	Events.emit_signal("player_entered", self)
+	Events.emit_signal("player_enter", self)
 	Events.emit_signal("open_interface", "Tutorial", ["MapAccessPoint", ["        Ahead is a World Map Sign.\n          You can fly high above the\n     ground and visit distant locations\n                   on the world map", "\n      Press The Q Button at the sign \n             to exit to the world map"]])
 
 func _on_Access_body_exited(body: KinematicBody2D) -> void:
-	disable_input()
-	Events.emit_signal("player_exited", self)
+	Events.emit_signal("player_leave", self)
