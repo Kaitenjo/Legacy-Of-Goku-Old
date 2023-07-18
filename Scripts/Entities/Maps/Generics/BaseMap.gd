@@ -45,28 +45,32 @@ func load_standard_entities() -> void:
 func load_enemies(enemies: Array) ->  void:
 	var enemy_scene = load(Paths.ENEMY)
 	for enemy in enemies:
-		var actual_enemy = enemy_scene.instance()
+		var actual_enemy: BaseEnemy = enemy_scene.instance()
 		actual_enemy.script = load(Paths.ENEMIES_SCRIPTS + enemy.name + ".gd")
-		$YSort.add_child(actual_enemy.init(enemy.name, enemy.position, enemy.increase, $Navigation, enemy.path, enemy.direction, enemy.left_animation, enemy.is_boss))
+		actual_enemy = actual_enemy.init(enemy.name, enemy.position, enemy.increase, $Navigation, enemy.path, enemy.direction, enemy.left_animation, enemy.is_boss, enemy.random_walk)
+		if enemy.random_walk: generate_entity_bounds(actual_enemy, 100)
+		$YSort.add_child(actual_enemy)
 		
 func load_npcs(npcs: Array) ->  void:
 	var npc_scene = load(Paths.NPC)
 	for npc_data in npcs:
-		var npc = npc_scene.instance().init(npc_data.name, npc_data.position, $Navigation, npc_data.dialogues, npc_data.path, npc_data.type, npc_data.random_walk)
-		if npc_data.random_walk:
-			var area: Area2D = Area2D.new()
-			var collision: CollisionShape2D = CollisionShape2D.new()
-			collision.shape = RectangleShape2D.new()
-			collision.shape.extents = Vector2(20, 20)
-			area.position = npc_data.position + npc.get_node("InteractionArea").position
-			area.set_collision_mask_bit(0, false)
-			area.set_collision_layer_bit(0, false)
-			area.set_collision_mask_bit(9, true)
-			area.add_child(collision)
-			area.connect("body_exited", npc, "bounds_exited") 
-			$YSort.add_child(area)
+		var npc = npc_scene.instance().init(npc_data.name, npc_data.position, $Navigation, npc_data.dialogues, npc_data.path, npc_data.type, npc_data.random_walk, npc_data.mission, npc_data.exists_left_animation, npc_data.animate_scouter)
+		if npc_data.random_walk: generate_entity_bounds(npc, 20)
 		$YSort.add_child(npc)
-	
+
+func generate_entity_bounds(entity: KinematicBody2D, size_area: int):
+	var area: Area2D = Area2D.new()
+	var collision: CollisionShape2D = CollisionShape2D.new()
+	collision.shape = RectangleShape2D.new()
+	collision.shape.extents = Vector2(size_area, size_area)
+	area.position = entity.position + entity.get_node("InteractionArea").position if entity is BaseNpc else entity.position
+	area.set_collision_mask_bit(0, false)
+	area.set_collision_layer_bit(0, false)
+	area.set_collision_mask_bit(9, true)
+	area.add_child(collision)
+	area.connect("body_exited", entity, "bounds_exited") 
+	$YSort.add_child(area)
+		
 func open_dialogue(new_data, wait_time):
 	Events.emit_signal("open_interface", "Dialogue", new_data)
 	yield(self, "end_action")

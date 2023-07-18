@@ -6,9 +6,9 @@ var current_option: int = 0
 func _ready() -> void:
 	set_process_input(false)
 	new_settings = FileManager.load_file(Paths.SETTINGS)
-	$Options/Control.init(new_settings["audio"]["music"], Signals.MUSIC_SIGNAL)
-	$Options/Control2.init(new_settings["audio"]["sfx"], Signals.SFX_SIGNAL)
-	$Options/Control3.init(new_settings["text_speed"], Signals.TEXT_SPEED_SIGNAL)
+	$Options/Control.init(new_settings.get("audio").get("music"), Signals.MUSIC_SIGNAL)
+	$Options/Control2.init(new_settings.get("audio").get("sfx"), Signals.SFX_SIGNAL)
+	$Options/Control3.init(new_settings.get("text_speed"), Signals.TEXT_SPEED_SIGNAL)
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("move_down"): action(3, 0, 1)
@@ -22,8 +22,9 @@ func action(condition: int, limit: int, step: int) -> void:
 	AudioManager.play_interface_sound("ChangeOption")
 
 func reset() -> void:
-	$Options.get_child(current_option).unselect()
-	current_option = 0
+	if current_option:
+		$Options.get_child(current_option).unselect()
+		current_option = 0
 	$Options.get_child(current_option).select()
 
 func open() -> void:

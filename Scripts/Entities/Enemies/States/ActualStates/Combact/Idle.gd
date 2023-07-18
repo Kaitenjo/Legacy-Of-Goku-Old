@@ -9,3 +9,5 @@ func physics_process(delta: float) -> int:
 		
 	return enemy.take_decision()
 
+func specific_exit() -> void:
+	enemy.exit_idle()

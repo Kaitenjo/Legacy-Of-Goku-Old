@@ -96,7 +96,7 @@ const KEY_TO_SCENE: Dictionary = {
 }
 
 #REGION SCRIPTS
-const ATTACK_AREA_SCRIPT: String = "res://Scripts/Entities/Abilities/Area.gd"
+const ATTACK_AREA_SCRIPT: String = "res://Scripts/Entities/Abilities/AttackArea.gd"
 const CHARACTERS_SCRIPTS: String = "res://Scripts/Entities/Characters/"
 const ENEMIES_SCRIPTS: String = "res://Scripts/Entities/Enemies/Ai/"
 const ENEMIES_STATES: String = "res://Scripts/Entities/Enemies/States/ActualStates/Specifics/"

@@ -45,9 +45,9 @@ static func get_opposite_direction(direction: int) -> int:
 	}
 	return vectors[direction]
 	
-static func get_direction_animation(direction: int, exist_left_animation: bool = false) -> String:
+static func get_direction_animation(direction: int, exists_left_animation: bool = false) -> String:
 	var vectors: Dictionary = {
-		Directions.LEFT: "Left" if exist_left_animation else "Right",
+		Directions.LEFT: "Left" if exists_left_animation else "Right",
 		Directions.RIGHT: "Right",
 		Directions.UP: "Up",
 		Directions.DOWN: "Down",

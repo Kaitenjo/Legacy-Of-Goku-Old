@@ -28,6 +28,11 @@ func physics_process(delta: float) -> void:
 func start():
 	change_state()
 
+func resume():
+	if path.size() == 1:
+		current_state.movement.direction = npc.direction
+	current_state.resume()
+	
 func change_state() -> void:
 	npc.disable_process()
 	

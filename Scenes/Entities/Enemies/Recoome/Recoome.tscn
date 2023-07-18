@@ -1,9 +1,10 @@
 [gd_scene load_steps=10 format=2]
 
-[ext_resource path="res://Scripts/Entities/Abilities/Area.gd" type="Script" id=1]
+[ext_resource path="res://Scripts/Entities/Abilities/AttackArea.gd" type="Script" id=1]
 [ext_resource path="res://Scenes/Entities/Enemies/Recoome/Sprite.tscn" type="PackedScene" id=2]
 [ext_resource path="res://Scripts/Entities/Enemies/Recoome/Statistics.gd" type="Script" id=3]
 [ext_resource path="res://Scripts/Entities/Enemies/Raditz/Raditz.gd" type="Script" id=4]
+
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 6, 19.501 )

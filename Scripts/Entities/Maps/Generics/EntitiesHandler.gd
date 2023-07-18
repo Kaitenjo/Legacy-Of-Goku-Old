@@ -92,7 +92,9 @@ func disable_entities() -> void:
 			
 func enable_entities() -> void:
 	enable_player()
-	if interaction_entities.size(): interaction_entities[0].enable() if interaction_entities[0] is BaseNpc else interaction_entities[0].enable_input() 
+	if interaction_entities.size(): 
+		if interaction_entities[0] is BaseNpc: interaction_entities[0].enable()
+		interaction_entities[0].enable_input() 
 	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.enable()
 
 func death():

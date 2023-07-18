@@ -7,7 +7,7 @@
 [ext_resource path="res://Scripts/Entities/Enemies/States/BaseStates/PathState.gd" type="Script" id=5]
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Combact/Walk.gd" type="Script" id=6]
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Combact/Idle.gd" type="Script" id=7]
-[ext_resource path="res://Scripts/Entities/Abilities/Area.gd" type="Script" id=8]
+[ext_resource path="res://Scripts/Entities/Abilities/AttackArea.gd" type="Script" id=8]
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Combact/Hit.gd" type="Script" id=9]
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Combact/HitRay.gd" type="Script" id=10]
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Combact/HitWall.gd" type="Script" id=11]
@@ -16,7 +16,7 @@
 [ext_resource path="res://Scripts/Entities/Enemies/States/ActualStates/Path/Back.gd" type="Script" id=14]
 
 [node name="Enemy" type="KinematicBody2D"]
-collision_layer = 257
+collision_layer = 769
 collision_mask = 0
 script = ExtResource( 3 )
 
@@ -67,11 +67,11 @@ script = ExtResource( 12 )
 animations = [ "" ]
 
 [node name="Sight" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 8
 
 [node name="Check" type="Area2D" parent="."]
-visible = false
 collision_layer = 0
 collision_mask = 8
 

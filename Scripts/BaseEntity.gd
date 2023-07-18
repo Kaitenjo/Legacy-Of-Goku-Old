@@ -3,7 +3,7 @@ class_name BaseEntity
 
 var sprite: AnimatedSprite
 var direction: int = Direction.Directions.DOWN setget set_direction, get_direction
-var exist_left_animation: bool = false
+var exists_left_animation: bool = false
 var states: Node
 var state_timer: StateTimer = StateTimer.new()
 
@@ -17,8 +17,8 @@ func get_direction() -> int:
 	return direction
 
 func play_animation(animations, backward: bool = false) -> void:
-	sprite.flip_h = not exist_left_animation and direction == Direction.Directions.LEFT
-	var animation = get_animation(animations) + " " + Direction.get_direction_animation(direction, exist_left_animation)
+	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
+	var animation = get_animation(animations) + " " + Direction.get_direction_animation(direction, exists_left_animation)
 	sprite.play(animation, backward)
 
 func get_animation(animations: Array) -> String:
@@ -48,11 +48,13 @@ class MappedEntity:
 	var stats: Dictionary
 	var animation: String
 	var flip_h: bool
+	var animate: bool
 	
-	func _init(name: String, position: Vector2, type: String, stats: Dictionary, animation: String, flip_h: bool):
+	func _init(name: String, position: Vector2, type: String, stats: Dictionary, animation: String, flip_h: bool, animate: bool = true):
 		self.name = name
 		self.position = position
 		self.type = type
 		self.stats = stats
 		self.animation = animation
 		self.flip_h = flip_h
+		self.animate = animate

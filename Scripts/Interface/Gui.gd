@@ -59,7 +59,7 @@ func _input(event: InputEvent) -> void:
 		set_process_input(false)
 		Events.emit_signal("update_actual_character_data")
 		menu()
-	elif Input.is_action_just_pressed("back"):
+	elif Input.is_action_just_pressed("open_scouter"):
 		set_process_input(false)
 		level_up_in_queue = true
 		scouter()

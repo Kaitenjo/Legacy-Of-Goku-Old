@@ -112,7 +112,7 @@ __meta__ = {
 position = Vector2( 146, -57 )
 z_index = 1
 frames = SubResource( 1 )
-frame = 2
+frame = 1
 playing = true
 
 [node name="HouseGokuSide" type="Sprite" parent="Sprites"]

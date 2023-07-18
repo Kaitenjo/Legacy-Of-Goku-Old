@@ -9,6 +9,7 @@ func init(sprite_path: String, player_coords: Vector2, minimap_coords: Vector3) 
 	var sprite: AnimatedSprite3D = load(Paths.SPRITE_WORLD_MAP_FOLDER + sprite_path + ".tscn").instance()
 	sprite.set_name("Sprite")
 	add_child(sprite)
+	sprite.play()
 	$Collision.disabled = false
 	set_physics_process(true)
 

@@ -54,9 +54,6 @@ texture = ExtResource( 6 )
 [node name="Options" type="Control" parent="OptionsMenu"]
 margin_right = 40.0
 margin_bottom = 40.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Control" parent="OptionsMenu/Options" instance=ExtResource( 5 )]
 anchor_left = 17.0
@@ -77,6 +74,8 @@ anchor_left = 17.052
 anchor_top = 11.875
 anchor_right = 17.052
 anchor_bottom = 11.875
+margin_left = -2.08002
+margin_right = -2.08002
 text = "Text speed"
 
 [node name="Control4" parent="OptionsMenu/Options" instance=ExtResource( 2 )]

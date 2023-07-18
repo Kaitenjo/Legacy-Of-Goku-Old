@@ -5,7 +5,9 @@ var increase: int
 
 func specific_process(delta: float) -> void:
 	if path.size() > 1:
-		enemy.move_and_collide(enemy.position.direction_to(path[1]).normalized() * increase * delta)
+		if enemy.move_and_collide(enemy.position.direction_to(path[1]).normalized() * increase * delta):
+			emit_signal("movement_completed")
+			return
 		if abs(path[1].x - enemy.position.x) < 2 and abs(path[1].y - enemy.position.y) < 2:
 			path.remove(1)
 	else:

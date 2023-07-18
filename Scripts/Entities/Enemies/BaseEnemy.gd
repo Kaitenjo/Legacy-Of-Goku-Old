@@ -1,4 +1,4 @@
-extends BaseEntity
+ extends BaseEntity
 class_name BaseEnemy
 
 const LAYER: int = 2 #set_collision_mask 0 BASED
@@ -12,7 +12,7 @@ var player
 var navigation: Navigation2D
 var hit: bool = false
 var just_hit: bool = false
-var player_in_range: bool = false
+var is_in_base_attack_range: bool = false
 var waiting_for_attack: bool = false
 var hit_by_long_attack: bool = false
 var long_attack_exited: bool = false
@@ -38,7 +38,7 @@ func _ready():
 		enable()
 	else: states.start()
 	
-func init(name: String, position: Vector2, increase: int, navigation: Navigation2D, path: Array = [], exist_left_animation = false, is_boss: bool = false, boss_initial_direction: int = Direction.Directions.NONE) -> BaseEnemy:
+func init(name: String, position: Vector2, increase: int, navigation: Navigation2D, path: Array = [], exists_left_animation = false, is_boss: bool = false, boss_initial_direction: int = Direction.Directions.NONE, random_walk: bool = false) -> BaseEnemy:
 	set_sprite(name)
 	load_collisions(name)
 	load_specific_states(name)
@@ -47,7 +47,7 @@ func init(name: String, position: Vector2, increase: int, navigation: Navigation
 	self.initial_position = position
 	self.position = position
 	self.increase = increase
-	self.exist_left_animation = exist_left_animation
+	self.exists_left_animation = exists_left_animation
 	self.navigation = navigation
 	self.is_boss = is_boss
 	
@@ -59,7 +59,7 @@ func init(name: String, position: Vector2, increase: int, navigation: Navigation
 		stats[key] = temp_stats[key]
 	
 	states = $PathManager
-	states.init(path, self)
+	states.init(path, self, random_walk)
 	$CombactManager.init(self)
 	
 	set_life_bar()
@@ -134,48 +134,26 @@ func change_state_machine(state: int = 0):
  
 func take_decision() -> int:
 	if not can_decide: return 0
-	var state = 0
 	
 	match states.current_key:
-		1:
-			if just_hit:
-				just_hit = false
-				states.get_node("Walk").set_target("Player")
-				state = 2
-			elif player_in_range:
-				if not waiting_for_attack:
-					can_decide = false
-					waiting_for_attack = true
-					var time = Utility.random_int(0, 1)
-					timer_decision.wait_time = time
-					timer_decision.start()
-				else:
-					waiting_for_attack = false
-					state = 3
-			else:
-				var rand = Utility.random_int(1, 100)
-				if rand <= 65:
-					states.get_node("Walk").set_target("Player")
-					state = 2
-				else:
-					state = 1
-					
-			return state
-		2:
-			if player_in_range:
-				state =  3 if Utility.random_int(1, 100) <= 65 else 1
-#			else:
-#				var rand = Utility.random_int(1, 100)
-#				if rand <= 20:
-#					state = 1
-#				else:
-#					state = 2
-#					states.get_node("Walk").set_target("Player")
-				
-			return state
-			can_decide = true
+		1: return idle()
+		2: return walk()
 
 	return 0
+
+func idle() -> int:
+	return 0
+
+func exit_idle() -> void:
+	waiting_for_attack = false
+
+func walk() -> int:
+	return 0
+
+func wait_after_decision(start: int, end: int, increase: float):
+	can_decide = false
+	timer_decision.wait_time = rand_range(start, end) + increase
+	timer_decision.start()
 
 func active_decide():
 	can_decide = true
@@ -332,11 +310,16 @@ func _on_Sight_area_exited(area):
 	seen_player = false
 	
 func _on_Check_area_entered(area):
-	player_in_range = true
+	is_in_base_attack_range = true
 
 func _on_Check_area_exited(area):
-	player_in_range = false
+	is_in_base_attack_range = false
 
+func bounds_exited(body: BaseEnemy):
+	#To handle another npc inside the area of this npc
+	if body == self and states == $PathManager:
+		states.bounds_exited()
+		
 func aggro_left() -> void:
 	if is_boss: return
 	timer_aggro.stop()

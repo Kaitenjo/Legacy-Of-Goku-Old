@@ -12,8 +12,7 @@ signal state_changed
 	
 func physics_process(delta: float) -> void:
 	var new_state = current_state.physics_process(delta)
-	if new_state != EnemyPathState.State.Null:
-		change_state(new_state)
+	if new_state: change_state(new_state)
 
 func change_state(new_state: int) -> void:
 	enemy.disable()

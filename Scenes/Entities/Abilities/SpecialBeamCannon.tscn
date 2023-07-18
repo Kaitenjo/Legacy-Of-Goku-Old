@@ -4,7 +4,7 @@
 [ext_resource path="res://Textures/Abilities/Makankosappo/Head1.png" type="Texture" id=2]
 [ext_resource path="res://Textures/Abilities/Makankosappo/Head2.png" type="Texture" id=3]
 [ext_resource path="res://Textures/Abilities/Makankosappo/Horizontal.png" type="Texture" id=4]
-[ext_resource path="res://Scripts/Entities/Abilities/Area.gd" type="Script" id=5]
+[ext_resource path="res://Scripts/Entities/Abilities/AttackArea.gd" type="Script" id=5]
 [ext_resource path="res://Textures/Abilities/Makankosappo/Hand2.png" type="Texture" id=6]
 [ext_resource path="res://Textures/Abilities/Makankosappo/Hand1.png" type="Texture" id=7]
 
@@ -34,6 +34,7 @@ animations = [ {
 script = ExtResource( 1 )
 
 [node name="Body" type="KinematicBody2D" parent="."]
+collision_layer = 2147483652
 collision_mask = 0
 collision/safe_margin = 0.001
 
@@ -41,7 +42,6 @@ collision/safe_margin = 0.001
 position = Vector2( -7.5, 0.5 )
 frames = SubResource( 1 )
 animation = "Default"
-frame = 1
 playing = true
 flip_h = true
 
@@ -78,7 +78,6 @@ shape = SubResource( 2 )
 [node name="Tail" type="AnimatedSprite" parent="."]
 position = Vector2( 8, 0 )
 frames = SubResource( 5 )
-frame = 1
 playing = true
 flip_h = true
 

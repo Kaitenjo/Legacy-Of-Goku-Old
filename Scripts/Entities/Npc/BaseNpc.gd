@@ -10,6 +10,7 @@ var i: int = 0
 var areas_entered: Array = []
 var player: Player
 var mission: Mission
+var animate_scouter: bool
 
 func _ready():
 	$CommandLabel/Control.init(type)
@@ -18,12 +19,14 @@ func _ready():
 	states.start()
 	disable_input()
 	
-func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false, mission = null) -> BaseNpc:
+func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false, mission = null, exists_left_animation = false, animate_scouter: bool = true) -> BaseNpc:
 	self.position = position
 	self.dialogues = dialogues
 	self.type = type
 	self.navigation = navigation
 	self.mission = mission
+	self.exists_left_animation = exists_left_animation
+	self.animate_scouter = animate_scouter
 	set_name(name.split("/")[0])
 	
 	self.icon = Utility.load_icon_texture(name)
@@ -45,9 +48,9 @@ func _input(event):
 		direction = areas_entered[0]
 		
 		if not mission or mission.get_state() == "Completed":
-			var key: String = player.character_name if dialogues.has(player.character_name) else "Default"
-			open_dialogue(dialogues[key][i])
-			i = 0 if i + 1 == dialogues[key].size() else i + 1
+			var character: String = player.character_name if dialogues.has(player.character_name) else "Default"
+			open_dialogue(dialogues.get(character)[i]) 
+			i = 0 if i + 1 == dialogues[character].size() else i + 1
 		else:
 			if mission.get_state() == "Start":
 				open_dialogue(mission.get_start_dialogues())
@@ -90,7 +93,7 @@ func disable_input() -> void:
 
 func enable_process() -> void:
 	set_physics_process(true)
-	states.current_state.resume()
+	states.resume()
 
 func disable_process() -> void:
 	set_physics_process(false)
@@ -160,4 +163,4 @@ func bounds_exited(body: BaseNpc):
 #EndAreaRegion
 
 func map_entity_scouter() -> BaseEntity.MappedEntity:
-	return BaseEntity.MappedEntity.new(sprite_name, get_global_transform_with_canvas().origin, "Npc", Info.get_computer_data().get(sprite_name), sprite.animation, sprite.flip_h)
+	return BaseEntity.MappedEntity.new(sprite_name, get_global_transform_with_canvas().origin, "Npc", Info.get_computer_data().get(sprite_name), sprite.animation, sprite.flip_h, animate_scouter)

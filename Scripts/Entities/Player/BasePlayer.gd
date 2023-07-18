@@ -90,12 +90,12 @@ func end_change_map() -> void:
 
 #Specific method for state base attack
 func play_attack_animation(animations: Array, backward: bool = false) -> void:
-	sprite.flip_h = not exist_left_animation and direction == Direction.Directions.LEFT
+	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
 	var end_value  = animations.size() - 1 
 	if direction in [Direction.Directions.DOWN, Direction.Directions.UP]:
 		end_value = 1
 		sprite.flip_h = Utility.random_int(0, 1)
-	var animation =  animations[0] if animations.size() == 1 else animations[Utility.random_int(0, end_value)] + " " + Direction.get_direction_animation(direction, exist_left_animation)
+	var animation =  animations[0] if animations.size() == 1 else animations[Utility.random_int(0, end_value)] + " " + Direction.get_direction_animation(direction, exists_left_animation)
 	sprite.play(animation, backward)
 	
 #PROPERTY REGION
@@ -148,14 +148,12 @@ func energy_regeneration():
 	is_rigenerating = true
 	var recharge_energy: int = ceil(stats.get("Max Energy")/20)
 	
-	while stats.get("Actual Energy") + recharge_energy <= stats.get("Max Energy"):
+	while stats.get("Actual Energy") < stats.get("Max Energy"):
 		yield(Utility.pause(5), "completed")
-		stats["Actual Energy"] += recharge_energy
+		var increase = stats.get("Actual Energy") + recharge_energy 
+		stats["Actual Energy"] = increase if increase <= stats.get("Max Energy") else stats.get("Max Energy")
 		Events.emit_signal("update_energy", stats.get("Actual Energy"))
-
-	yield(Utility.pause(5), "completed")
-	stats["Actual Energy"] = stats["Max Energy"]
-	Events.emit_signal("update_energy", stats.get("Actual Energy"))
+	
 	is_rigenerating = false
 	
 func set_damage(area: AttackArea) -> void:

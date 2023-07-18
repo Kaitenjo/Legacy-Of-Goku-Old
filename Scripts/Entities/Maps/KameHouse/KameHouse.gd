@@ -306,7 +306,7 @@ func gohan_kidnapped():
 
 func load_standard_entities() -> void:
 	load_npcs([
-		NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally")
+		NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally", 0, false, false, false)
 	])
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:

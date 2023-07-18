@@ -84,9 +84,7 @@ func gohan_lost_cutscene() -> void:
 		], "Stand Down"), "completed")
 
 	yield(open_dialogue([chichi_icon, ["CHICHI: Gohaaaaaan, where are you? It's time to come in, Gohaaaaan"], "Ally", true, "Cutscene"], 0), "completed")
-
 	yield($YSort/Chichi.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(225, 75), 1.5, "Walk Up")], "Stand Down"), "completed")
-
 	yield(open_dialogue([chichi_icon, ["Gohaaaan... That kid, where did he go this time?! He will be the death of me."], "Ally", true, "Cutscene"], 0), "completed")
 
 	var goku_icon: Texture = Utility.load_icon_texture("Goku/Classic")

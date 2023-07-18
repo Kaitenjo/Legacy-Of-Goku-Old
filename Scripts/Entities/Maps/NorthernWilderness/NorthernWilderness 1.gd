@@ -14,5 +14,5 @@ func load_standard_entities() -> void:
 		NpcData.new("Raditz/Classic", Vector2(0, -100), {
 			"Goku" :[["Go away Kakarot, this map isn't finished yet"]],
 			"Piccolo": [["Did you lost the way to the Mushroom Kingdom, Yoshi?"]], 
-			"Vegeta": [["My prince, i'm sorry but this map hasn't been finished yet"]]}, [BaseEntity.PathMovement.new(3)], "Enemy")
+			"Vegeta": [["My prince, i'm sorry but this map hasn't been finished yet"]]}, [BaseEntity.PathMovement.new(3)], "Enemy", false, null, true)
 	])

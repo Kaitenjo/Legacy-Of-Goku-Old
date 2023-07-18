@@ -28,7 +28,7 @@ extents = Vector2( 6.48191, 2.28551 )
 extents = Vector2( 525, 300 )
 
 [node name="Player" type="KinematicBody2D"]
-collision_layer = 257
+collision_layer = 1073742081
 collision_mask = 2
 script = ExtResource( 2 )
 
@@ -85,6 +85,7 @@ collision_mask = 48
 [node name="HitWall" type="Area2D" parent="."]
 position = Vector2( 0, 16 )
 z_index = 2
+collision_layer = 1073741825
 collision_mask = 0
 __meta__ = {
 "_edit_lock_": true

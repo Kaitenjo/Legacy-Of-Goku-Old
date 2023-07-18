@@ -12,4 +12,6 @@ func init(enemy: BaseEnemy) -> void:
 	}
 	set_enemy(enemy)
 
-	
+func set_target(type: String) -> void:
+	states.get(CombactState.State.Walk).set_target(type)
+
