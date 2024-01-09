@@ -1,5 +1,8 @@
 extends CombactState
 
+func _ready():
+	animation = "Walk"
+	
 func physics_process(delta: float) -> int:
 	if enemy.hit:
 		enemy.change_state_machine(CombactState.State.Hit)

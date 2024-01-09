@@ -3,25 +3,24 @@ extends Node
 #ABSTRACT CLASS
 class_name BaseState
 
-export (Array) var animations
-
+var animation: String
 var completed: bool = false
 
 func _init():
 	pass
 	
 func enter() -> void:
-	play_animation(animations)
-	specific_enter()
+	play_animation(animation)
+	initialize_state()
 
-func specific_enter() -> void:
+func initialize_state() -> void:
 	pass
 
 func exit() -> void:
 	completed = false
-	specific_exit()
+	reset_state()
 
-func specific_exit() -> void:
+func reset_state() -> void:
 	pass
 	
 func process(delta: float) -> int:
@@ -30,5 +29,5 @@ func process(delta: float) -> int:
 func physics_process(delta: float) -> int:
 	return 0
 	
-func play_animation(animations: Array) -> void:
+func play_animation(animation: String) -> void:
 	pass

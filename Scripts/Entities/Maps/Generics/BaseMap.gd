@@ -1,5 +1,4 @@
 extends Node2D
-
 class_name BaseMap
 
 var limit_left: int = 0

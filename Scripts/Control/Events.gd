@@ -21,6 +21,9 @@ signal stop_long_attack
 signal player_enter(entity)
 signal player_leave(entity)
 
+signal ask_is_world_map_actual_map
+signal response_is_world_map_actual_map(val)
+
 signal get_item
 signal show_item(icon_item)
 signal update_state_item(id_item)
@@ -35,11 +38,13 @@ signal enemy_death(experience, enemy)
 signal entity_in_scouter_range(entity)
 signal entity_out_scouter_range(entity)
 signal add_drop(drop, position)
-signal enter_world_map(player_coords, player_minimap_coords)
+signal enter_world_map
 signal get_entities_in_scouter_range
 signal send_entities_in_scouter_range(enemies)
 signal show_entities_sprite
 
+signal ask_boss_health
+signal response_boss_health(val)
 signal boss_defeated
 signal update_experience_completed
 signal initialize_boss_bar(boss_health, boss_name)
@@ -83,6 +88,8 @@ signal close_interface
 signal close_full_screen_interface
 signal update_actual_character_data
 signal back_to_title_screen
+signal disable_actual_entity
+signal enable_actual_entity
 signal disable_entities
 signal enable_entities 
 signal disable_world_map
@@ -96,7 +103,7 @@ signal send_collision_final_flash(position)
 signal close_dialogue_box(type)
 signal close_name_zone
 
-signal use_item(item)
+signal item_used(item)
 signal disable_input_menu
 signal enable_input_menu
 signal update_inventory(inventory)

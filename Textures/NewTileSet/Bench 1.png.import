@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Trees3.png-bc48093cde069d7e3347cab42f1d1bc9.stex"
+path="res://.import/Bench 1.png-4c5d0463d589cd1cbde22df287c0cf90.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/NewTileSet/Trees3.png"
-dest_files=[ "res://.import/Trees3.png-bc48093cde069d7e3347cab42f1d1bc9.stex" ]
+source_file="res://Textures/NewTileSet/Bench 1.png"
+dest_files=[ "res://.import/Bench 1.png-4c5d0463d589cd1cbde22df287c0cf90.stex" ]
 
 [params]
 

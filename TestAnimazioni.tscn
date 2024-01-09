@@ -24,4 +24,4 @@ tile_data = PoolIntArray( -65538, 535, 0, -65537, 535, 0, -131072, 535, 0, -1310
 script = ExtResource( 1 )
 
 [node name="AnimatedSprite" parent="YSort" instance=ExtResource( 2 )]
-frame = 4
+frame = 0

@@ -1,5 +1,8 @@
 extends CombactState
 
+func _ready():
+	if (not animation): animation = "Stand"
+	
 func physics_process(delta: float) -> int:
 	if enemy.hit:
 		return State.Hit
@@ -9,5 +12,5 @@ func physics_process(delta: float) -> int:
 		
 	return enemy.take_decision()
 
-func specific_exit() -> void:
+func reset_state() -> void:
 	enemy.exit_idle()

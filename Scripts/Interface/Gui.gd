@@ -12,7 +12,7 @@ var dialogue_type: String
 var actual_interface: Control = null
 var name_zone: Control
 var actual_character: String
-var tutorial: Dictionary
+var tutorial: GameData.Tutorial
 var inventory: Dictionary
 var level_up_in_queue: bool = false
 const BAR_POSITIONS: Dictionary = {
@@ -70,11 +70,11 @@ func enable_menu():
 func disable_menu():
 	set_process_input(false)
 	
-func init(tutorial: Dictionary, inventory: Dictionary):
+func init(tutorial: GameData.Tutorial, inventory: Dictionary):
 	self.tutorial = tutorial
 	self.inventory = inventory
 	
-func bars_init(actual_character: String, character_stats: Dictionary):
+func bars_init(actual_character: String, character_stats: GameData.PlayerStats):
 	self.actual_character = actual_character
 	$PlayerBars.init(character_stats)
 	
@@ -201,7 +201,8 @@ func change_character() -> void:
 func close_full_screen_interface() -> void: 
 	close_interface()
 	
-	for bar in [$PlayerBars, $BossBar]: bar.visible = true
+	Events.emit_signal("ask_is_world_map_actual_map")
+	if not yield(Events, "response_is_world_map_actual_map"): for bar in [$PlayerBars, $BossBar]: bar.visible = true
 	yield(show_transition(), "completed")
 	
 	enable_entities()

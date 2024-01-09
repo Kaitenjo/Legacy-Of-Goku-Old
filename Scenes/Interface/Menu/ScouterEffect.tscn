@@ -24,6 +24,6 @@ animations = [ {
 [node name="Sprite" type="AnimatedSprite"]
 z_index = 5
 frames = SubResource( 1 )
-frame = 6
+frame = 3
 playing = true
 script = ExtResource( 12 )

@@ -1,5 +1,8 @@
 extends PlayerBaseState
 
+func _ready():
+	animation = "Stand"
+	
 func input(event: InputEvent) -> int:
 	return check_player_input()
 
@@ -11,7 +14,7 @@ func physics_process(delta: float) -> int:
 		return State.Run if Input.is_action_pressed("running") else State.Walk 
 	return State.Null
 
-func specific_enter():
+func initialize_state():
 	player.direction8 = [4, 6, 8, 2][player.direction]
 	if not yield(player.wait(9), "completed"): return
 	player.sprite.flip_h = false

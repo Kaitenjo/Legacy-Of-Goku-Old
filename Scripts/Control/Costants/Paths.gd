@@ -26,7 +26,7 @@ const NPC = "res://Scenes/Entities/BaseNpc.tscn"
 const ITEM = "res://Scenes/Entities/Item.tscn"
 const MAPS_FOLDER: String = "res://Scenes/Entities/Maps/"
 const WORLD_MAP: String = MAPS_FOLDER + "WorldMap/WorldMap.tscn"
-const PLAYER: String = "res://Scenes/Entities/Player.tscn"
+const PLAYER: String = "res://Scenes/Entities/BasePlayer.tscn"
 const ROCK_DROPS: String = "res://Scenes/Entities/Rocks/"
 const SPRITES: String = "res://Scenes/Entities/Sprites/"
 const ATTACK_BALL: String = SPRITES + "AttackBall.tscn"
@@ -79,6 +79,10 @@ const KEY_TO_SCENE: Dictionary = {
 		"Mountains": "Mountains",
 		"Northern Wilderness 1": "NorthernWilderness 1"
 		},
+	"West City": {
+		"Folder": "WestCity/",
+		"Center": "Center"
+	},
 	"Kami's Lookout": {
 		"Folder": "Kami'sLookout/",
 		"Kami's Lookout": "Kami'sLookout",

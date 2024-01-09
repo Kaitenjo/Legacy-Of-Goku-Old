@@ -43,7 +43,7 @@ tile_data = PoolIntArray( -20709366, 262, 0, -20643822, 15, 0, -20643814, 259, 0
 [node name="StaticBody2D" parent="YSort" instance=ExtResource( 6 )]
 position = Vector2( 8.5, -314 )
 player_coords = Vector2( 1.302, 0.42 )
-player_minimap_coords = Vector2( 0.509, 0.194 )
+player_minimap_coords = Vector2( 0.152, -0.139 )
 
 [node name="Bounds" type="StaticBody2D" parent="YSort"]
 visible = false

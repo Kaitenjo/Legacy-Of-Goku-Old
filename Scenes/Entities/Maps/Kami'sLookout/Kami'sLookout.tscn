@@ -129,8 +129,6 @@ position = Vector2( -0.383, -1.055 )
 
 [node name="StaticBody2D" parent="YSort" instance=ExtResource( 4 )]
 position = Vector2( 2.383, 192.795 )
-player_coords = Vector2( -1.74, -0.25 )
-player_minimap_coords = Vector2( 0.045, 0.286 )
 
 [node name="Collisions" type="Node2D" parent="YSort"]
 visible = false

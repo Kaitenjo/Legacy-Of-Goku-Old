@@ -3,6 +3,9 @@ extends PlayerBaseState
 var base_vector: Vector2
 const increase: int = 5000
 
+func _ready():
+	animation = "Hit Wall"
+	
 func physics_process(delta):
 	if player.hit:
 		return State.Hit
@@ -14,7 +17,7 @@ func physics_process(delta):
 
 	return State.Null
 	
-func specific_enter():
+func initialize_state():
 	base_vector = Direction.get_opposite_vector(player.direction)
 
 	player.start_shake()
@@ -24,5 +27,5 @@ func specific_enter():
 	
 	completed = true
 
-func specific_exit():
+func reset_state():
 	player.stop_shake()

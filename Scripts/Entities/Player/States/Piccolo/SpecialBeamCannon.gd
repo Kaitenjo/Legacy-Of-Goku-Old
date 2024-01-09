@@ -1,7 +1,7 @@
 extends AbilityRayState
 
 func _init():
-	animations = ["Cannon"]
+	animation = "Cannon"
 	ability_scene = load(Paths.SPECIAL_BEAM_CANNON)
 	charge_time = 0.55
 	

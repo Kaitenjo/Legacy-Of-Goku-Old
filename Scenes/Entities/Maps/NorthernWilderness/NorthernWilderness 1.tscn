@@ -36,8 +36,6 @@ tile_data = PoolIntArray( -16056054, 248, 0, -16056053, 248, 0, -15007499, 248, 
 [node name="YSort" parent="." instance=ExtResource( 1 )]
 
 [node name="StaticBody2D" parent="YSort" instance=ExtResource( 3 )]
-player_coords = Vector2( 1.529, -0.74 )
-player_minimap_coords = Vector2( 0.555, 0.358 )
 
 [node name="CheckPoint" parent="YSort" instance=ExtResource( 5 )]
 position = Vector2( 112, -81 )

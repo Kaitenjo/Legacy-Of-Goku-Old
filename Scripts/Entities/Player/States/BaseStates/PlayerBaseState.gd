@@ -1,11 +1,10 @@
 extends BaseState
-
 class_name PlayerBaseState
 
 const input: Array = [
-		["left_stick_left", "left_stick_right", "left_stick_up", "left_stick_down"], 
-		["move_left", "move_right", "move_up", "move_down"]
-	]
+	["left_stick_left", "left_stick_right", "left_stick_up", "left_stick_down"], 
+	["move_left", "move_right", "move_up", "move_down"]
+]
 	
 enum State {
 	Null,
@@ -53,5 +52,5 @@ func get_direction_vector(d: int = player.direction8) -> Vector2:
 	return Vector2(sign(dx), sign(dy)).normalized()
 	
 #PLAYER SHORTCUTS
-func play_animation(animations: Array, backward: bool = false) -> void:
-	player.play_animation(animations, backward)
+func play_animation(animation: String, backward: bool = false) -> void:
+	player.play_animation(animation, backward)

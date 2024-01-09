@@ -112,7 +112,7 @@ __meta__ = {
 position = Vector2( 146, -57 )
 z_index = 1
 frames = SubResource( 1 )
-frame = 1
+frame = 2
 playing = true
 
 [node name="HouseGokuSide" type="Sprite" parent="Sprites"]
@@ -270,8 +270,6 @@ polygon = PoolVector2Array( -116.263, 161.133, -41.75, 161.341, -41.75, 148.341,
 
 [node name="MapAccess" parent="YSort" instance=ExtResource( 32 )]
 position = Vector2( -76.4998, 757.891 )
-player_coords = Vector2( 1.302, 0.42 )
-player_minimap_coords = Vector2( 0.509, 0.194 )
 
 [node name="Roccia9" parent="YSort" instance=ExtResource( 13 )]
 position = Vector2( -109.151, 827.442 )

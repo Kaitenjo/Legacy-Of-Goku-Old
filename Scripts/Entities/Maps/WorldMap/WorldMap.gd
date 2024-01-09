@@ -17,20 +17,21 @@ func _init() -> void:
 	Events.connect("disable_world_map", self, "disable_world_map")
 
 func _ready() -> void:
-	$Player/Minimap.translation.x = 135 * (OS.get_window_size().x / OS.get_window_size().y)
+	pass
+#	$Player/Minimap.translation.x = 135 * (OS.get_window_size().x / OS.get_window_size().y)
 	
-func init(sprite_path: String, player_coords: Vector2, player_minimap_coords: Vector2) -> void:
-	$Player.init(sprite_path, player_coords, Vector3(player_minimap_coords.x, player_minimap_coords.y, 3.5))
+func init(sprite_path: String, name_area: String) -> void:
+	$Player.init(sprite_path, $Icons.get_node(name_area).translation, $Player/Minimap.get_node(name_area).translation)
 	
 	var file_keys: Array = local_world_map_data.keys()
 	file_keys.erase("Name")
 	for key in file_keys:
-		if local_world_map_data[key]["unlocked"]:
-			$Player/Minimap/Minimap.get_child(int(key)).visible = true
+		if local_world_map_data.get(key).get("unlocked"):
+			$Player/Minimap.get_child(int(key)).visible = true
 			$Icons.get_child(int(key)).visible = true
 			$Areas.get_child(int(key)).get_child(0).disabled = false
 		if local_world_map_data[key]["goal"]:
-			$Player/Minimap/Minimap.get_child(int(key)).play("goal")
+			$Player/Minimap.get_child(int(key)).play("goal")
 			
 	for child in $Areas.get_children():
 		child.init()
@@ -44,12 +45,12 @@ func reset() -> void:
 
 func set_goals(icons: Array) -> void:
 	for icon in icons:
-		$Player/Minimap/Minimap.get_child(icon).play("goal")
+		$Player/Minimap.get_child(icon).play("goal")
 		local_world_map_data[str(icon)]["goal"] = true
 
 func reset_goals(icons: Array) -> void:
 	for icon in icons:
-		$Player/Minimap/Minimap.get_child(icon).play("default")
+		$Player/Minimap.get_child(icon).play("default")
 		local_world_map_data[str(icon)]["goal"] = false
 		
 func save() -> void:
@@ -57,8 +58,8 @@ func save() -> void:
 	
 func update_area(index: int, val: bool) -> void:
 	local_world_map_data[str(index)]["unlocked"] = val
-
-	$Player/Minimap/Minimap.get_child(index).visible = val
+	
+	$Player/Minimap.get_child(index).visible = val
 	$Icons.get_child(index).visible = val
 	$Areas.get_child(index).get_child(0).disabled = not val
 
@@ -76,19 +77,19 @@ func show_name_area(name_area: String) -> void:
 	
 func _on_South_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.z = $North.translation.z + 0.1
-	$Player/Minimap/Minimap/Player.translation.y = 0.51
+	$Player/Minimap/Player.translation.y = 0.51
 
 func _on_North_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.z = $South.translation.z - 0.1
-	$Player/Minimap/Minimap/Player.translation.y = 0.02
+	$Player/Minimap/Player.translation.y = 0.02
 
 func _on_West_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.x = $East.translation.x - 0.1
-	$Player/Minimap/Minimap/Player.translation.x = 0.65
+	$Player/Minimap/Player.translation.x = 0.65
 	
 func _on_East_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.x = $West.translation.x + 0.1
-	$Player/Minimap/Minimap/Player.translation.x = -0.035
+	$Player/Minimap/Player.translation.x = -0.035
 
 func enable_world_map() -> void:
 	$Player.set_physics_process(true)

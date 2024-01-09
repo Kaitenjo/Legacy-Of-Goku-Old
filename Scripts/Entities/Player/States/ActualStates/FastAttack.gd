@@ -5,6 +5,9 @@ const INCREASE: int = 400
 var vector_direction: Vector2 = Vector2.ZERO
 var ghost_scene: PackedScene = load(Paths.GHOST_ATTACK)
 
+func _ready():
+	animation = "Attack"
+	
 func physics_process(delta: float) -> int:
 	if player.hit:
 		return State.Hit
@@ -18,7 +21,7 @@ func physics_process(delta: float) -> int:
 			
 	return State.Null
 	
-func specific_enter() -> void:
+func initialize_state() -> void:
 	player.base_use_energy(10)
 	vector_direction = get_direction_vector()
 	player.enable_base_attack()
@@ -33,5 +36,5 @@ func specific_enter() -> void:
 	if not yield(player.wait(0.25), "completed"): return
 	completed = true
 	
-func specific_exit():
+func reset_state():
 	player.disable_base_attack()

@@ -2,7 +2,7 @@ extends BaseEntity
 class_name Player
 
 const LAYER: int = 4 #set_collision_mask 0 BASED
-var stats: Dictionary = {}
+var stats: GameData.PlayerStats
 var hit_wall_positions: Dictionary = {
 	Direction.Directions.LEFT: Vector2(-3, 14.5),
 	Direction.Directions.RIGHT: Vector2(3, 14.5),
@@ -17,12 +17,13 @@ var hit: bool = false
 var hit_area: AttackArea
 var sprite_name: String
 var character_name: String
+var regeneration_timer: Timer = Timer.new()
 var actions: Array = [
 	CharacterStates.Action.new("base_attack", PlayerBaseState.State.BaseAttack),
 	CharacterStates.Action.new("ghost_attack", PlayerBaseState.State.FastAttack, 10),
 	CharacterStates.Action.new("ki_blast", PlayerBaseState.State.KiBlast, 2),
 	CharacterStates.Action.new("teleport", PlayerBaseState.State.Teleport, 20)
-	]
+]
 
 #HANDLER REGION
 func _ready() -> void:
@@ -32,19 +33,22 @@ func _ready() -> void:
 	Events.connect("level_up_animation", self, "level_up_animation")
 	Events.connect("get_item", self, "get_item")
 	Events.connect("send_experience_to_player", self, "update_experience")
-	Events.connect("use_item", self, "use_item")
+	Events.connect("item_used", self, "item_used")
 	Events.connect("grab_health_drop", self, "grab_health_drop")
 	Events.connect("grab_energy_drop", self ,"grab_energy_drop")
-	states.connect("state_changed", state_timer, "state_changed")
-	add_child(state_timer)
+	states.connect("state_changed", state_timer, "state_changed") 
+	for timer in [state_timer, regeneration_timer]:
+		add_child(timer)
+	regeneration_timer.wait_time = 5
+	regeneration_timer.one_shot = true
 	energy_regeneration()
 
-func load_character(character_name: String, character_data: Dictionary):
+func load_character(character_name: String, character_data: GameData.Character):
 	self.character_name = character_name
-	sprite_name = character_data.get("Sprite")
-	stats = character_data.get("Statistics")
+	sprite_name = character_data.sprite
+	stats = character_data.stats
 		
-	var character_states: Array = CharacterStates.get_character_states(character_name)
+	var character_states: Array = CharacterStates.get_states(character_name)
 	$StateManager.load_character_states(self, character_name, character_states)
 	
 	actions.resize(4)
@@ -52,9 +56,10 @@ func load_character(character_name: String, character_data: Dictionary):
 		actions.append(node.action)
 	
 	sprite = Utility.load_sprite(character_name + "/" + sprite_name)
-	play_animation(["Stand"])
+	play_animation("Stand")
 	add_child(sprite)
-	
+
+#CALLED ONCE IN THE READY ROOT
 func init():
 	states = $StateManager
 	states.init(self)
@@ -68,12 +73,14 @@ func _input(event: InputEvent) -> void:
 func disable():
 	set_process_input(false)
 	set_physics_process(false)
+	regeneration_timer.paused = true
 	states.change_state(PlayerBaseState.State.Idle)
 	states.emit_signal("state_changed")  #To prevent the afk animation play
 
 func enable():
 	set_process_input(true)
 	set_physics_process(true)
+	regeneration_timer.paused = false
 
 func enable_change_map(direction: int) -> void:
 	set_collision_layer_bit(0, false)
@@ -89,20 +96,20 @@ func end_change_map() -> void:
 	set_collision_mask_bit(1, true)
 
 #Specific method for state base attack
-func play_attack_animation(animations: Array, backward: bool = false) -> void:
+func play_attack_animation(animation: String, backward: bool = false) -> void:
 	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
-	var end_value  = animations.size() - 1 
+	var random_animation: int = Utility.random_int(1, 3)
 	if direction in [Direction.Directions.DOWN, Direction.Directions.UP]:
-		end_value = 1
 		sprite.flip_h = Utility.random_int(0, 1)
-	var animation =  animations[0] if animations.size() == 1 else animations[Utility.random_int(0, end_value)] + " " + Direction.get_direction_animation(direction, exists_left_animation)
+		random_animation = Utility.random_int(1, 2)
+	animation =  animation + " " + str(random_animation) + " " + Direction.get_direction_animation(direction, exists_left_animation)
 	sprite.play(animation, backward)
 	
 #PROPERTY REGION
 func set_direction(new_direction: int) -> void:
 	direction = new_direction
 	set_hitwall()
-	play_animation(states.current_state.animations)
+	play_animation(states.current_state.animation)
 	$BaseAttack.set_rotate(direction)
 	
 func set_hitwall() -> void:
@@ -115,7 +122,7 @@ func disable_hit_wall() -> void:
 	$HitWall/CollisionShape.call_deferred("set", "disabled", true)
 
 func enable_base_attack() -> void:
-	$BaseAttack.init(self, LAYER, direction, stats.get("Attack"), 35, 0.5, 0)
+	$BaseAttack.init(self, LAYER, direction, stats.attack, 35, 0.5, 0)
 	$BaseAttack.enable()
 	
 func disable_base_attack() -> void:
@@ -137,36 +144,34 @@ func stop_shake() -> void:
 	Utility.interrupt_shake()
 	$Camera.position = Vector2()
 
-func save() -> Dictionary:
-	return stats
-
 #STATS REGION
 func energy_regeneration():
 	if is_rigenerating:
 		return
 		
 	is_rigenerating = true
-	var recharge_energy: int = ceil(stats.get("Max Energy")/20)
+	var recharge_energy: int = ceil(stats.max_energy / 20)
 	
-	while stats.get("Actual Energy") < stats.get("Max Energy"):
-		yield(Utility.pause(5), "completed")
-		var increase = stats.get("Actual Energy") + recharge_energy 
-		stats["Actual Energy"] = increase if increase <= stats.get("Max Energy") else stats.get("Max Energy")
-		Events.emit_signal("update_energy", stats.get("Actual Energy"))
+	while stats.energy < stats.max_energy:
+		regeneration_timer.start()
+		yield(regeneration_timer, "timeout")
+		var increase = stats.energy + recharge_energy 
+		stats.energy = increase if increase <= stats.max_energy else stats.max_energy
+		Events.emit_signal("update_energy", stats.energy)
 	
 	is_rigenerating = false
 	
 func set_damage(area: AttackArea) -> void:
-	var damage: int = ceil(2 * pow(area.damage, 2) / (area.damage + stats.get("Endurance"))) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
+	var damage: int = ceil(2 * pow(area.damage, 2) / (area.damage + stats.endurance)) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
 	damage = 1 if damage < 1 else damage
 	
-	if stats.get("Actual Health") - damage > 0:
-		stats["Actual Health"] -= damage
+	if stats.health - damage > 0:
+		stats.health -= damage
 		Events.emit_signal("show_damage_label", self.position, damage)
 	else:
-		stats["Actual Health"] = 0
+		stats.health = 0
 			
-	Events.emit_signal("update_health", stats["Actual Health"])
+	Events.emit_signal("update_health", stats.health)
 	
 func long_attack_use_energy() -> void:
 	long_attack_running = true
@@ -179,7 +184,7 @@ func usage_long_energy() -> void:
 	yield(Utility.pause(0), "completed") #HANDLE ASYNCRONYSM
 	while long_attack_running:
 		ray_use_energy()
-		if not stats.get("Actual Energy"):
+		if not stats.energy:
 			Events.emit_signal("stop_long_attack")
 		yield(Utility.pause(0.05), "completed")
 		
@@ -193,39 +198,35 @@ func ray_use_energy() -> void:
 	use_energy(1)
 
 func use_energy(val: int) -> void:
-	stats["Actual Energy"] = stats.get("Actual Energy") - val if stats.get("Actual Energy") - val >= 0 else 0
-	Events.emit_signal("update_energy", stats.get("Actual Energy"))
+	stats.energy = stats.energy - val if stats.energy - val >= 0 else 0
+	Events.emit_signal("update_energy", stats.energy)
 	
-func use_item(bonus_stats: Dictionary) -> void:
-	for string in ["Health", "Energy"]:
-		if not bonus_stats.has("Actual " + string):
-			bonus_stats["Actual " + string] = 0
-		
-		update_life_or_energy("Actual " + string, stats.get("Max " + string), bonus_stats.get("Actual " + string), "update_" + string.to_lower())
-		bonus_stats.erase("Actual " + string)
-
-	for key in bonus_stats.keys():
-		stats[key] += bonus_stats[key]
+func item_used(bonus_stats: Dictionary) -> void:
+	for key in bonus_stats:
+		if key in ["health", "energy"]:
+			update_life_or_energy(key, stats["max_" + key], bonus_stats[key], "update_" + key.to_lower())
+		else:
+			stats[key] += bonus_stats[key]
 			
 func grab_health_drop(percentage: int) -> void:
-	update_life_or_energy("Actual Health", stats.get("Max Health"), percentage, "update_health", true)
+	update_life_or_energy("health", stats.max_health, percentage, "update_health", true)
 	
 func grab_energy_drop(percentage: int) -> void:
-	update_life_or_energy("Actual Energy", stats.get("Max Energy"), percentage, "update_energy", true)
+	update_life_or_energy("energy", stats.max_energy, percentage, "update_energy", true)
 
 func update_life_or_energy(actual_stat: String, max_stat: int, new_value: int, name_signal: String, drop: bool = false) -> void:
 	stats[actual_stat] += ceil(max_stat / 100.0 * new_value) if drop else new_value
-	if stats.get(actual_stat) > max_stat:
+	if stats[actual_stat] > max_stat:
 		stats[actual_stat] = max_stat
-	Events.emit_signal(name_signal, stats.get(actual_stat))
+	Events.emit_signal(name_signal, stats[actual_stat])
 	
 func check_enough_energy(val: float) -> bool:
-	return true if stats["Actual Energy"] >= val else AudioManager.play_interface_sound("ActionNotAllowed")
+	return true if stats.energy >= val else AudioManager.play_interface_sound("ActionNotAllowed")
 
 func update_experience(val: int) -> void:
 	yield(Utility.pause(0), "completed")
-	if stats.get("Actual Exp") + val < stats.get("Exp Next Level"):
-		stats["Actual Exp"] += val
+	if stats.experience + val < stats.exp_next_level:
+		stats.experience += val
 		Events.emit_signal("update_experience", val)
 		Events.emit_signal("update_experience_completed")
 	else:
@@ -237,61 +238,64 @@ func level_up(val: int) -> void:
 	var increase_endurance: int = 0
 	var increase_health: int = 0
 	var increase_energy: int = 0
-	var new_val = val
+	var new_val: int = val
 	
-	while new_val >= stats.get("Exp Next Level") - stats.get("Actual Exp"):
-		new_val -= (stats.get("Exp Next Level") - stats.get("Actual Exp"))
+	while new_val >= stats.exp_next_level - stats.experience:
+		new_val -= (stats.exp_next_level - stats.experience)
 		
 		increase_attack += Utility.random_int(0, 3)
 		increase_power += Utility.random_int(0, 3)
 		increase_endurance += Utility.random_int(0, 3)
-		increase_health += Utility.random_int(1, 5) + ceil(stats.get("Max Health")/20)
-		increase_energy += Utility.random_int(1, 5) + ceil(stats.get("Max Energy")/20)
+		increase_health += Utility.random_int(1, 5) + ceil(stats.max_health / 20)
+		increase_energy += Utility.random_int(1, 5) + ceil(stats.max_energy / 20)
 		
-		stats["Actual Exp"] = 0
-		stats["Level"] += 1
-		stats["Exp Next Level"] += 100
+		stats.experience = 0
+		stats.level += 1
+		stats.exp_next_level += 100
 
-	stats["Attack"] += increase_attack
-	stats["Power"] += increase_power
-	stats["Endurance"] += increase_endurance
-	stats["Max Health"] += increase_health
-	stats["Max Energy"] += increase_energy
-	stats["Actual Exp"] += new_val
+	stats.attack += increase_attack
+	stats.power += increase_power
+	stats.endurance += increase_endurance
+	stats.max_health += increase_health
+	stats.max_energy += increase_energy
+	stats.experience += new_val
 	
-	stats["Actual Health"] = stats.get("Max Health")
-	stats["Actual Energy"] = stats.get("Max Energy")
+	stats.health = stats.max_health
+	stats.energy = stats.max_energy
 	
 	var in_queue: Array = []
 	Events.emit_signal("check_open_level_up", in_queue)
 	if in_queue[0]:
 		yield(Events, "start_level_up")
 	
-	Events.emit_signal("open_interface", "LevelUp", [stats.get("Level"), stats.get("Actual Exp"), 
-	stats.get("Exp Next Level"), stats.get("Attack"), increase_attack, stats.get("Power"), increase_power,
-	stats.get("Endurance"), increase_endurance, stats.get("Max Health"), increase_health, 
-	stats.get("Max Energy"), increase_energy])
+	Events.emit_signal("open_interface", "LevelUp", [stats.level, stats.experience, 
+		stats.exp_next_level, stats.attack, increase_attack, stats.power, increase_power,
+		stats.endurance, increase_endurance, stats.max_health, increase_health, 
+		stats.max_energy, increase_energy]
+	)
 	
 	sprite.flip_h = false
 	sprite.play("Level Up")
 	yield(sprite, "animation_finished")
-	play_animation(["Stand"])
+	play_animation("Stand")
 
-func map_entity_scouter() -> BaseEntity.MappedEntity:
-	return BaseEntity.MappedEntity.new(character_name + "/" + sprite_name, get_global_transform_with_canvas().origin, "Player", stats, sprite.animation, sprite.flip_h)
+func map_entity_scouter() -> ScouterData:
+	return ScouterData.new(character_name + "/" + sprite_name, get_global_transform_with_canvas().origin, "Player", ComputerInfo.ScouterStats.new(stats.health, stats.attack, stats.power, stats.endurance), sprite.animation, sprite.frame, sprite.flip_h)
 	
-func _on_VerticalHitBox_area_entered(area):
+func _on_VerticalHitBox_area_entered(area: AttackArea):
 	if not hit:
+		Events.emit_signal("disable_actual_entity")
 		set_damage(area)
 		hit = true
 		hit_area = area
 
-func _on_Sight_body_entered(body):
+func _on_Sight_body_entered(body: KinematicBody2D):
 	Events.emit_signal("entity_in_scouter_range", body)
 
-func _on_Sight_body_exited(body):
+func _on_Sight_body_exited(body: KinematicBody2D):
 	Events.emit_signal("entity_out_scouter_range", body)
 	
 func get_item():
 	sprite.flip_h = false
 	sprite.play("Grab")
+

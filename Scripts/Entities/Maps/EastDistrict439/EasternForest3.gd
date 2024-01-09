@@ -13,13 +13,13 @@ func _init() -> void:
 			funcref(self, "gohan_attacked_cutscene"),
 			CutsceneEvent.CutsceneEndInfo.new("ending", true, false, zone, map_name, Vector2(-450, 211.5), Direction.Directions.LEFT),
 			CutsceneEvent.CutsceneInfo.new("entering", true, false)
-			),
+		),
 		BossfightEvent.new(funcref(self, "bossfight"), "T-Rex", Vector2(-565, 214), 1,  70, funcref(self, "post_bossfight")),
 		CutsceneEvent.new(
 			funcref(self, "gohan_saved"),
 			CutsceneEvent.CutsceneEndInfo.new("continue", false, true, "Northern Wilderness", "Mountains"),
 			CutsceneEvent.CutsceneInfo.new("playing", true, true)
-			)
+		)
 	]
 
 func gohan_attacked_cutscene() -> void:
@@ -79,25 +79,26 @@ func gohan_attacked_cutscene() -> void:
 			"Eastern Forest 3": {
 				"Actual Event": 1, 
 				"Event Occurring": true
-				}
 			}
-		})
+		}
+	})
 		
 	for node in [$Camera, $YSort/Goku, $YSort/TRex]:
 		node.queue_free()
 
-func bossfight(boss_data: EnemyData) -> void:
+func bossfight(boss: EnemyData) -> void:
 	yield(Utility.pause(0), "completed")
 	music_path = "VegetaSSJ"
 	$Gate1/CollisionShape2D.disabled = true
-	load_enemies([boss_data])
+	load_enemies([boss])
 	
 func post_bossfight() -> void:
 	yield(Utility.pause(0.5), "completed")
 	Events.emit_signal("update_map_data", {
 		"East District 439": {
 			"Eastern Forest 3": {
-				"Actual Event": 2, "Event Occurring": true}
+				"Actual Event": 2, "Event Occurring": true
+			}
 		}
 	})
 	Events.emit_signal("start_cutscene_post_event", events[2])
@@ -129,17 +130,17 @@ func gohan_saved() -> void:
 			"Eastern Forest 3": {
 				"Actual Event": 3, 
 				"Event Occurring": false
-				}, 
+			}, 
 			"East District 439": {
 				"Actual Event": 1, 
 				"Event Occurring": false
-				}, 
+			}, 
 			"Kitchen": {
 				"Actual Event": 0, 
 				"Event Occurring": true
-				}
 			}
-		})
+		}
+	})
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	Events.emit_signal("change_map", "Eastern Forest 2", Vector2(-360, 1270) + Vector2(0, body.position.y - $Gate1.position.y), Direction.Directions.RIGHT, null)

@@ -1,7 +1,10 @@
 extends BaseHitState
 
+func _ready():
+	animation = "Hit"
+	
 func physics_process(delta: float) -> int:
-	if not enemy.stats["Actual Health"]:
+	if not enemy.stats.health:
 		return State.Dead
 			
 	if enemy.hit:
@@ -24,15 +27,14 @@ func enter() -> void:
 	set_frame_animation(0)
 	
 	while enemy.hit_by_long_attack:
-		AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)) )
+		AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)))
 		yield(Utility.pause(enemy.hit_area.tick_damage), "completed")
 	 
-	if enemy.long_attack_exited:
-		play_animation(animations)
-		yield(enemy.sprite, "animation_finished")
-		completed = true
+	play_animation(animation)
+	yield(enemy.sprite, "animation_finished")
+	completed = true
 
-func specific_exit2():
+func reset_ray_state():
 	enemy.hit_by_long_attack = false
 	
 func update_knockback(value: float) -> void:

@@ -4,7 +4,7 @@ var item_id: String
 	
 func init(item_id: String, type: String, quantity: int) -> Control:
 	self.item_id = item_id
-	$Item.texture = Utility.load_item_texture(Info.get_items()[type][item_id]["Icon"])
+	$Item.texture = Utility.load_item_texture(ItemsData.get_data(type, item_id).icon)
 	$Label.text = str(quantity)
 	return self
 
@@ -17,6 +17,9 @@ func unselect() -> void:
 	$Selected.visible = false
 	$Unselected.visible = true
 
-func use() -> Array:
+func use() -> Dictionary:
 	$Label.text = str(int($Label.text) - 1)
-	return [int($Label.text), Info.get_items()["Consumable"][item_id]["Bonus Stats"]]
+	return {
+		"Quantity": int($Label.text),
+		"Stats": ItemsData.get_data('Consumable', item_id).stats
+	}

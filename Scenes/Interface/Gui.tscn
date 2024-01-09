@@ -52,9 +52,6 @@ rect_scale = Vector2( 5, 5 )
 step = 0.01
 texture_under = ExtResource( 7 )
 texture_progress = ExtResource( 8 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Experience" type="TextureProgress" parent="PlayerBars"]
 anchor_top = 1.187

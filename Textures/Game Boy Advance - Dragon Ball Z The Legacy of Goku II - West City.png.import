@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/ArealObjects8.png-593fad7292e5a648045d91f2803c58ea.stex"
+path="res://.import/Game Boy Advance - Dragon Ball Z The Legacy of Goku II - West City.png-c6d2364f5594cc374f2b95d7d84be2a2.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/NewTileSet/ArealObjects8.png"
-dest_files=[ "res://.import/ArealObjects8.png-593fad7292e5a648045d91f2803c58ea.stex" ]
+source_file="res://Textures/Game Boy Advance - Dragon Ball Z The Legacy of Goku II - West City.png"
+dest_files=[ "res://.import/Game Boy Advance - Dragon Ball Z The Legacy of Goku II - West City.png-c6d2364f5594cc374f2b95d7d84be2a2.stex" ]
 
 [params]
 

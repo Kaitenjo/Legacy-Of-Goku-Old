@@ -1,7 +1,7 @@
 extends Node
 class_name CharacterStates
 
-static func get_character_states(character: String) -> Array:
+static func get_states(character: String) -> Array:
 	var states: Dictionary = {
 		"Goku": [CharacterState.new("Kamehameha", "kamehameha", PlayerBaseState.State.Kamehameha, 5)],
 		"Piccolo": [CharacterState.new("SpecialBeamCannon", "kamehameha", PlayerBaseState.State.SpecialBeamCannon, 5)],
@@ -10,7 +10,6 @@ static func get_character_states(character: String) -> Array:
 	return states.get(character)
 
 class Action:
-	
 	var action_name: String
 	var state: int 
 	var energy_used: int
@@ -21,7 +20,6 @@ class Action:
 		self.energy_used = energy_used
 		
 class CharacterState:
-	
 	var action: Action
 	var node_script: String
 	

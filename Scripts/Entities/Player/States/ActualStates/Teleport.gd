@@ -1,5 +1,8 @@
 extends PlayerBaseState
 
+func _ready():
+	animation = "Teleport"
+	
 func physics_process(delta: float) -> int:
 	if player.hit:
 		return State.Hit
@@ -17,11 +20,11 @@ func enter() -> void:
 	var position: Vector2 = yield(Events, "checked_collision")
 	
 	if player.position != position:
-		play_animation(animations)
+		play_animation(animation)
 		if not yield(player.wait(0.3), "completed"): return
 		
 		player.position = position
-		play_animation(animations, true)
+		play_animation(animation, true)
 		player.base_use_energy(20)
 		
 		if not yield(player.wait(0.3), "completed"): return

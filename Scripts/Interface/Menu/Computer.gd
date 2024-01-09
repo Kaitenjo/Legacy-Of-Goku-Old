@@ -8,29 +8,29 @@ func _ready() -> void:
 	$Description.set_font()
 	disable()
 	
-func init(entity: BaseEntity.MappedEntity) -> void:
+func init(entity: BaseEntity.ScouterData) -> void:
 	set_sprite(entity)
 	set_icon(entity)
 	set_values(entity)
 	if entity.animate: animate_sprite()
 
-func set_sprite(entity: BaseEntity.MappedEntity) -> void:
+func set_sprite(entity: BaseEntity.ScouterData) -> void:
 	sprite = Utility.load_sprite(entity.name)
 	sprite.scale = Vector2(3, 3)
 	sprite.position = Vector2(230, 205)
 	add_child(sprite)
 
-func set_icon(entity: BaseEntity.MappedEntity) -> void:
-	$Icon.texture = Utility.load_icon_texture(entity.name) if Info.get_computer_data().get(entity.name).get("Icon") else null
+func set_icon(entity: BaseEntity.ScouterData) -> void:
+	$Icon.texture = Utility.load_icon_texture(entity.name) if entity.display_info.icon else null
 	
-func set_values(entity: BaseEntity.MappedEntity) -> void:
+func set_values(entity: BaseEntity.ScouterData) -> void:
 	$Name.init(entity.name.split("/")[0], 20, "Center")
-	$Hp.init(entity.stats.get("Actual Health"))
-	$Strength.init(entity.stats.get("Attack"))
-	var power = entity.stats.get("Power")
+	$Hp.init(entity.stats.health)
+	$Strength.init(entity.stats.attack)
+	var power = entity.stats.power
 	$Power.init(power if power else 0)
-	$Endurance.init(entity.stats.get("Endurance"))
-	$Description.init(Info.get_computer_data().get(entity.name).get("Description"), 25)
+	$Endurance.init(entity.stats.endurance)
+	$Description.init(entity.display_info.description, 25)
 
 func animate_sprite() -> void:
 	var animations: Array = ["Down", "Left", "Up", "Right"]

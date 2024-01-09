@@ -102,7 +102,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 		
 	yield(open_dialogue([master_roshi_icon, ["Oh yes, i see it, Goku!"], "Ally", not left, "Cutscene"], 0.25), "completed")
 	
-	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz", Vector2(450, -170), "Raditz"))
+	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz/Classic", Vector2(450, -170), "Raditz"))
 
 	Events.emit_signal("fade")
 	yield(Utility.pause(0.5), "completed")

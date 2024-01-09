@@ -6,7 +6,7 @@ var random_walk: bool
 var last_movement: LastMovement = LastMovement.new()
 var out_of_bounds: bool
 	
-func init(path: Array, enemy: BaseEnemy, random_walk = false) -> void:
+func init(path: Array, enemy: BaseEnemy, name: String, random_walk = false) -> void:
 	self.path = path
 	self.random_walk = random_walk
 	states = {
@@ -15,8 +15,10 @@ func init(path: Array, enemy: BaseEnemy, random_walk = false) -> void:
 		EnemyPathState.State.Back : $Back
 	}
 	set_enemy(enemy)
+	override_states(name, EnemyStates.Manager.Path)
 	for state in [$Idle, $Walk]:
 		state.connect("movement_completed", self, "change_state")
+
 
 func start():
 	change_state()

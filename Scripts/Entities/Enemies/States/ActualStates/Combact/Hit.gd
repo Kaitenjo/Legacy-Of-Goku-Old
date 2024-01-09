@@ -4,8 +4,11 @@ class_name HitState
 
 var is_ray: bool = false
 
+func _ready():
+	animation = "Hit"
+	
 func physics_process(delta: float) -> int:
-	if not enemy.stats["Actual Health"]:
+	if not enemy.stats.health:
 		return State.Dead
 			
 	if is_ray:
@@ -28,10 +31,12 @@ func enter() -> void:
 		return
 		
 	enemy.set_damage()
+	
 	set_hit_info()
 	increase_knockback()
 	set_frame_animation(0)
-	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)) )
+	
+	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)))
 	if not yield(enemy.wait(enemy.hit_area.time_knockback), "completed"): return
 	completed = true
 
@@ -39,6 +44,6 @@ func enter() -> void:
 func increase_knockback() -> void:
 	pass
 	
-func specific_exit2() -> void:
+func reset_ray_state() -> void:
 	is_ray = false
 		

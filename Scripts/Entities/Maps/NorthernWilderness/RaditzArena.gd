@@ -32,7 +32,7 @@ func raditz_landing_cutscene() -> void:
 	var raditz_icon: Texture  = Utility.load_icon_texture("Raditz/Classic")
 	var raditz_confident_icon: Texture  = Utility.load_icon_texture("Raditz/Confident")
 	var raditz_angry_icon: Texture  = Utility.load_icon_texture("Raditz/Angry")
-	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz",Vector2(402.5, 283), "Raditz"))
+	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz/Classic",Vector2(402.5, 283), "Raditz"))
 	$YSort/Raditz.set_z_index(-1)
 	
 	Events.emit_signal("show")
@@ -79,6 +79,7 @@ func raditz_landing_cutscene() -> void:
 	$YSort/Farmer.play_animation("Shot", true)
 	yield(Utility.pause(0.8), "completed")
 	AudioManager.play_environment_sound("ShotBullet")
+	yield(Utility.pause(0.5), "completed")
 	$YSort/Raditz.play_animation("Ki Blast 2 Right")
 	yield($YSort/Farmer/Sprite, "animation_finished")
 	yield(Utility.pause(0.5), "completed")

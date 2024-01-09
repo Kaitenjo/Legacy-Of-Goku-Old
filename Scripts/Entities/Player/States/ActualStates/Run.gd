@@ -2,6 +2,9 @@ extends MoveState
 
 var hit_wall: bool = false
 
+func _ready():
+	animation = "Run"
+	
 func input(event: InputEvent) -> int:
 	if Input.is_action_just_released("running"):
 		return State.Walk
@@ -14,12 +17,12 @@ func specific_process() -> int:
 	
 	return State.Null
 	
-func specific_enter():
+func initialize_state():
 	hit_wall = false # To prevent a bug that happens when you are changing map. Even if you call disable_hit_wall in the specific exit, the signal below is called (fucked up timing i guess)
 	player.enable_hit_wall()
 	vector_increase = 12000
 
-func specific_exit():
+func reset_state():
 	hit_wall = false
 	player.disable_hit_wall()
 	

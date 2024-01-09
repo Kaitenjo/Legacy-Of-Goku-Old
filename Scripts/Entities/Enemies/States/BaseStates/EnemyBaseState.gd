@@ -4,11 +4,8 @@ class_name EnemyBaseState
 
 var enemy: BaseEnemy
 
-func _ready():
-	pass 
-
-func play_animation(animations: Array) -> void:
-	enemy.play_animation(animations) 
+func play_animation(animation: String) -> void:
+	enemy.play_animation(animation) 
 
 func stop_animation() -> void:
 	enemy.stop_animation()

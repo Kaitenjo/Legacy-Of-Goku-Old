@@ -12,6 +12,9 @@ enum State {
 
 signal movement_completed
  
+func _ready():
+	if (not animation): animation = "Stand"
+	
 func physics_process(delta: float) -> int:
 	if enemy.hit:
 		enemy.change_state_machine(CombactState.State.Hit)

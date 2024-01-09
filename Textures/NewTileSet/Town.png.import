@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/ArealObjects4.png-2d8ff9dde30761b30c70226985a90645.stex"
+path="res://.import/Town.png-7fd1576f7566a40372909f83ff743f40.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/NewTileSet/ArealObjects4.png"
-dest_files=[ "res://.import/ArealObjects4.png-2d8ff9dde30761b30c70226985a90645.stex" ]
+source_file="res://Textures/NewTileSet/Town.png"
+dest_files=[ "res://.import/Town.png-7fd1576f7566a40372909f83ff743f40.stex" ]
 
 [params]
 

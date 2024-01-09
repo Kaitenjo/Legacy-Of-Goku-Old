@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/ArealObjects9.png-b93be98f04c7fae0235b94b8a9c0520a.stex"
+path="res://.import/Bench 2.png-aa77ce8a20a8c8fa13e7a42038ab6ac4.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/NewTileSet/ArealObjects9.png"
-dest_files=[ "res://.import/ArealObjects9.png-b93be98f04c7fae0235b94b8a9c0520a.stex" ]
+source_file="res://Textures/NewTileSet/Bench 2.png"
+dest_files=[ "res://.import/Bench 2.png-aa77ce8a20a8c8fa13e7a42038ab6ac4.stex" ]
 
 [params]
 

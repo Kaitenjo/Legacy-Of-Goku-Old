@@ -3,6 +3,9 @@ extends NpcPathState
 var path: Array
 var increase: int 
 
+func _ready():
+	animation = "Walk"
+	
 func specific_process(delta: float) -> void:
 	if path.size() > 1:
 		if npc.move_and_collide(npc.position.direction_to(path[1]).normalized() * increase * delta):
@@ -23,5 +26,5 @@ func has_arrived() -> void:
 	while !path or (abs(npc.position.x - movement.vector.x) > 2 or abs(npc.position.y - movement.vector.y) > 2):
 		yield(Utility.pause(0.005), "completed")
 
-func specific_exit() -> void:
+func reset_state() -> void:
 	path = []

@@ -1,6 +1,6 @@
 extends EnemyStateManager
 
-func init(enemy: BaseEnemy) -> void:
+func init(enemy: BaseEnemy, name: String) -> void:
 	states = {
 		CombactState.State.Idle: $Idle,
 		CombactState.State.Walk: $Walk,
@@ -10,8 +10,8 @@ func init(enemy: BaseEnemy) -> void:
 		CombactState.State.HitWall: $HitWall,
 		CombactState.State.Dead: $Dead,
 	}
+	override_states(name, EnemyStates.Manager.Combact)
 	set_enemy(enemy)
 
 func set_target(type: String) -> void:
 	states.get(CombactState.State.Walk).set_target(type)
-

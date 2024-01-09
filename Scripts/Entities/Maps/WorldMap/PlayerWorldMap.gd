@@ -2,10 +2,11 @@ extends KinematicBody
 
 var up_direction: bool = true
 
-func init(sprite_path: String, player_coords: Vector2, minimap_coords: Vector3) -> void:
-	translation.x = player_coords.x
-	translation.z = player_coords.y
-	$Minimap/Minimap/Player.translation = minimap_coords
+func init(sprite_path: String, area_position: Vector3, icon_position: Vector3) -> void:
+	translation.x = area_position.x
+	translation.z = area_position.z + 0.1
+	$Minimap/Player.translation.x = icon_position.x
+	$Minimap/Player.translation.y = icon_position.y - 0.01
 	var sprite: AnimatedSprite3D = load(Paths.SPRITE_WORLD_MAP_FOLDER + sprite_path + ".tscn").instance()
 	sprite.set_name("Sprite")
 	add_child(sprite)
@@ -15,22 +16,22 @@ func init(sprite_path: String, player_coords: Vector2, minimap_coords: Vector3) 
 
 func reset() -> void:
 	rotation_degrees.y = 0
-	$Minimap/Minimap/Player.rotation_degrees.z = 0
+	$Minimap/Player.rotation_degrees.z = 0
 	remove_child($Sprite)
 	$Collision.disabled = true
 	
 func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("move_left") or Input.is_action_just_pressed("left_stick_left"):
+	if Input.is_action_pressed("move_left") or Input.is_action_pressed("left_stick_left"):
 		rotation_degrees.y += 2
-		$Minimap/Minimap/Player.rotation_degrees.z += 2
+		$Minimap/Player.rotation_degrees.z += 2
 		for child in get_parent().get_node("Icons").get_children():
 			child.rotation_degrees.y += 2
 		for child in get_parent().get_node("Areas").get_children():
 			child.get_node("Command").rotation_degrees.y += 2
 	
-	elif Input.is_action_pressed("move_right") or Input.is_action_just_pressed("left_stick_right"):
+	elif Input.is_action_pressed("move_right") or Input.is_action_pressed("left_stick_right"):
 		rotation_degrees.y -= 2
-		$Minimap/Minimap/Player.rotation_degrees.z -= 2
+		$Minimap/Player.rotation_degrees.z -= 2
 		for child in get_parent().get_node("Icons").get_children():
 			child.rotation_degrees.y -= 2
 		for child in get_parent().get_node("Areas").get_children():
@@ -39,14 +40,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("move_down") or Input.is_action_pressed("move_up") or Input.is_action_just_pressed("left_stick_up") or Input.is_action_just_pressed("left_stick_down"):
 		var direction: Vector3 = Vector3()
 		
-		if Input.is_action_pressed("move_down") or Input.is_action_just_pressed("left_stick_down"):
+		if Input.is_action_pressed("move_down") or Input.is_action_pressed("left_stick_down"):
 			direction += transform.basis.z
-			$Minimap/Minimap/Player.translation.x += (transform.basis.z.x/1.97) * 2.5
-			$Minimap/Minimap/Player.translation.y -= (transform.basis.z.z/2.2) * 2.5
-		elif Input.is_action_pressed("move_up") or Input.is_action_just_pressed("left_stick_up"):
+			$Minimap/Player.translation.x += (transform.basis.z.x/2.15) * 2.5
+			$Minimap/Player.translation.y -= (transform.basis.z.z/2.2) * 2.5
+		elif Input.is_action_pressed("move_up") or Input.is_action_pressed("left_stick_up"):
 			direction -= transform.basis.z
-			$Minimap/Minimap/Player.translation.x -= (transform.basis.z.x/1.97) * 2.5
-			$Minimap/Minimap/Player.translation.y += (transform.basis.z.z/2.2) * 2.5
+			$Minimap/Player.translation.x -= (transform.basis.z.x/2.15) * 2.5
+			$Minimap/Player.translation.y += (transform.basis.z.z/2.2) * 2.5
 		direction.normalized()
 		move_and_slide(direction * 500, Vector3.UP)
 	fly_animation()

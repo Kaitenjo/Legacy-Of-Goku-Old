@@ -30,11 +30,9 @@ script = ExtResource( 5 )
 
 [node name="Idle" type="Node" parent="StateManager"]
 script = ExtResource( 1 )
-animations = [ "Stand" ]
 
 [node name="Walk" type="Node" parent="StateManager"]
 script = ExtResource( 4 )
-animations = [ "Walk" ]
 
 [node name="InteractionArea" type="Area2D" parent="."]
 position = Vector2( 0, 12 )

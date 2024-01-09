@@ -3,19 +3,21 @@ extends Node
 var states: Dictionary = {}
 var current_state: PlayerBaseState
 const player_base_states: int = 11
+var player: Player
 
 signal state_changed
 
-#CALLED ONCE IN THE READY CONTROL
+#CALLED ONCE IN THE READY ROOT
 func init(player: Player) -> void:
 	load_Base_states()
 
 	for child in get_children():
 		child.player = player
 
+	self.player = player
 	change_state(PlayerBaseState.State.Idle)
 
-#CALLED ONCE IN THE READY CONTROL
+#CALLED ONCE IN THE READY ROOT
 func load_Base_states():
 	var temp = {
 		PlayerBaseState.State.Null: null,
@@ -41,7 +43,7 @@ func load_character_states(player: Player, character_name: String, character_sta
 	for node in new_nodes: add_child(node)
 	
 	for key in states.keys(): 
-		if key > 11:
+		if key > player_base_states:
 			states.erase(key)
 			
 	for i in range(0, new_nodes.size()): states[character_states[i].action.state] = new_nodes[i]
@@ -59,18 +61,19 @@ func create_characters_states(player: Player, character_name: String, character_
 	
 func physics_process(delta: float) -> void:
 	var new_state = current_state.physics_process(delta)
-	if new_state != PlayerBaseState.State.Null:
-		change_state(new_state)
+	change_state(new_state)
 
 func input(event: InputEvent) -> void:
 	var new_state = current_state.input(event)
-	if new_state != PlayerBaseState.State.Null:
-		change_state(new_state)
+	change_state(new_state)
 
 func change_state(new_state: int) -> void:
+	if not new_state:
+		return
+			
 	if current_state:
 		current_state.exit()
 	
-	emit_signal("state_changed")
+	player.state_timer.state_changed()
 	current_state = states[new_state]
 	current_state.enter()

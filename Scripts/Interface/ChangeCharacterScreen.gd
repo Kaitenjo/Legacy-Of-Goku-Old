@@ -12,7 +12,7 @@ func _ready() -> void:
 func init(actual_character: String) -> void:
 	self.actual_character = actual_character
 	
-	var data_chars_unlockeds: Dictionary = FileManager.load_local_characters_file("unlocked")
+	var data_chars_unlockeds: Dictionary = FileManager.load_local_characters_unlocked_file()
 	var char_unlockeds: Array = []
 	
 	for key in data_chars_unlockeds.keys():
@@ -20,13 +20,13 @@ func init(actual_character: String) -> void:
 	
 	button_on_screen = 5 if char_unlockeds.size() >= 5 else char_unlockeds.size()
 		
-	var data_character: Dictionary
+	var data_character: GameData.Character
 	var button_scene: PackedScene = load(Paths.CHANGE_CHARACTER_BUTTON) 
 	
 	for i in range(0, char_unlockeds.size()):
 		var button: ChangeCharacterButton = button_scene.instance()
 		data_character = FileManager.load_local_characters_file(char_unlockeds[i])
-		button.init(char_unlockeds[i], data_character.get("Available"), data_character.get("Sprite"))
+		button.init(char_unlockeds[i], data_character.available, data_character.sprite)
 		buttons.append(button)
 		
 		if char_unlockeds[i] == actual_character:

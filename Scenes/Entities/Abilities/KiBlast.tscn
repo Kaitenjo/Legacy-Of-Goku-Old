@@ -28,7 +28,7 @@ animations = [ {
 } ]
 
 [node name="KiBlast" type="RigidBody2D"]
-collision_layer = 2147483652
+collision_layer = 2147483653
 collision_mask = 0
 gravity_scale = 0.0
 contacts_reported = 1

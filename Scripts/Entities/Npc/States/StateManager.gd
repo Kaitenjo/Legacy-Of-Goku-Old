@@ -34,16 +34,13 @@ func resume():
 	current_state.resume()
 	
 func change_state() -> void:
-	npc.disable_process()
-	
 	if current_state:
 		current_state.exit()
 		
 	generate_new_state() if random_walk else next_state()
 	
-	emit_signal("state_changed")
+	npc.state_timer.state_changed()
 	current_state.enter()
-	npc.enable_process()
 
 func generate_new_state():
 	var swap_to_walk = current_state == $Idle or not current_state

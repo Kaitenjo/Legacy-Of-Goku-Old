@@ -41,17 +41,17 @@
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
-"frames": [ ExtResource( 49 ), ExtResource( 50 ) ],
+"frames": [ ExtResource( 49 ) ],
 "loop": false,
 "name": "Attack Down",
 "speed": 0.0
 }, {
-"frames": [ ExtResource( 47 ), ExtResource( 45 ) ],
+"frames": [ ExtResource( 47 ) ],
 "loop": false,
 "name": "Attack Right",
 "speed": 0.0
 }, {
-"frames": [ ExtResource( 9 ), ExtResource( 51 ) ],
+"frames": [ ExtResource( 9 ) ],
 "loop": false,
 "name": "Attack Up",
 "speed": 0.0
@@ -70,6 +70,21 @@ animations = [ {
 "loop": false,
 "name": "Hit Up",
 "speed": 13.0
+}, {
+"frames": [ ExtResource( 50 ) ],
+"loop": false,
+"name": "Target Hit Down",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 45 ) ],
+"loop": false,
+"name": "Target Hit Right",
+"speed": 0.0
+}, {
+"frames": [ ExtResource( 51 ) ],
+"loop": false,
+"name": "Target Hit Up",
+"speed": 0.0
 }, {
 "frames": [ ExtResource( 12 ), ExtResource( 1 ), ExtResource( 18 ), ExtResource( 20 ) ],
 "loop": true,
@@ -90,6 +105,6 @@ animations = [ {
 [node name="Sprite" type="AnimatedSprite"]
 frames = SubResource( 1 )
 animation = "Walk Down"
-frame = 2
+frame = 1
 playing = true
 offset = Vector2( -0.5, 0 )

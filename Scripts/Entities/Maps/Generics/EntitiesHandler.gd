@@ -27,7 +27,9 @@ func _ready() -> void:
 	Events.connect("check_collision_final_flash", self, "check_collision_final_flash")
 	Events.connect("show_damage_label", self, "show_damage_label")
 	Events.connect("load_character", self, "reset_index_dialogues_npc")
-
+	Events.connect("disable_actual_entity", self, "disable_actual_entity")
+	Events.connect("enable_actual_entity", self, "enable_actual_entity")
+	
 func open_npc_dialogue() -> void:
 	disable_entities()
 	$Player.play_animation(["Cutscene Stand"])
@@ -86,7 +88,6 @@ func show_explosion(position: Vector2) -> void:
 		
 func disable_entities() -> void:
 	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
-	
 	disable_player()
 	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.disable()
 			
@@ -125,7 +126,15 @@ func remove_interaction_entity(entity: Node2D) -> void:
 	if entity == interaction_entities[0]: entity.disable_input()
 	interaction_entities.erase(entity)
 	if interaction_entities.size() > 0: interaction_entities[0].enable_input()
-	
+
+func disable_actual_entity() -> void:
+	if interaction_entities.size():
+		interaction_entities[0].disable_input()
+
+func enable_actual_entity() -> void:
+	if interaction_entities.size():
+		interaction_entities[0].enable_input()
+		
 func reset_index_dialogues_npc(new_character: String) -> void:
 	for child in get_children():
 		if child is BaseNpc:

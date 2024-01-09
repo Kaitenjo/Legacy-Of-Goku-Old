@@ -4,6 +4,9 @@ var target:  Vector2
 var orientation: Vector2 
 var type: String
 
+func _ready():
+	animation = "Walk"
+	
 func set_target(type: String, target: Vector2 = Vector2.ZERO, orientation: Vector2 = Vector2.ZERO):
 	self.type = type
 	self.target = target

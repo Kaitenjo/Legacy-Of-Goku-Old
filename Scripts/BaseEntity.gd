@@ -16,20 +16,16 @@ func set_direction(new_direction: int) -> void:
 func get_direction() -> int:
 	return direction
 
-func play_animation(animations, backward: bool = false) -> void:
+func play_animation(animation: String, backward: bool = false) -> void:
 	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
-	var animation = get_animation(animations) + " " + Direction.get_direction_animation(direction, exists_left_animation)
+	animation = animation + " " + Direction.get_direction_animation(direction, exists_left_animation)
 	sprite.play(animation, backward)
-
-func get_animation(animations: Array) -> String:
-	return animations[0] if animations.size() == 1 else animations[Utility.random_int(0, animations.size() - 1)]
 
 func wait(time: float) -> bool:
 	state_timer.wait(time)
 	return yield(state_timer, "state_timer_completed")
 
 class PathMovement:
-	
 	var vector: Vector2
 	var direction: int
 	var time: float
@@ -41,20 +37,24 @@ class PathMovement:
 		self.increase = increase
 		self.time = time
 
-class MappedEntity:
+class ScouterData:
 	var name: String
 	var position: Vector2
 	var type: String
-	var stats: Dictionary
+	var stats: ComputerInfo.ScouterStats
 	var animation: String
+	var frame: int
 	var flip_h: bool
+	var display_info: ComputerInfo.DisplayInfo
 	var animate: bool
 	
-	func _init(name: String, position: Vector2, type: String, stats: Dictionary, animation: String, flip_h: bool, animate: bool = true):
+	func _init(name: String, position: Vector2, type: String, stats: ComputerInfo.ScouterStats, animation: String, frame: int, flip_h: bool, animate: bool = true):
 		self.name = name
 		self.position = position
 		self.type = type
 		self.stats = stats
 		self.animation = animation
+		self.frame = frame
 		self.flip_h = flip_h
+		self.display_info =  ComputerInfo.get_display_info(name)
 		self.animate = animate

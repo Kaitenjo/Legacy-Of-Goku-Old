@@ -23,7 +23,7 @@ func piccolo_meets_raditz() -> void:
 	
 	Events.emit_signal("show")
 	Events.emit_signal("show_zone")
-	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz", Vector2(700, $YSort/Piccolo.position.y), "Raditz"))	
+	$YSort.add_child(cutscene_characters_scene.instance().init("Raditz/Classic", Vector2(700, $YSort/Piccolo.position.y), "Raditz"))	
 	
 	var piccolo_icon: Texture = Utility.load_icon_texture("Piccolo/Classic")
 	yield($YSort/Piccolo.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(-50, 305), 1.25, "Cutscene Stand Right", true)], "Cutscene Stand Right", false), "completed")

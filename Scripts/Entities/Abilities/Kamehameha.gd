@@ -1,5 +1,4 @@
 extends Node2D
-
 class_name Kamehameha
 
 var last_position: Vector2
@@ -25,8 +24,8 @@ func init(caster: KinematicBody2D,  attack_direction: int, character_direction: 
 	
 	vector = Direction.get_vector(attack_direction) * INCREASE
 	rotation_degrees = Direction.get_degrees(attack_direction)
-	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, null, 0.1, "Ray")
-	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, null, 0.1, "Ray")
+	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, 0, 0.1, "Ray")
+	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, 0, 0.1, "Ray")
 	play_sound()
 	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if character_direction in [0, 1] else 1]
 

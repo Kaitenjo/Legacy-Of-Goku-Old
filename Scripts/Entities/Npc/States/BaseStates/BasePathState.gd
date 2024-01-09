@@ -1,6 +1,9 @@
 extends NpcBaseState
 class_name NpcPathState
  
+func _ready():
+	animation = "Stand"
+	
 func physics_process(delta: float):
 	if completed:
 		emit_signal("movement_completed")

@@ -3,6 +3,9 @@ extends PlayerBaseState
 var direction: int
 var vector_direction: Vector2 = Vector2()
 
+func _ready():
+	animation = "Walk"
+	
 func input(event: InputEvent) -> int:
 	return State.Null
 
@@ -16,9 +19,9 @@ func physics_process(delta: float) -> int:
 func set_direction(direction: int) -> void:
 	if direction != Direction.Directions.NONE: player.direction = direction
 	
-func specific_enter() -> void:
+func initialize_state() -> void:
 	vector_direction = Direction.get_vector(player.direction)
 
 func completed() -> void:
 	completed = true
-	player.play_animation(["Stand"])
+	play_animation("Stand")

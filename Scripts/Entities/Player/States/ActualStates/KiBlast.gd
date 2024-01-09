@@ -10,6 +10,9 @@ var diagonal_directions = {
 var ki_blast_scene: PackedScene = load(Paths.KI_BLAST)
 var can_concatenate: bool = false
 
+func _ready():
+	animation = "Ki Blast"
+	
 func input(event: InputEvent) -> int:
 	if can_concatenate:
 		if event.is_action_pressed("ki_blast") and not event.is_echo() and player.check_enough_energy(2):
@@ -51,7 +54,7 @@ func set_ki_blast_direction(direction: int) -> int:
 	return player.direction if not player.direction8 & 1 else diagonal_directions[player.direction8]
 
 func play_ki_blast_animation() -> void:
-	play_animation([animations[0] if not "Ki Blast" in player.sprite.animation else (animations[2] if "2" in player.sprite.animation else animations[1])])
+	play_animation(animation + (" 1" if not "Ki Blast" in player.sprite.animation else (" 3 " if "2" in player.sprite.animation else " 2")))
 	
 func new_ki_blast(direction: int) -> void:
 	var ki_blast: KiBlast = ki_blast_scene.instance()
@@ -59,5 +62,5 @@ func new_ki_blast(direction: int) -> void:
 #	statistics.usage_update_energy(2)
 	Events.emit_signal("add_entity_attack", ki_blast)
 	
-func specific_exit():
+func reset_state():
 	can_concatenate = false

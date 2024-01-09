@@ -82,10 +82,11 @@ func _input(_event: InputEvent) -> void:
 				$Items.get_child(actual_element).unselect()
 				Events.emit_signal("enable_input_menu")
 			elif Input.is_action_just_pressed("interaction") and actual_type == "Consumable":
-				var data: Array = $Items.get_child(actual_element).use()
-				Events.emit_signal("use_item", data[1])
-				if data[0] == 0: delete_item()
-				else: inventory[actual_type][$Items.get_child(actual_element).item_id] -= 1
+				var data: Dictionary = $Items.get_child(actual_element).use()
+				Events.emit_signal("item_used", data.get("Stats"))
+				if data.get("Quantity") == 0: delete_item()
+				else: inventory.get(actual_type)[$Items.get_child(actual_element).item_id] -= 1
+				Events.emit_signal("update_actual_character_data")
 			else:
 				if Input.is_action_pressed("move_down"):
 					$Items.get_child(actual_element).unselect()
@@ -128,11 +129,12 @@ func enable_input() -> void:
 	set_process_input(true)
 	
 func select_item(item_id: String) -> void:
-	$TextureRect.texture = Utility.load_item_texture(Info.get_items()[actual_type][item_id]["Description Icon"])
+	var item: ItemsData.ItemData = ItemsData.get_data(actual_type, item_id)
+	$TextureRect.texture = Utility.load_item_texture(item.description_icon)
 	$Name.clear()
 	$Description.clear()
 	$Name.init(item_id, 20, "Center")
-	$Description.init(Info.get_items()[actual_type][item_id]["Description"], 30)
+	$Description.init(item.description, 30)
 	
 func delete_item() -> void:
 	disable_input()

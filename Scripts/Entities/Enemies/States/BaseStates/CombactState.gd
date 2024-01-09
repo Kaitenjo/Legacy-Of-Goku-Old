@@ -9,6 +9,8 @@ enum State {
 	Hit,
 	HitWall,
 	HitRay,
+	Stunned,
+	Charge,
 	Dead
 }
 

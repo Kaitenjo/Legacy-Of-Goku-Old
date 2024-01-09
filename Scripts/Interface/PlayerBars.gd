@@ -5,17 +5,17 @@ func _ready() -> void:
 	Events.connect("update_energy", self, "update_energy")
 	Events.connect("update_experience", self, "update_experience")
 	
-func init(new_player_stats: Dictionary) -> void:
-	$Life.max_value = new_player_stats["Max Health"]
-	$Life.value = new_player_stats["Actual Health"]
-	$Experience.max_value = new_player_stats["Exp Next Level"]
-	$Experience.value = new_player_stats["Actual Exp"]
-	$Energy.max_value = new_player_stats["Max Energy"]
-	$Energy.value = new_player_stats["Actual Energy"]
+func init(new_player_stats: GameData.PlayerStats) -> void:
+	$Life.max_value = new_player_stats.max_health
+	$Life.value = new_player_stats.health
+	$Experience.max_value = new_player_stats.exp_next_level
+	$Experience.value = new_player_stats.experience
+	$Energy.max_value = new_player_stats.max_energy
+	$Energy.value = new_player_stats.energy
 	
 #NO await for these 3 functions	
 func update_health(new_hp: int) -> void:
-	Utility.animate($Life, "value", $Life.value, new_hp, 0.05)
+	Utility.animate($Life, "value", $Life.value, new_hp, 0.05)   
 
 func update_energy(new_energy: int) -> void:
 	Utility.animate($Energy, "value", $Energy.value, new_energy, 0.05)

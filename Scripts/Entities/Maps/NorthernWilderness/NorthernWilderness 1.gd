@@ -16,3 +16,6 @@ func load_standard_entities() -> void:
 			"Piccolo": [["Did you lost the way to the Mushroom Kingdom, Yoshi?"]], 
 			"Vegeta": [["My prince, i'm sorry but this map hasn't been finished yet"]]}, [BaseEntity.PathMovement.new(3)], "Enemy", false, null, true)
 	])
+	load_enemies([
+		EnemyData.new("Eagle", Vector2(250, -150), 100, [BaseEnemy.PathMovement.new(0)])
+	])

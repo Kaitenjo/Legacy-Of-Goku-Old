@@ -34,7 +34,7 @@ func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: 
 	sprite = Utility.load_sprite(name)
 	sprite.set_name("Sprite")
 	add_child(sprite)
-	play_animation(["Stand"], false)
+	play_animation("Stand", false)
 	states = $StateManager
 	states.init(self, path, random_walk)
 	return self
@@ -106,14 +106,14 @@ func disable():
 	disable_process()
 	disable_input()
 	state_timer.pause()
-	play_animation(["Stand"])
+	play_animation("Stand")
 
 func reset_index_dialogues():
 	i = 0
 	
 func set_direction(new_direction: int) -> void:
 	direction = new_direction
-	play_animation(states.current_state.animations, false)
+	play_animation(states.current_state.animation, false)
 
 #AreaRegion
 func _on_InteractionArea_body_entered(body: Player) -> void:
@@ -162,5 +162,5 @@ func bounds_exited(body: BaseNpc):
 		states.bounds_exited()
 #EndAreaRegion
 
-func map_entity_scouter() -> BaseEntity.MappedEntity:
-	return BaseEntity.MappedEntity.new(sprite_name, get_global_transform_with_canvas().origin, "Npc", Info.get_computer_data().get(sprite_name), sprite.animation, sprite.flip_h, animate_scouter)
+func map_entity_scouter() -> ScouterData:
+	return ScouterData.new(sprite_name, get_global_transform_with_canvas().origin, "Npc", ComputerInfo.get_npc_stats_data(sprite_name), sprite.animation, sprite.frame, sprite.flip_h, animate_scouter)

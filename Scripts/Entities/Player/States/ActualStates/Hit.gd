@@ -3,11 +3,14 @@ extends PlayerBaseState
 const INCREASE: int = 25
 var vector_direction: Vector2 = Vector2.ZERO
 
+func _ready():
+	animation = "Hit"
+	
 func physics_process(delta: float) -> int:
 	player.move_and_slide(vector_direction * INCREASE)
 	
 	if completed:
-		if not player.stats.get("Actual Health"):
+		if not player.stats.health:
 			return State.Dead
 			
 		if get_input_vector():
@@ -31,10 +34,11 @@ func enter() -> void:
 	
 	#diagonal not handled
 	vector_direction = Direction.get_opposite_vector(player.direction)
-	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)) )
+	AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)))
 	if not yield(player.wait(0.5), "completed"): return
 	completed = true
 
-func specific_exit() -> void:
+func reset_state() -> void:
 	vector_direction = Vector2.ZERO
 	player.hit = false
+	Events.emit_signal("enable_actual_entity")

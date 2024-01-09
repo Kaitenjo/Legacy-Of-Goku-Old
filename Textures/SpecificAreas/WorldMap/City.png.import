@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Trees2.png-63a856559e0762c53a04eb7ca06a0d6d.stex"
+path="res://.import/City.png-9211faa328b88be1e9d29a2c056361de.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/NewTileSet/Trees2.png"
-dest_files=[ "res://.import/Trees2.png-63a856559e0762c53a04eb7ca06a0d6d.stex" ]
+source_file="res://Textures/SpecificAreas/WorldMap/City.png"
+dest_files=[ "res://.import/City.png-9211faa328b88be1e9d29a2c056361de.stex" ]
 
 [params]
 
@@ -23,7 +23,7 @@ flags/repeat=0
 flags/filter=false
 flags/mipmaps=false
 flags/anisotropic=false
-flags/srgb=2
+flags/srgb=1
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/HDR_as_SRGB=false

@@ -6,7 +6,7 @@ var vector_direction: Vector2 = Vector2.ZERO
 var invert_knockback: bool = false
 
 func set_hit_info():
-	var area = enemy.hit_area
+	var area: AttackArea = enemy.hit_area
 	enemy.player = area.caster
 	enemy.hit = false
 	var attack_position: Vector2 = area.global_position
@@ -25,10 +25,10 @@ func set_hit_info():
 			Direction.Directions.CN4:
 				enemy.direction = Direction.Directions.LEFT if abs(enemy.position.y - attack_position.y) < abs(enemy.position.x - attack_position.x) else Direction.Directions.UP
 
-func specific_exit() -> void: 
+func reset_state() -> void: 
 	invert_knockback = false
 	vector_direction = Vector2.ZERO
-	specific_exit2()
+	reset_ray_state()
 
-func specific_exit2():
+func reset_ray_state():
 	pass
