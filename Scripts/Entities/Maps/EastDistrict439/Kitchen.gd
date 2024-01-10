@@ -65,7 +65,11 @@ func gohan_return_home() -> void:
 	yield($YSort/Goku/Camera.zoom_in(), "completed")
 	$YSort/Goku.queue_free()
 	$YSort/Chichi.queue_free()
-	Events.emit_signal("update_map_data", {"East District 439": {"Kitchen": {"Actual Event": 1, "Event Occurring": true}}}) 
+	Events.emit_signal("update_maps_data", {
+		"East District 439": {
+			"Kitchen": GameData.map.new(1, true)
+		}
+	}) 
 	Events.emit_signal("reset_goals", [0])
 	Events.emit_signal("set_goals", [2])
 	Events.emit_signal("update_world_map", 2, true)

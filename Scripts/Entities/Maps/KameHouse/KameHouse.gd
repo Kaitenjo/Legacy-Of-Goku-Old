@@ -37,8 +37,17 @@ func roshi_porn_magazine_mission():
 	$YSort.add_child(item_scene.instance().init(1, "Keys", "Porn Magazine #3", Vector2(-225, 225)))
 
 func post_porn_magazine_mission() -> void:
-	Events.emit_signal("update_temporary_data", {"Master Roshi's Island": {"Kame House" : {"Items": 2, "Npcs": ["MasterRoshi"]}, "Second Floor": {"Items": 1}}}, false)
-	Events.emit_signal("update_map_data",{"Master Roshi's Island":  {"Second Floor": {"Actual Event" : 1, "Event Occurring": false}}})
+	Events.emit_signal("update_temporary_data", {
+		"Master Roshi's Island": {
+			"Kame House" : GameData.MissionData.new(2, ["MasterRoshi"]) 
+			"Second Floor": GameData.MissionData.new(1, null)
+		}
+	}, false)
+	Events.emit_signal("update_maps_data",{
+		"Master Roshi's Island":  {
+			"Second Floor": GameData.map.new(1, false)
+		}
+	})
 	Events.emit_signal("start_cutscene_post_event", events[1])
 	
 func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
@@ -291,7 +300,12 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	Events.emit_signal("set_goals", [1])
 	Events.emit_signal("update_world_map", 1, true)
 	Events.emit_signal("unlock_character", "Piccolo")
-	Events.emit_signal("update_map_data", {"Master Roshi's Island":{ map_name : {"Actual Event": 2, "Event Occurring": true}}})
+	Events.emit_signal("update_maps_data", {
+		"Master Roshi's Island":{ 
+			"Master Roshi's Island" : GameData.Map.new(2, true)
+			}
+		}
+	)
 	
 	for npc in [$YSort/MasterRoshi2, $YSort/Krilin2, $YSort/Bulma2, $YSort/Goku, $YSort/Turtle2]:
 		npc.queue_free()

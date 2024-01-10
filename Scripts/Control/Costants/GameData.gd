@@ -40,124 +40,177 @@ static func get_areas() ->  Dictionary:
 		"Space": {
 			"Space":{
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"East District 439": {
 			"East District 439" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Grandpa Gohan's House": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Kitchen": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Living Room": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Gohan's Room" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Goku's Room": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Cave":{
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Ravine": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Eastern Forest 1": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [true]
+				"Items": [true],
+				"Npcs": []
 			},
 			"Eastern Forest 2": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Eastern Forest 3": {
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"Master Roshi's Island": {
 			"Kame House" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"First Floor": {
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Second Floor": {
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"Northern Wilderness": {
 			"Raditz's Landing Site" : {
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Mountains" : {
 				"Event Occurring": true,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Northern Wilderness 1" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"West City": {
 			"Center": {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"Kami's Lookout": {
 			"Kami's Lookout" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"First Floor" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Throne Room" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Holy Water Room" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Second Floor" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Roof" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			},
 			"Bedroom" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"Other World": {
 			"North Kai's Planet" : {
 				"Event Occurring": false,
-				"Actual Event": 0
+				"Actual Event": 0,
+				"Items": [],
+				"Npcs": []
 			}
 		},
 		"WorldMap": {
@@ -170,6 +223,26 @@ static func get_areas() ->  Dictionary:
 	}
 #endregion maps
 
+class Map:
+	var actual_event: int
+	var is_event_occurring: bool
+	var items: Array
+	var npcs: Array
+
+	func _init(actual_event: int, is_event_occurring: bool, items: Array, npcs: Array):
+		self.actual_event = actual_event
+		self.is_event_occurring = is_event_occurring
+		self.items = items
+		self.npcs = npcs
+
+class MissionData
+	var items: int,
+	var npcs: Array
+
+	func _init(items: int, npcs: Array):
+		self.items = items
+		self.npcs = npcs
+		
 #region characters
 static func get_characters() -> Dictionary:
 	return {

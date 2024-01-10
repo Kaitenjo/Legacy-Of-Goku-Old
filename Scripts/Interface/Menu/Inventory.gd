@@ -86,7 +86,6 @@ func _input(_event: InputEvent) -> void:
 				Events.emit_signal("item_used", data.get("Stats"))
 				if data.get("Quantity") == 0: delete_item()
 				else: inventory.get(actual_type)[$Items.get_child(actual_element).item_id] -= 1
-				Events.emit_signal("update_actual_character_data")
 			else:
 				if Input.is_action_pressed("move_down"):
 					$Items.get_child(actual_element).unselect()

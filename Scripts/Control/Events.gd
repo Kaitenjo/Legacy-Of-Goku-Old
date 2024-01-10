@@ -60,7 +60,7 @@ signal update_zoom_camera
 
 signal change_map(map, position, direction, new_direction)
 signal remove_player
-signal update_map_data(new_data)
+signal update_maps_data(new_data)
 signal update_temporary_data(new_data, add)
 signal show_zone
 
@@ -86,7 +86,8 @@ signal grab_health_drop(percentage)
 signal load_character(character)
 signal close_interface
 signal close_full_screen_interface
-signal update_actual_character_data
+signal ask_player_stats
+signal response_player_stats(stats)
 signal back_to_title_screen
 signal disable_actual_entity
 signal enable_actual_entity

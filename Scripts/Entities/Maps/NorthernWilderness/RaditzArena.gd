@@ -121,4 +121,9 @@ func raditz_landing_cutscene() -> void:
 	AudioManager.play_environment_sound("Fly")
 	$YSort/Raditz.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(50, 600), 2.5, "Fly Left Down", false)], "Fly Left Down", false)
 	yield(Utility.pause(1), "completed")
-	Events.emit_signal("update_map_data",{"Northern Wilderness" : {"Raditz's Landing Site": {"Actual Event" : 1, "Event Occurring": false}}})
+	Events.emit_signal("update_maps_data", {
+		"Northern Wilderness" : {
+			"Raditz's Landing Site": GameData.Map.new(1, false)
+			}
+		}
+	)

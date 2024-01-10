@@ -110,7 +110,12 @@ func gohan_lost_cutscene() -> void:
 		$YSort.remove_child(entity)
 	
 	remove_child($Camera)
-	Events.emit_signal("update_map_data", {"East District 439": { "East District 439" : {"Actual Event": 1, "Event Occurring": true}}})
+	Events.emit_signal("update_maps_data", {
+		"East District 439": { 
+			"East District 439" : GameData.map.new(1, true)
+			}
+		}
+	)
 	
 func start_game() -> void:
 	yield(Utility.pause(0), "completed")

@@ -12,7 +12,7 @@ func _ready() -> void:
 func init(actual_character: String) -> void:
 	self.actual_character = actual_character
 	
-	var data_chars_unlockeds: Dictionary = FileManager.load_local_characters_unlocked_file()
+	var data_chars_unlockeds: Dictionary = FileManager.load_characters_unlocked_file()
 	var char_unlockeds: Array = []
 	
 	for key in data_chars_unlockeds.keys():
@@ -25,7 +25,7 @@ func init(actual_character: String) -> void:
 	
 	for i in range(0, char_unlockeds.size()):
 		var button: ChangeCharacterButton = button_scene.instance()
-		data_character = FileManager.load_local_characters_file(char_unlockeds[i])
+		data_character = FileManager.load_character_file(char_unlockeds[i])
 		button.init(char_unlockeds[i], data_character.available, data_character.sprite)
 		buttons.append(button)
 		

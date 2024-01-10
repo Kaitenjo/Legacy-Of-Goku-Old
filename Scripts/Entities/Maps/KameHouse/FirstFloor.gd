@@ -100,19 +100,18 @@ func goku_arrival() -> void:
 
 	yield($YSort/Gohan.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(70, 315), 3, "Walk Down")], "Stand Up"), "completed")
 	
-	Events.emit_signal("update_map_data", {
+	Events.emit_signal("update_maps_data", {
 			"Master Roshi's Island": {
-				"First Floor": {
-					"Actual Event": 1, 
-					"Event Occurring": false
-				},
-				"Kame House":{
-					"Actual Event": 0, 
-					"Event Occurring": true
-				}
+				"First Floor": GameData.map.new(1, false),
+				"Kame House": GameData.map.new(0, true)
 			}
 		})
-	Events.emit_signal("update_temporary_data",{"Master Roshi's Island": {"Kame House" : {"Items": 2, "Npcs": {"MasterRoshi" : "Start"}}, "Second Floor": {"Items": 1}}}, true)
+	Events.emit_signal("update_temporary_data", {
+		"Master Roshi's Island": {
+			"Kame House": GameData.MissionData.new(2, ["MasterRoshi"])
+			"Second Floor": GameData.MissionData.new(1, null)
+		}
+	}, true)
 	
 	yield($YSort/Goku/Camera.zoom_in(), "completed")
 	

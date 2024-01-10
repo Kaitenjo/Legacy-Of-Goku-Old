@@ -17,7 +17,7 @@ func _ready() -> void:
 	Events.connect("update_state_mission", self, "update_state_mission")
 	Events.connect("enter_world_map", self, "enter_world_map")
 	Events.connect("change_map", self, "leave_map_walking")
-	Events.connect("update_map_data", self, "update_map_data")
+	Events.connect("update_maps_data", self, "update_maps_data")
 	Events.connect("update_temporary_data", self, "update_temporary_data")
 	Events.connect("unlock_character", self, "unlock_character")
 	Events.connect("load_state_item", self, "load_state_item")
@@ -29,7 +29,7 @@ func _ready() -> void:
 	Events.connect("load_character", self, "load_character")
 	Events.connect("update_tutorial_data", self, "update_tutorial_data")
 	Events.connect("back_to_title_screen", self, "back_to_title_screen")
-	Events.connect("update_actual_character_data", self, "update_actual_character_data")
+	Events.connect("ask_player_stats", self, "get_player_stats")
 	Events.connect("show_zone", self, "show_zone")
 	Events.connect("start_cutscene_post_event", self, "cutscene_handler")
 	Events.connect("remove_player", self, "remove_player")
@@ -46,24 +46,23 @@ func _ready() -> void:
 	set_area(local_game_data.area)
 	set_map(last_map)
 	
-	var event_occuring: bool = local_area_data.get(last_map).get("Event Occurring")
-	var actual_event: int = local_area_data.get(last_map).get("Actual Event")
-	
-	if not actual_map.is_cutscene_event(event_occuring, actual_event):
-		actual_map.load_map(event_occuring, actual_event)
+	var last_map: GameData.Map = local_area_data.get(last_map)
+
+	if not actual_map.is_cutscene_event(last_map.event_occuring, last_map.actual_event):
+		actual_map.load_map(last_map.event_occuring, last_map.actual_event)
 		player.position = local_game_data.position
 		entities_handler.add_child(player)
 		$Gui.move_down()
 		yield($Gui.show_transition(), "completed")
 		$Gui.enable_menu()
 	else:
-		cutscene_handler(actual_map.get_event(actual_event))
+		cutscene_handler(actual_map.get_event(last_map.actual_event))
 
 func set_area(new_area: String) -> void:
 	if area != new_area:
-		if area: FileManager.update_local_maps_file(area, local_area_data)
+		if area: FileManager.update_area_file(area, local_area_data)
 		area = new_area
-		local_area_data = FileManager.load_local_map_file(new_area)
+		local_area_data = FileManager.load_area_file(new_area)
 		
 func set_map(map_name: String, walking: bool = false) -> void:
 	if actual_map: actual_map.queue_free()
@@ -98,14 +97,13 @@ func leave_map_walking(new_map: String, position: Vector2, direction: int, new_d
 	entities_handler.remove_child(player)
 	set_map(new_map)
 	
-	var event_occuring: bool = local_area_data.get(actual_map.map_name).get("Event Occurring")
-	var actual_event: int = local_area_data.get(actual_map.map_name).get("Actual Event")
-	
-	if not actual_map.is_cutscene_event(event_occuring, actual_event):
-		actual_map.load_map(event_occuring, actual_event)
+	var last_map: GameData.Map = local_area_data.get(actual_map.map_name)
+
+	if not actual_map.is_cutscene_event(last_map.event_occuring, last_map.actual_event):
+		actual_map.load_map(last_map.event_occuring, last_map.actual_event)
 		enter_map_walking(position, new_direction if new_direction else direction)
 	else: 
-		yield(cutscene_handler(actual_map.get_event(actual_event)), "completed")
+		yield(cutscene_handler(actual_map.get_event(last_map.actual_event)), "completed")
 		$Gui.level_up_in_queue = false
 		
 func enter_map_walking(position: Vector2, direction: int) -> void:
@@ -138,7 +136,7 @@ func cutscene_handler(event: CutsceneEvent) -> void:
 			end_cutscene(cutscene_info)
 		else:
 			yield(start_cutscene(cutscene_info), "completed")
-			event = actual_map.get_event(local_area_data[actual_map.map_name]["Actual Event"])
+			event = actual_map.get_event(local_area_data[actual_map.map_name].actual_event)
 			yield(event.exec(), "completed")
 			
 func start_cutscene(info: CutsceneEvent.CutsceneInfo) -> void:
@@ -195,7 +193,8 @@ func end_cutscene(info: CutsceneEvent.CutsceneEndInfo) -> void:
 	$Gui.enable_menu()
 	entities_handler.enable_player()
 	player.get_node("Camera").smoothing_enabled = true
-	actual_map.load_map(local_area_data[actual_map.map_name]["Event Occurring"], local_area_data[actual_map.map_name]["Actual Event"])
+	var map_data = local_area_data[actual_map.map_name]
+	actual_map.load_map(map_data.is_event_occurring, map_data.actual_event)
 	
 func enter_world_map() -> void:
 	$Gui.level_up_in_queue = true
@@ -238,11 +237,10 @@ func exit_world_map(new_area: String, new_map: String, position: Vector2) -> voi
 	set_area(new_area)
 	set_map(new_map)
 	
-	var event_occuring: bool = local_area_data[actual_map.map_name]["Event Occurring"]
-	var actual_event: int = local_area_data[actual_map.map_name]["Actual Event"]
+	var last_map: GameData.Map = local_area_data.get(actual_map.map_name)
 	
-	if not actual_map.is_cutscene_event(event_occuring, actual_event):
-		actual_map.load_map(event_occuring, actual_event)
+	if not actual_map.is_cutscene_event(last_map.event_occuring, last_map.actual_event):
+		actual_map.load_map(last_map.event_occuring, last_map.actual_event)
 		entities_handler.add_child(player)
 		player.position = position
 
@@ -272,9 +270,9 @@ func close_dialogue_box() -> void:
 func load_character(character: String, first_load: bool = false) -> void:
 	if not first_load:
 		local_character_data.stats = player.stats
-		FileManager.update_local_characters_file(player.character_name, local_character_data)
+		FileManager.update_character_file(player.character_name, local_character_data)
 	
-	local_character_data = FileManager.load_local_characters_file(character)
+	local_character_data = FileManager.load_character_file(character)
 	local_game_data.character = character
 	#actual_map.update_npc(local_character_data)
 	if not first_load:
@@ -299,75 +297,77 @@ func game_over() -> void:
 	yield($Gui.show_transition(), "completed")
 	Events.emit_signal("open_interface", "GameOver", [])
 	
-func update_map_data(new_data: Dictionary) -> void:
-	var temp_data: Dictionary
+func update_maps_data(new_data: Dictionary) -> void:
+	var area_data: Dictionary
 	for current_area in new_data.keys():
-		temp_data = FileManager.load_local_map_file(current_area) if current_area != area else local_area_data
+		area_data = FileManager.load_area_file(current_area) if current_area != area else local_area_data
+		var new_area_data = new_data[current_area]
 		for map in new_data[current_area].keys():
-			temp_data[map]["Actual Event"] = new_data[current_area][map]["Actual Event"]
-			temp_data[map]["Event Occurring"] = new_data[current_area][map]["Event Occurring"]
+			area_data[map].actual_event = new_area_data[map].actual_event
+			area_data[map].is_event_occurring = new_area_data[map].is_event_occurring
 		
 		if current_area != area:
-			FileManager.update_local_maps_file(current_area, temp_data)
+			FileManager.update_area_file(current_area, area_data)
 
-func update_tutorial_data(name_field: String) -> void:
-	local_game_data.tutorial[name_field] = false
+func update_tutorial_data(key: String) -> void:
+	local_game_data.tutorial[key] = false
 
 func load_state_item() -> void:
-	if local_area_data[actual_map.map_name].has("Items"):
-		entities_handler.set_state_items(local_area_data[actual_map.map_name]["Items"])
+	entities_handler.set_state_items(local_area_data[actual_map.map_name].items)
 		
 func update_state_item(id: int) -> void:
-	local_area_data[actual_map.map_name]["Items"][id] = false
+	local_area_data[actual_map.map_name].items[id] = false
 
 func load_state_npc_mission() -> void:
-	if local_area_data[actual_map.map_name].has("Npcs"):
-		entities_handler.set_state_mission_npcs(local_area_data[actual_map.map_name]["Npcs"])
+	entities_handler.set_state_mission_npcs(local_area_data[actual_map.map_name].npcs)
 
 func update_state_mission(name_npc: String, state: String) -> void:
-	local_area_data[actual_map.map_name]["Npcs"][name_npc] = state
+	local_area_data[actual_map.map_name].npcs[name_npc] = state
 	
-func update_actual_character_data() -> void:
-	local_character_data.stats = player.stats
-	FileManager.update_local_characters_file(player.character_name, local_character_data)
+func get_player_stats() -> void:
+	yield(Utility.pause(0), "completed")
+	var data: GameData.Character.new(true, player.sprite, player.stats)
+	Events.emit_signal("response_player_stats", data)
 
 func unlock_character(name: String) -> void:
 	var local_characters_unlocked_data: Dictionary = FileManager.load_characters_unlocked_file()
 	local_characters_unlocked_data[name] = true
-	FileManager.update_local_characters_unlocked_file(local_characters_unlocked_data)
+	FileManager.update_characters_unlocked_file(local_characters_unlocked_data)
 	
 func update_temporary_data(new_data: Dictionary, add: bool = true) -> void:
-	var temp_data: Dictionary
+	var area_data: Dictionary
 	for current_area in new_data.keys():
-		temp_data = FileManager.load_local_map_file(current_area) if current_area != area else local_area_data
-		for map in new_data[current_area].keys():
-			for key in new_data[current_area][map].keys():
+		area_data = FileManager.load_area_file(current_area) if current_area != area else local_area_data
+		const new_area_data = new_data[current_area]
+		for map in new_area_data.keys():
+			const map: GameData.MissionData = new_area_data[map]
+			for key in map.keys():
 				if add:
 					if key == "Items":
-						if not temp_data[map].has(key):
-							temp_data[map][key] = []
-						for i in range(0, new_data[current_area][map][key]):
-							temp_data[map][key].append(true)
+						if not area_data[map].has(key):
+							area_data[map][key] = []
+						for i in range(0, map[key]):
+							area_data[map][key].append(true)
 					else:
-						if not temp_data[map].has(key):
-							temp_data[map][key] = {}
-						for value in new_data[current_area][map][key]:
-							temp_data[map][key][value] = new_data[current_area][map][key][value]
+						if not area_data[map].has(key):
+							area_data[map][key] = {}
+						for value in map[key]:
+							area_data[map][key][value] = map[key][value]
 				else:
 					if key == "Items":
 						var size: int = local_area_data[map][key].size() - 1
-						for i in range(size , size - new_data[current_area][map][key], -1):
-							temp_data[map][key].remove(i)
-						if temp_data[map][key].empty():
-							temp_data[map].erase(key)
+						for i in range(size , size - map[key], -1):
+							area_data[map][key].remove(i)
+						if area_data[map][key].empty():
+							area_data[map].erase(key)
 					else:
-						for value in new_data[current_area][map][key]:
-							temp_data[map][key].erase(value)
-						if temp_data[map][key].empty():
-							temp_data[map].erase(key)
+						for value in map[key]:
+							area_data[map][key].erase(value)
+						if area_data[map][key].empty():
+							area_data[map].erase(key)
 			
 		if current_area != area:
-			FileManager.update_local_maps_file(current_area, temp_data)
+			FileManager.update_area_file(current_area, area_data)
 			
 				
 func save_game() -> void:
@@ -375,7 +375,7 @@ func save_game() -> void:
 	local_game_data.inventory = $Gui.inventory
 	local_game_data.map = actual_map.map_name
 	local_game_data.area = area
-	FileManager.update_local_maps_file(local_game_data.area, local_area_data)
+	FileManager.update_area_file(local_game_data.area, local_area_data)
 	update_actual_character_data()
 	world_map.save()
 	FileManager.save_game(local_game_data)

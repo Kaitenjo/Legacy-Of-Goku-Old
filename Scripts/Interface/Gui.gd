@@ -57,7 +57,6 @@ func _input(event: InputEvent) -> void:
 	if actual_interface: return
 	if Input.is_action_just_pressed("open_menu"):
 		set_process_input(false)
-		Events.emit_signal("update_actual_character_data")
 		menu()
 	elif Input.is_action_just_pressed("open_scouter"):
 		set_process_input(false)

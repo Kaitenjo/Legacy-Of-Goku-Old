@@ -74,7 +74,7 @@ func gohan_attacked_cutscene() -> void:
 	yield(open_dialogue([goku_icon, ["I'll beat you down"], "Player", false, "Cutscene"], 0.5), "completed")
 	
 	yield($Camera.zoom_in(), "completed")
-	Events.emit_signal("update_map_data", {
+	Events.emit_signal("", {
 		"East District 439": {
 			"Eastern Forest 3": {
 				"Actual Event": 1, 
@@ -94,11 +94,9 @@ func bossfight(boss: EnemyData) -> void:
 	
 func post_bossfight() -> void:
 	yield(Utility.pause(0.5), "completed")
-	Events.emit_signal("update_map_data", {
+	Events.emit_signal("update_maps_data", {
 		"East District 439": {
-			"Eastern Forest 3": {
-				"Actual Event": 2, "Event Occurring": true
-			}
+			"Eastern Forest 3": GameData.map.new(2, true)
 		}
 	})
 	Events.emit_signal("start_cutscene_post_event", events[2])
@@ -125,20 +123,11 @@ func gohan_saved() -> void:
 	yield($YSort/Goku.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Gohan.position + Vector2(30, 0),  0.5, "Walk Right", true)], "Cutscene Stand Right", true), "completed")
 	yield(open_dialogue( [Utility.load_icon_texture("Goku/Classic"), ["GOKU: Of course. Chichi would have killed me if something happened to you", "Now let's go home Gohan!"], "Player", false, "Cutscene"], 0.25), "completed")	
 
-	Events.emit_signal("update_map_data", {
+	Events.emit_signal("update_maps_data", {
 		"East District 439": {
-			"Eastern Forest 3": {
-				"Actual Event": 3, 
-				"Event Occurring": false
-			}, 
-			"East District 439": {
-				"Actual Event": 1, 
-				"Event Occurring": false
-			}, 
-			"Kitchen": {
-				"Actual Event": 0, 
-				"Event Occurring": true
-			}
+			"Eastern Forest 3": GameData.map.new(3, false), 
+			"East District 439": GameData.map.new(1, false), 
+			"Kitchen": GameData.map.new(0, true)
 		}
 	})
 
