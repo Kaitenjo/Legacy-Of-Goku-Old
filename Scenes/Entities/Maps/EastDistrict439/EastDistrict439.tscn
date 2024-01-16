@@ -406,9 +406,6 @@ texture = ExtResource( 23 )
 [node name="CheckPoint" parent="YSort" instance=ExtResource( 18 )]
 position = Vector2( 161.738, -219.859 )
 
-[node name="CheckPoint2" parent="YSort" instance=ExtResource( 18 )]
-position = Vector2( -37, 823 )
-
 [node name="Gate1" type="Area2D" parent="."]
 position = Vector2( 229.858, 53.137 )
 scale = Vector2( 1.204, 1.081 )

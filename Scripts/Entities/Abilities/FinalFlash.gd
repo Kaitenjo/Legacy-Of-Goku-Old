@@ -15,7 +15,7 @@ func init(caster: KinematicBody2D, attack_direction: int, character_direction: i
 
 	rotation_degrees = Direction.get_degrees(attack_direction)
 	$Area.init(caster, layer, attack_direction, power, 48, 0, 0.15, "Ray")
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if character_direction in [0, 1] else 1]
+	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
 	
 func _ready() -> void:
 	$Body.region_rect = Rect2(0, 0, get_increase(), 13)

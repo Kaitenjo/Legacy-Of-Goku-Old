@@ -1,6 +1,6 @@
 extends Control
 
-var new_settings: Dictionary = {}
+var new_settings: GameData.Settings
 var options: Dictionary = {
 	"Previous": "Inventory",
 	"Next": "Status",
@@ -11,12 +11,12 @@ var current_option: int = 0
 
 func _ready() -> void:
 	disable_input()
-	new_settings = FileManager.load_file(Paths.SETTINGS)
-	$Options/Music.init(new_settings["audio"]["music"], Signals.MUSIC_SIGNAL)
-	$Options/Sfx.init(new_settings["audio"]["sfx"], Signals.SFX_SIGNAL)
-	$Options/TextSpeed.init(new_settings["text_speed"], Signals.TEXT_SPEED_SIGNAL)
-	$Options/Zoom.init(new_settings["zoom_camera"], Signals.ZOOM_CAMERA_SIGNAL)
-	$Options/CheckBox.init(new_settings["ux"])
+	new_settings = FileManager.load_settings_file()
+	$Options/Music.init(new_settings.audio.music, Signals.MUSIC_SIGNAL)
+	$Options/Sfx.init(new_settings.audio.sfx, Signals.SFX_SIGNAL)
+	$Options/TextSpeed.init(new_settings.text_speed, Signals.TEXT_SPEED_SIGNAL)
+	$Options/Zoom.init(new_settings.zoom_camera, Signals.ZOOM_CAMERA_SIGNAL)
+	$Options/CheckBox.init(new_settings.ux)
 	
 func _input(event: InputEvent) -> void:
 	if inside:
@@ -53,11 +53,11 @@ func movement(condition: int, limit: int, step: int) -> void:
 
 func save_settings() -> void:
 	disable_input()
-	new_settings["audio"]["music"] = $Options/Music.current_step 
-	new_settings["audio"]["sfx"] = $Options/Sfx.current_step 
-	new_settings["text_speed"] = $Options/TextSpeed.current_step
-	new_settings["zoom_camera"] = $Options/Zoom.current_step
-	if new_settings["ux"] != $Options/CheckBox.get_value():
-		new_settings["ux"] = $Options/CheckBox.get_value()
-		Settings.update_ux(new_settings["ux"])
-	FileManager.update_file(Paths.SETTINGS, new_settings)
+	new_settings.audio.music = $Options/Music.current_step 
+	new_settings.audio.sfx = $Options/Sfx.current_step 
+	new_settings.text_speed = $Options/TextSpeed.current_step
+	new_settings.zoom_camera = $Options/Zoom.current_step
+	if new_settings.ux != $Options/CheckBox.get_value():
+		new_settings.ux = $Options/CheckBox.get_value()
+		Settings.update_ux(new_settings.ux)
+	FileManager.update_settings_file(new_settings)

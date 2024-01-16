@@ -3,10 +3,7 @@ extends BaseMap
 func _init() -> void:
 	zone = "Master Roshi's Home"
 	map_name = "First Floor"
-	limit_left = -10000
-	limit_right = 10000
-	limit_top = -10000
-	limit_bottom = 10000
+	
 	music_path = "Let'sStayInside"
 	events = [
 		CutsceneEvent.new(
@@ -100,24 +97,25 @@ func goku_arrival() -> void:
 
 	yield($YSort/Gohan.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(70, 315), 3, "Walk Down")], "Stand Up"), "completed")
 	
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 			"Master Roshi's Island": {
-				"First Floor": GameData.map.new(1, false),
-				"Kame House": GameData.map.new(0, true)
+				"Kame House": GameData.Map.new(0, true),
+				"First Floor": GameData.Map.new(1, false),
+				"Second Floor": GameData.Map.new(0, true)
 			}
 		})
-	Events.emit_signal("update_temporary_data", {
+	Events.emit_signal("update_npc_events", {
 		"Master Roshi's Island": {
-			"Kame House": GameData.MissionData.new(2, ["MasterRoshi"])
-			"Second Floor": GameData.MissionData.new(1, null)
+			"Kame House": GameData.MissionData.new(["MasterRoshi/RaditzSaga:Porn Magazine #1", "MasterRoshi/RaditzSaga:Porn Magazine #3"], ["MasterRoshi/RaditzSaga"]),
+			"Second Floor": GameData.MissionData.new(["MasterRoshi/RaditzSaga:Porn Magazine #2"], [])
 		}
-	}, true)
+	})
 	
 	yield($YSort/Goku/Camera.zoom_in(), "completed")
 	
-	var chars: Array = [$YSort/Goku, $YSort/Gohan, $YSort/Bulma, $YSort/MasterRoshi, $YSort/Krilin]
-	for ch in chars:
-		ch.queue_free()
+	var characters: Array = [$YSort/Goku, $YSort/Gohan, $YSort/Bulma, $YSort/MasterRoshi, $YSort/Krilin]
+	for character in characters:
+		character.queue_free()
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

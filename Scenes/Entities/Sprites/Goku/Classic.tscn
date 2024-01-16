@@ -460,5 +460,5 @@ animations = [ {
 
 [node name="Sprite" type="AnimatedSprite"]
 frames = SubResource( 1 )
-animation = "Halo"
+animation = "Stand Down"
 offset = Vector2( 0, 2 )

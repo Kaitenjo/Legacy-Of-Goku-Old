@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Scripts/Entities/Maps/EastDistrict439/EasternForest1.gd" type="Script" id=2]
@@ -9,6 +9,7 @@
 [ext_resource path="res://Scenes/Entities/Rocks/SmallRock.tscn" type="PackedScene" id=7]
 [ext_resource path="res://Scenes/Entities/Rocks/MediumRock.tscn" type="PackedScene" id=8]
 [ext_resource path="res://Scenes/Entities/Item.tscn" type="PackedScene" id=9]
+[ext_resource path="res://Scenes/Entities/CheckPoint.tscn" type="PackedScene" id=10]
 [ext_resource path="res://Scenes/Entities/Animals/Squirrel.tscn" type="PackedScene" id=11]
 
 [sub_resource type="RectangleShape2D" id=1]
@@ -72,8 +73,9 @@ position = Vector2( 817.018, 265.761 )
 
 [node name="Chest" parent="YSort" instance=ExtResource( 9 )]
 position = Vector2( 594.01, -761.481 )
+id = "0"
 chest = true
-item_class = "Consumable"
+category = "consumable"
 item_name = "Senzu Bean"
 
 [node name="Scoiattolo" parent="YSort" instance=ExtResource( 11 )]
@@ -168,6 +170,9 @@ shape = SubResource( 2 )
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="CheckPoint" parent="." instance=ExtResource( 10 )]
+position = Vector2( 183, 28 )
 
 [connection signal="body_entered" from="Gate1" to="." method="_on_Gate1_body_entered"]
 [connection signal="body_entered" from="Gate2" to="." method="_on_Gate2_body_entered"]

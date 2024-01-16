@@ -3,10 +3,7 @@ extends BaseMap
 func _init() -> void:
 	zone = "Master Roshi's Island"
 	map_name = "Kame House"
-	limit_left = -1000
-	limit_right = 1000
-	limit_top = -1000
-	limit_bottom = 1000
+	
 	music_path = "Let'sStayInside"
 	events = [
 		BaseEvent.new(funcref(self, "roshi_porn_magazine_mission")),
@@ -19,11 +16,9 @@ func _init() -> void:
 
 func roshi_porn_magazine_mission():
 	yield(Utility.pause(0), "completed")
-	var mission = Mission.new("MasterRoshi", { "Keys" : {"Porn Magazine #1": 1, "Porn Magazine #2": 1, "Porn Magazine #3": 1 }}, {
-			"Start" : ["MASTER ROSHI: Ehy Goku! Can i ask you a favor? Recently i have started building up my porn magazine collection" , "But i seem to have lost a few. If you come across any will you bring them to me?"],
-			"Progress": ["I'm still missing", "placeholder"],
-			"Completed": []
-		}, {}, true, funcref(self, "post_porn_magazine_mission"))
+	var mission = Mission.new("MasterRoshi/RaditzSaga", GameData.Inventory.new({}, { "Porn Magazine #1": 1, "Porn Magazine #2": 1, "Porn Magazine #3": 1 }), Mission.Dialogues.new(
+			["MASTER ROSHI: Ehy Goku! Can i ask you a favor? Recently i have started building up my porn magazine collection" , "But i seem to have lost a few. If you come across any will you bring them to me?"], 
+			["I'm still missing", "placeholder"]), {}, true, funcref(self, "post_porn_magazine_mission"))
 		
 	load_npcs([
 		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}, [], "Ally", true, mission),
@@ -32,20 +27,21 @@ func roshi_porn_magazine_mission():
 		NpcData.new("Gohan/Kid", Vector2(-15, 130), {"Default": [["..."]]}, [], "Ally", true)
 	])
 	
-	var item_scene: PackedScene = load(Paths.ITEM)
-	$YSort.add_child(item_scene.instance().init(0, "Keys", "Porn Magazine #1", Vector2(240, -185)))
-	$YSort.add_child(item_scene.instance().init(1, "Keys", "Porn Magazine #3", Vector2(-225, 225)))
+	load_items([
+		Item.ItemData.new("MasterRoshi/RaditzSaga:Porn Magazine #1", "keys", "Porn Magazine #1", Vector2(240, -185)),
+		Item.ItemData.new("MasterRoshi/RaditzSaga:Porn Magazine #3", "keys", "Porn Magazine #3", Vector2(-225, 225))
+	])
 
 func post_porn_magazine_mission() -> void:
-	Events.emit_signal("update_temporary_data", {
+	Events.emit_signal("update_npc_events", {
 		"Master Roshi's Island": {
-			"Kame House" : GameData.MissionData.new(2, ["MasterRoshi"]) 
-			"Second Floor": GameData.MissionData.new(1, null)
+			"Kame House": GameData.MissionData.new(["MasterRoshi/RaditzSaga:Porn Magazine #1", "MasterRoshi/RaditzSaga:Porn Magazine #3"], ["MasterRoshi/RaditzSaga"]),
+			"Second Floor": GameData.MissionData.new(["MasterRoshi/RaditzSaga:Porn Magazine #2"], [])
 		}
 	}, false)
-	Events.emit_signal("update_maps_data",{
+	Events.emit_signal("update_maps",{
 		"Master Roshi's Island":  {
-			"Second Floor": GameData.map.new(1, false)
+			"Second Floor": GameData.Map.new(1, false)
 		}
 	})
 	Events.emit_signal("start_cutscene_post_event", events[1])
@@ -55,7 +51,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	var cutscene_characters_scene: PackedScene = load(Paths.CUTSCENE_CHARACTERS)
 	$YSort.add_child(cutscene_characters_scene.instance().init("Goku/Classic", player_info.get_position(), "Goku"))
 	$YSort/Goku.play_animation(player_info.get_animation(), player_info.get_flip_h())
-	$YSort/Goku.add_child(load(Paths.CUTSCENE_CAMERA).instance().init(Vector2(), [], true))
+	$YSort/Goku.add_child(load(Paths.CUTSCENE_CAMERA).instance().init(Vector2(), Player.CameraBounds.new(), true))
 	
 	$YSort.add_child(cutscene_characters_scene.instance().init("MasterRoshi/RaditzSaga", $YSort/MasterRoshi.position, "MasterRoshi2"))
 	var left: bool = false if $YSort/Goku.position.x - $YSort/MasterRoshi2.position.x > 0 else true
@@ -134,7 +130,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	
 	var vector: Vector2 = $YSort/Gohan2.position - $YSort/Goku.position + Vector2(-20, 2)
 	var time: float = 0.1 * (vector.x if vector.x > vector.y else vector.y)/5
-	$YSort/Gohan2.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Goku.position + Vector2(-20, 2), time, "Walk Right", true)], "Stand Right")
+	$YSort/Gohan2.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Goku.position + Vector2(-20, 2), time, "Walk Right", false)], "Stand Right", false)
 	vector = $YSort/Bulma2.position - $YSort/MasterRoshi2.position + Vector2(-20, 5)
 	time = 0.1 * (vector.x if vector.x > vector.y else vector.y)/5
 	yield($YSort/Bulma2.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/MasterRoshi2.position + Vector2(-20, 5), time, "Walk Right", true)], "Stand Right"), "completed")
@@ -163,6 +159,12 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	AudioManager.play_combact_sound("Explosion2")
 	yield(Utility.shake(camera, "position", camera.position, 0.75, -15, 15), "completed")
 
+	yield(Utility.pause(0.5), "completed")
+	$YSort/Goku.play_animation("Level Up")
+	yield($YSort/Goku/Sprite, "animation_finished")
+	$YSort/Goku.play_animation("Cutscene Stand Right") 
+	yield(Utility.pause(0.5), "completed")
+	
 	yield(open_dialogue([angry_goku, ["KRILIN?! YOU MONSTER"], "Player", true, "Cutscene"], 0.25), "completed")
 	yield(open_dialogue([angry_goku, ["...A tail?! I don't believe it, he's got a tail too, who are you?"], "Player", true, "Cutscene"], 0.25), "completed")
 	yield(open_dialogue([angry_raditz_icon, ["Kakarot, you mean to tell me you have no idea who i am?", "What happened to you, kakarot, tell me, did you ever suffer a serious injury on your head when you were young?"], "Enemy", false, "Cutscene"], 0.25), "completed")
@@ -239,7 +241,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	yield(Utility.pause(0.25), "completed")
 	yield(open_dialogue([confident_raditz_icon, ["RADITZ: You're coming with me, kid"], "Enemy", false, "Cutscene"], 0.25), "completed")
 	$YSort/Gohan2.queue_free()
-	yield(Utility.pause(0.25), "completed")
+	yield(Utility.pause(0.5), "completed")
 		
 	yield(open_dialogue([confident_raditz_icon, ["You have 24 hours to kill a hundred of earthlings and bring them to this island, then you'll join us, and this is not a request", "Do it or you can forget to see your son again"], "Enemy", false, "Cutscene"], 0.25), "completed")
 	
@@ -296,16 +298,15 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	yield(open_dialogue([null, ["\n               Piccolo is now available!"], "Narrator", false, "Cutscene"], 0.25), "completed")
 
 	yield(camera.zoom_in(), "completed") 
-	Events.emit_signal("reset_goals", [2])
-	Events.emit_signal("set_goals", [1])
-	Events.emit_signal("update_world_map", 1, true)
+	Events.emit_signal("reset_goals", ["Master Roshi's Island"])
+	Events.emit_signal("set_goals", ["Northern Wilderness"])
+	Events.emit_signal("update_world_map", "Northern Wilderness", true)
 	Events.emit_signal("unlock_character", "Piccolo")
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"Master Roshi's Island":{ 
-			"Master Roshi's Island" : GameData.Map.new(2, true)
-			}
+			"Kame House" : GameData.Map.new(2, true)
 		}
-	)
+	})
 	
 	for npc in [$YSort/MasterRoshi2, $YSort/Krilin2, $YSort/Bulma2, $YSort/Goku, $YSort/Turtle2]:
 		npc.queue_free()
@@ -318,10 +319,8 @@ func gohan_kidnapped():
 		NpcData.new("Bulma/Classic", Vector2(105, 100), {"Goku" :[["I'm so worried for your little son... I can't even imagine how much he is scared"]], "Piccolo": [["STAY AWAY FROM ME"]]}, [], "Ally", true)
 	])
 
-func load_standard_entities() -> void:
-	load_npcs([
-		NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally", 0, false, false, false)
-	])
+func load_default_entities() -> void:
+	load_npcs([NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally", 0, false, false, false)])
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

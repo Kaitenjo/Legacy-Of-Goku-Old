@@ -2,6 +2,8 @@ extends Node2D
 class_name StateTimer
 
 signal state_timer_completed(val)
+signal set_time_left(val)
+
 var timer: Timer = Timer.new()
 
 func _ready():
@@ -19,6 +21,7 @@ func wait_completed() -> void:
 	emit_signal("state_timer_completed", true)
 	
 func state_changed():
+	emit_signal("set_time_left", timer.time_left)
 	timer.stop()
 	emit_signal("state_timer_completed", false)
 

@@ -1,7 +1,4 @@
 extends BaseHitState
-
-func _ready():
-	animation = "Hit"
 	
 func physics_process(delta: float) -> int:
 	if not enemy.stats.health:

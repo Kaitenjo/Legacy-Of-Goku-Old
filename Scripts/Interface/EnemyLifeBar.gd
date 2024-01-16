@@ -1,5 +1,4 @@
 extends TextureRect
-
 class_name EnemyLifeBar
 
 func init(max_health: int, position: Vector2) -> EnemyLifeBar:

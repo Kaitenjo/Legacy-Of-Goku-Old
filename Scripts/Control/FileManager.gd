@@ -8,47 +8,90 @@ static func init() -> void:
 		if not dir.dir_exists(path): dir.make_dir(path)
 
 static func create_game_data() -> void:
-	create_file(Paths.CHARACTERS + Paths.CHARACTERS_UNLOCKED, GameData.get_characters_unlocked())
+	create_save_file(Paths.CHARACTERS + Paths.CHARACTERS_UNLOCKED, GameData.get_characters_unlocked())
 	var characters_data = GameData.get_characters()
 	var areas_data = GameData.get_areas()
-	for character in characters_data.keys(): create_file(Paths.CHARACTERS + character, characters_data.get(character))
-	for area      in areas_data.keys():      create_file(Paths.MAPS + area, areas_data.get(area))
-
+	for character in characters_data.keys(): create_save_file(Paths.CHARACTERS + character, characters_data.get(character))
+	for area      in areas_data.keys():      create_save_file(Paths.MAPS + area, areas_data.get(area))
+	create_save_file(Paths.MAPS + Paths.WORLD_MAP_FILE, GameData.get_world_map())
+	
 static func create_file(path: String, data: Dictionary) -> void:
 	var file: File = File.new()
-	file.open(path + ".save", File.WRITE)
+	file.open(path, File.WRITE)
 	file.store_line(to_json(data))
 	file.close()
 
+static func create_save_file(path: String, data: Dictionary):
+	create_file(path + Paths.SAVE_EXTENTION, data)
+
+static func create_settings_file(data: GameData.Settings):
+	var mapped_data: Dictionary = {
+		"Audio": {
+			"Music": data.audio.music,
+			"Sfx": data.audio.sfx
+		},
+		"Text Speed": data.text_speed,
+		"Zoom Camera": data.zoom_camera,
+		"Ux": data.ux,
+		"Version": data.version
+	}
+	create_file(Paths.SETTINGS + Paths.CONFIG_EXTENTION, mapped_data)
+
 static func file_exists(path: String) -> bool:
-	return Directory.new().file_exists(path + ".save")
+	return Directory.new().file_exists(path)
+
+static func save_file_exists(path: String) -> bool:
+	return file_exists(path + Paths.SAVE_EXTENTION)
+
+static func settings_file_exists() -> bool:
+	return file_exists(Paths.SETTINGS + Paths.CONFIG_EXTENTION)
 
 #---------------------LOAD REGION---------------------
-static func load_save_file() -> GameData.SaveFile:
-	var data = load_file(Paths.SAVE)
+static func load_game_file() -> GameData.SaveFile:
+	var data = load_save_file(Paths.SAVE)
+	var position = data.get("Position")
 	var tutorial = data.get("Tutorial")
-	return GameData.SaveFile.new(tutorial.get("Start"), tutorial.get("CheckPoint"), tutorial.get("MapAccessPoint"), data.get("Character"), data.get("Map"), data.get("Area"), data.get("X"), data.get("Y"), data.get("Inventory"))
+	var inventory = data.get("Inventory")
+	return GameData.SaveFile.new(tutorial.get("Start"), tutorial.get("CheckPoint"), tutorial.get("MapAccessPoint"), data.get("Character"), data.get("Map"), data.get("Area"), position.get("x"), position.get("y"), inventory.get("Equipment"), inventory.get("Keys"), inventory.get("Consumable"))
 
 static func load_character_file(character_name: String) -> GameData.Character:
-	var file_prefix: String = Paths.LOCAL_CHARACTERS if file_exists(Paths.LOCAL_CHARACTERS + character_name) else Paths.CHARACTERS
-	var data = load_file(file_prefix + character_name)
+	var file_prefix: String = Paths.LOCAL_CHARACTERS if save_file_exists(Paths.LOCAL_CHARACTERS + character_name) else Paths.CHARACTERS
+	var data = load_save_file(file_prefix + character_name)
 	var stats = data.get("Statistics")
 	return GameData.Character.new(data.get("Available"), data.get("Sprite"), stats.get("Level"), stats.get("Max Health"), stats.get("Health"), stats.get("Max Energy"), stats.get("Energy"), stats.get("Attack"), stats.get("Power"), stats.get("Endurance"), stats.get("Exp Next Level"), stats.get("Exp"), stats.get("Exp Increase"))
 
 static func load_characters_unlocked_file() -> Dictionary:
-	var file_prefix = Paths.LOCAL_CHARACTERS if file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED) else Paths.CHARACTER
-	return load_file(prefix + Paths.CHARACTERS_UNLOCKED)
+	var file_prefix = Paths.LOCAL_CHARACTERS if save_file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED) else Paths.CHARACTERS
+	return load_save_file(file_prefix + Paths.CHARACTERS_UNLOCKED)
 
 static func load_area_file(area_name: String) -> Dictionary:
-	var file_prefix = Paths.LOCAL_MAPS if file_exists(Paths.LOCAL_MAPS + area_name) else Paths.MAPS
-	var data = load_file(file_prefix + area_name)
-	for key in data.keys():
-		data[key] = GameData.Map.new(data[key].get("Actual Event"), data[key].get("Event Occurring"), data[key].get("Items"))
+	var file_prefix = Paths.LOCAL_MAPS if save_file_exists(Paths.LOCAL_MAPS + area_name) else Paths.MAPS
+	var data = load_save_file(file_prefix + area_name)
+	var map_data: Dictionary
+	for map in data.keys():
+		map_data = data.get(map)
+		data[map] = GameData.Map.new(map_data.get("Actual Event"), map_data.get("Event Occurring"), map_data.get("Items"), map_data.get("Npcs"))
 	return data
 
+static func load_world_map_file() -> Dictionary:
+	var data = load_save_file(Paths.MAPS + Paths.WORLD_MAP_FILE)
+	var area_data: Dictionary
+	for area in data:
+		area_data = data.get(area)
+		data[area] = GameData.WorldMapArea.new(area_data.get("Unlocked"), area_data.get("Goal"))
+	return data
+	
+static func load_save_file(path: String) -> Dictionary:
+	return load_file(path + Paths.SAVE_EXTENTION)
+	
+static func load_settings_file() -> GameData.Settings:
+	var data = load_file(Paths.SETTINGS + Paths.CONFIG_EXTENTION)
+	var audio: Dictionary = data.get("Audio")
+	return GameData.Settings.new(audio.get("Music"), audio.get("Sfx"), data.get("Text Speed"), data.get("Zoom Camera"), data.get("Ux"), data.get("Version")) 
+	
 static func load_file(path: String) -> Dictionary:
 	var file = File.new()
-	file.open(path + ".save", File.READ)
+	file.open(path, File.READ)
 	return parse_json(file.get_as_text())
 
 #---------------------UPDATE REGION---------------------
@@ -76,22 +119,35 @@ static func update_characters_unlocked_file(data: Dictionary) -> void:
 	update_local_file(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED, data)
 	
 static func update_area_file(file: String, area_data: Dictionary) -> void:
+	var dictionary_data = {}
 	for map in area_data:
-		area_data[map] = {
+		dictionary_data[map] = {
 			"Actual Event": area_data[map].actual_event,
 			"Event Occurring": area_data[map].is_event_occurring,
 			"Items": area_data[map].items,
-			"Actual Event": area_data[map].npcs,
+			"Npcs": area_data[map].npcs,
 		}
-	update_local_file(Paths.LOCAL_MAPS + file, data)
+	update_local_file(Paths.LOCAL_MAPS + file, dictionary_data)
 
 static func update_local_file(file: String, data: Dictionary) -> void:
-	update_file(file, data) if file_exists(file) else create_file(file, data) 
+	update_save_file(file, data) if save_file_exists(file) else create_save_file(file, data) 
 
-static func update_file(path: String, data: Dictionary) -> void:
-	path += ".save"
-	Directory.new().remove(path)
-	create_file(path, data)
+static func update_world_map_file(data: Dictionary) -> void:
+	var dictionary_data = {}
+	for area in data:
+		dictionary_data[area] = {
+			"Unlocked": data[area].unlocked,
+			"Goal": data[area].goal
+		}
+	update_save_file(Paths.MAPS + Paths.WORLD_MAP_FILE, dictionary_data)
+	
+static func update_save_file(path: String, data: Dictionary) -> void:
+	delete_save_file(path)
+	create_save_file(path, data)
+
+static func update_settings_file(data: GameData.Settings) -> void:
+	delete_settings_file()
+	create_settings_file(data)
 
 static func save_game(game_data: GameData.SaveFile) -> void:
 	var data = {
@@ -103,41 +159,44 @@ static func save_game(game_data: GameData.SaveFile) -> void:
 		"Character": game_data.character,
 		"Map" : game_data.map,
 		"Area": game_data.area,
-		"X": game_data.position.x,
-		"Y": game_data.position.y,
-		"Inventory": game_data.inventory
+		"Position": {
+			"x": game_data.position.x,
+			"y": game_data.position.y,
+		},
+		"Inventory": {
+			"Equipment": game_data.inventory.equipment,
+			"Keys": game_data.inventory.keys,
+			"Consumable": game_data.inventory.consumable,
+		}
 	}
-	update_file(Paths.SAVE, data) if file_exists(Paths.SAVE) else create_file(Paths.SAVE, data)
+	update_save_file(Paths.SAVE, data) if save_file_exists(Paths.SAVE) else create_save_file(Paths.SAVE, data)
+	
+	move_files_from_local(Paths.LOCAL_CHARACTERS, Paths.CHARACTERS)
+	move_files_from_local(Paths.LOCAL_MAPS, Paths.MAPS)
+		
+	var characters_unlocked_path: String = Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED
+	if save_file_exists(characters_unlocked_path):
+		update_save_file(Paths.CHARACTERS + Paths.CHARACTERS_UNLOCKED, load_save_file(characters_unlocked_path))
 
+static func move_files_from_local(local_path: String, path: String) -> void:
 	var dir: Directory = Directory.new()
 	var filename: String
-	dir.open(Paths.LOCAL_MAPS)
+	dir.open(local_path)
 	dir.list_dir_begin(true)
 	while true:
 		filename = dir.get_next()
-		if filename: dir.copy(Paths.LOCAL_MAPS + filename, Paths.MAPS + filename)
-		else:        break
-	dir.list_dir_end()
-		
-	dir.change_dir(Paths.LOCAL_CHARACTERS)
-	dir.list_dir_begin(true)
-	while true:
-		filename = dir.get_next()
-		if filename: dir.copy(Paths.LOCAL_CHARACTERS + filename, Paths.CHARACTERS + filename)
-		else:        break
+		if filename: dir.copy(local_path + filename, path + filename)
+		else:   	 break
 	dir.list_dir_end()
 	
-	if file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED):
-		update_file(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED, load_file(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED))
-
 #---------------------DELETE REGION---------------------
 static func delete_game_data() -> void:
-	Directory.new().remove(Paths.SAVE)
+	delete_save_file(Paths.SAVE)
 	for path in [Paths.CHARACTERS, Paths.MAPS]: delete_all_files_in_folder(path)
 		
 static func delete_local_files() -> void:
 	for path in [Paths.LOCAL_CHARACTERS, Paths.LOCAL_MAPS]: delete_all_files_in_folder(path)
-	if file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED) : Directory.new().remove(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED)
+	if save_file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED) : delete_save_file(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED)
 
 static func delete_all_files_in_folder(path: String) -> void:
 	var dir: Directory = Directory.new()
@@ -153,4 +212,13 @@ static func delete_all_files_in_folder(path: String) -> void:
 	dir.list_dir_end()
 
 static func delete_updates_file() -> void:
-	Directory.new().remove(Paths.UPDATE)
+	delete_file(Paths.UPDATE + Paths.UPDATE_EXTENTION)
+
+static func delete_save_file(path: String) -> void:
+	delete_file(path + Paths.SAVE_EXTENTION)
+
+static func delete_settings_file() -> void:
+	delete_file(Paths.SETTINGS + Paths.CONFIG_EXTENTION)
+	
+static func delete_file(path: String) -> void:
+	Directory.new().remove(path)

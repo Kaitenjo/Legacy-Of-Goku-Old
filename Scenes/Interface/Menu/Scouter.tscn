@@ -127,42 +127,42 @@ frame = 6
 [node name="Sprite" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 510 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite2" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 550 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite3" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 590 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite4" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 632 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite5" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1063.06, 747.834 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite6" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1109.06, 746.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite7" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1154.06, 746.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite8" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1198.06, 747.834 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Computer" type="Control" parent="."]
 visible = false
@@ -255,42 +255,38 @@ rect_scale = Vector2( 0.38, 0.538 )
 [node name="Sprite" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1247.06, 535.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite2" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1247.06, 575.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite3" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1247.06, 615.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite4" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1247.06, 657.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 1
+frame = 4
 
 [node name="Sprite5" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 112, 535.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 0
 
 [node name="Sprite6" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 112, 575.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 0
 
 [node name="Sprite7" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 112, 615.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 0
 
 [node name="Sprite8" parent="Computer/Effects" instance=ExtResource( 27 )]
 position = Vector2( 112, 657.836 )
 scale = Vector2( 5.446, 5.667 )
-frame = 0
 
 [node name="WorldMap" type="Control" parent="."]
 visible = false
@@ -321,7 +317,7 @@ position = Vector2( 1023, 495 )
 scale = Vector2( 5.667, 5.446 )
 z_index = 4
 frames = SubResource( 4 )
-frame = 14
+frame = 4
 playing = true
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="WorldMap"]

@@ -16,8 +16,10 @@ func enable_input() -> void:
 	
 func init(character: String) -> void:
 	Events.emit_signal("ask_player_stats")
-	var chracter_data: GameData.Character = yield(Events, "response_player_stats")
-	$Icon.texture = Utility.load_icon_texture(character + "/" + data_character.sprite)
+	var character_data  = yield(Events, "response_player_stats")
+	var sprite = character_data[0]
+	var stats = character_data[1]
+	$Icon.texture = Utility.load_icon_texture(character + "/" + sprite) 
 	$Name.init(character, 10, "Center")
 	$Level.init("LEVEL: " + str(stats.level))
 	$Stats/Hp/Control.init("HP: " + str(stats.health) + "/" + str(stats.max_health))

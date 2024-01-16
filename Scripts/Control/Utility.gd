@@ -30,14 +30,14 @@ func nextGaussian3(mean: float, standard_deviation: float, _min: float, _max: fl
 
 func random_int(start: int, end: int) -> int: 
 	randomize()
-	return randi()%(end - start + 1)+start
+	return randi()%(end - start + 1) + start
 	
 func pause(time: float) -> void:
 	yield(get_tree().create_timer(time), "timeout")
 
 func animate(object: Node, property: String, initial_value, target, time: float, tween = Tween.new()) -> void:
 	add_child(tween)
-	tween.interpolate_property(object, property, initial_value, target, time ,Tween.TRANS_LINEAR, Tween.EASE_IN)
+	tween.interpolate_property(object, property, initial_value, target, time, Tween.TRANS_LINEAR, Tween.EASE_IN)
 	tween.start()
 	yield(tween, "tween_completed")
 	remove_child(tween)

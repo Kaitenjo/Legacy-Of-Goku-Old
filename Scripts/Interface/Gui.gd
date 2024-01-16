@@ -13,7 +13,7 @@ var actual_interface: Control = null
 var name_zone: Control
 var actual_character: String
 var tutorial: GameData.Tutorial
-var inventory: Dictionary
+var inventory: GameData.Inventory
 var level_up_in_queue: bool = false
 const BAR_POSITIONS: Dictionary = {
 	"2": {
@@ -51,7 +51,7 @@ func _ready() -> void:
 	Events.connect("close_checkpoint", self, "close_checkpoint")
 	Events.connect("close_name_zone", self, "close_name_zone")
 	Events.connect("disable_gui", self, "disable_menu")
-	update_ux(FileManager.load_file(Paths.SETTINGS)["ux"])
+	update_ux(Settings.ux)
 
 func _input(event: InputEvent) -> void:
 	if actual_interface: return
@@ -69,7 +69,7 @@ func enable_menu():
 func disable_menu():
 	set_process_input(false)
 	
-func init(tutorial: GameData.Tutorial, inventory: Dictionary):
+func init(tutorial: GameData.Tutorial, inventory: GameData.Inventory):
 	self.tutorial = tutorial
 	self.inventory = inventory
 	
@@ -229,7 +229,7 @@ func scouter() -> void:
 	add_child(actual_interface)
 	actual_interface.init()
 	
-func update_inventory(inventory: Dictionary) -> void:
+func update_inventory(inventory: GameData.Inventory) -> void:
 	self.inventory = inventory
 	
 func open_tutorial(data: Array):
@@ -278,24 +278,23 @@ func hide_boss_bar() -> void:
 func update_boss_bar_health(val: int) -> void:
 	$BossBar.update_health(val)
 	
-func check_items_required(items: Dictionary) -> void:
-	var check = true
-	var dict_copy = items.duplicate(true)
+func check_items_required(items: GameData.Inventory) -> void:
+	var check: bool = true
+	var items_copy = items.clone()
 	
-	for category in items.keys(): 
-		for key in items[category].keys(): 
-			if inventory[category].has(key):
-				if items[category][key] - inventory[category][key] <= 0:
-					items[category].erase(key)
-				else:
-					items[category][key] -= inventory[category][key]
-		if items[category].empty(): 
-			items.erase(category)
+	for category in ["consumable", "keys"]:
+		if not items[category].empty():
+			for item in items[category].keys(): 
+				if inventory[category].has(item):
+					if items[category][item] - inventory[category][item] <= 0:
+						items[category].erase(item)
+					else:
+						items[category][item] -= inventory[category][item]
 			
-	if items.empty(): 
-		for category in dict_copy.keys() : 
-			for key in dict_copy[category].keys(): 
-				inventory[category].erase(key)
+	if items.is_empty(): 
+		for category in ["consumable", "keys"]:
+			for item in items_copy[category].keys(): 
+				inventory[category].erase(item)
 				
 func check_open_level_up(list: Array) -> void:
 	list.append(level_up_in_queue)

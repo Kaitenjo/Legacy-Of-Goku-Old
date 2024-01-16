@@ -79,7 +79,10 @@ func load_collisions(name: String) -> void:
 
 func get_collisions() -> Dictionary:
 	return {}
-	
+
+func get_states(name: String, manager: int):
+	return null
+
 func instance_collision(collision: EnemyCollision, area: String) -> void:
 	var is_shape: bool = collision.type == CollisionType.Shape
 	var new_collision = CollisionShape2D.new() if is_shape else CollisionPolygon2D.new()
@@ -200,7 +203,7 @@ func set_direction(new_direction: int) -> void:
 	direction = new_direction
 	for node in areas:
 		node.rotation_degrees = Direction.get_degrees(new_direction)
-	enable_horizontal_collision() if direction in [0, 1] else enable_vertical_collision()
+	enable_horizontal_collision() if Direction.is_horizontal(direction) else enable_vertical_collision()
 	play_animation(states.current_state.animation, false)
 
 func enable_vertical_collision() -> void:
@@ -266,6 +269,7 @@ func die() -> void:
 
 func death_enemy() -> void:
 	disable()
+	Events.emit_signal("enemy_defeated", self)
 	Events.emit_signal("show_explosion", position)
 	Events.emit_signal("send_experience_to_player", stats.experience)
 	
@@ -278,6 +282,7 @@ func death_boss() -> void:
 	yield(Utility.pause(6), "completed")
 	visible = false
 	Events.emit_signal("hide_boss_bar")
+	Events.emit_signal("enemy_defeated", self)
 	Events.emit_signal("send_experience_to_player", stats.experience)
 	yield(Events, "update_experience_completed")
 	Events.emit_signal("boss_defeated")
@@ -335,7 +340,7 @@ func _on_HitBox_area_entered(area: AttackArea):
 	aggro_left()
 
 func increase_knockback(data: AttackArea.AreaData) -> void:
-	if is_boss and data.type != "Ray": data.knockback *= 1.75
+	if is_boss and data.type != "Ray": data.knockback *= 1.5
 	
 func _on_HitBox_area_exited(area: AttackArea):
 	if hit_area.type == "Ray": 
@@ -355,8 +360,10 @@ func _on_Check_area_entered(area: Area2D):
 func _on_Check_area_exited(area: Area2D):
 	is_in_base_attack_range = false
 
+func is_aggro() -> bool:
+	return states == $CombactManager
+
 func bounds_exited(body: BaseEnemy):
-	#To handle another npc inside the area of this npc
 	if body == self and states == $PathManager:
 		states.bounds_exited()
 		
@@ -438,3 +445,29 @@ class PolygonCollision extends EnemyCollision:
 
 	func _init(position: Vector2, edges: Array, disabled: bool = false, custom_type: int = 0, interaction: int = 0, bits: Array = []).(CollisionType.Polygon, position, disabled, custom_type, interaction, bits):
 		self.edges = edges
+
+
+enum Manager {
+	Path,
+	Combact
+}
+
+enum Type {
+	Animation,
+	Script,
+	State
+}
+
+class EnemyState:
+	var type: int
+	var manager: int
+	var state: int
+	var animation: String
+	var new_script: String
+	
+	func _init(type: int, manager: int, state: int, animation: String, new_script: String = ''):
+		self.type = type
+		self.manager = manager
+		self.state = state
+		self.animation = animation
+		self.new_script = new_script

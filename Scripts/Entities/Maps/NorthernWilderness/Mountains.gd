@@ -4,10 +4,7 @@ func _init() -> void:
 	zone = "NorthEast Mountains"
 	map_name = "Mountains"
 	music_path = "BadGuys"
-	limit_left = -1000000000
-	limit_right = 1000000000
-	limit_top = -1000000000
-	limit_bottom = 1000000000
+	
 	events = [
 		CutsceneEvent.new(
 			funcref(self, "piccolo_meets_raditz"),

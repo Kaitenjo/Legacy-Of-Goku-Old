@@ -8,8 +8,12 @@ const LOCAL_MAPS: String = "user://local/maps/"
 const LOCAL_CHARACTERS: String = "user://local/characters/"
 const SAVE: String = "user://save"
 const CHARACTERS_UNLOCKED: String = "unlocked"
-const SETTINGS: String = "user://settings.cfg"
-const UPDATE: String = "user://Updates.txt"
+const WORLD_MAP_FILE: String = "WorldMap"
+const SETTINGS: String = "user://settings"
+const UPDATE: String = "user://Updates"
+const SAVE_EXTENTION: String = ".save"
+const CONFIG_EXTENTION: String = ".cfg"
+const UPDATE_EXTENTION: String = ".txt"
 #END REGION FILES
 
 #REGION SCENES

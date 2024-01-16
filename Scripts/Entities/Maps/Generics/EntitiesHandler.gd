@@ -6,6 +6,9 @@ var explosion_effect_scene: PackedScene = load(Paths.EXPLOSION)
 var item_icon: Sprite = Sprite.new()
 var interaction_entities: Array = []
 var entities_in_scouter_range: Array = []
+var items: Dictionary
+var npcs: Dictionary
+var enemies: Array
 
 func _ready() -> void:
 	Events.connect("add_entity_attack", self, "add_entity_attack")
@@ -15,6 +18,7 @@ func _ready() -> void:
 	Events.connect("add_drop", self, "add_drop")
 	Events.connect("check_collision", self, "check_collision")
 	Events.connect("death", self, "death")
+	Events.connect("enemy_defeated", self, "enemy_defeated")
 	Events.connect("player_enter", self, "add_interaction_entity")
 	Events.connect("player_leave", self, "remove_interaction_entity")
 	Events.connect("enable_entities", self, "enable_entities")
@@ -26,19 +30,30 @@ func _ready() -> void:
 	Events.connect("show_entities_sprite", self, "show_entities_sprite")
 	Events.connect("check_collision_final_flash", self, "check_collision_final_flash")
 	Events.connect("show_damage_label", self, "show_damage_label")
-	Events.connect("load_character", self, "reset_index_dialogues_npc")
+	Events.connect("reset_dialogues", self, "reset_dialogues")
 	Events.connect("disable_actual_entity", self, "disable_actual_entity")
 	Events.connect("enable_actual_entity", self, "enable_actual_entity")
+	for child in get_children():
+		if child is Item: 
+			items[child.id] = child
+
+func add_enemy(enemy: BaseEnemy):
+	enemies.append(enemy)
+	add_child(enemy)
 	
 func open_npc_dialogue() -> void:
 	disable_entities()
-	$Player.play_animation(["Cutscene Stand"])
+	$Player.play_animation("Cutscene Stand")
 	
 func end_npc_dialogue() -> void:
 	enable_entities()
 
-func update_npc(new_character_data: Dictionary) -> void:
-	var new_sprite = new_character_data["Sprite"]
+func add_npc(npc: BaseNpc):
+	npcs[npc.sprite_name] = npc
+	add_child(npc)
+	
+func update_npc(new_character_data: GameData.Character) -> void:
+	var new_sprite = new_character_data.sprite
 	for child in get_children():
 		if child is BaseNpc and child.sprite.get_filename() == new_sprite:
 			child.update(new_character_data)
@@ -47,6 +62,10 @@ func add_drop(path: String, position: Vector2) -> void:
 	var drop = load(Paths.ROCK_DROPS + path + ".tscn").instance()
 	drop.position = position - Vector2(0, -5 + drop.get_off_set())
 	self.call_deferred("add_child", drop)
+
+func add_item(item: Item):
+	items[item.id] = item
+	add_child(item)
 	
 func show_item(item_icon_path: String) -> void:
 	item_icon.texture = load(Paths.ITEMS_TEXTURES + item_icon_path + ".png")
@@ -56,16 +75,15 @@ func show_item(item_icon_path: String) -> void:
 	
 func hide_item() -> void:
 	remove_child(item_icon)
-	$Player.play_animation(["Stand"])
+	$Player.play_animation("Stand")
 
-func set_state_items(data):
-	if not data.empty():
-		for child in get_children():
-			if child.is_in_group("Item"): child.set_state_item(data[child.id])
+func load_items(items_data: Dictionary):
+	for id in items_data.keys():
+		items[id].set_state(items_data[id])
 
-func set_state_mission_npcs(data):
-	for value in data.keys():
-		get_node(value).load_state_mission(data[value])
+func load_missions(missions_data):
+	for npc_id in missions_data:
+		npcs[npc_id].load_state_mission(missions_data[npc_id])
 		
 func add_entity_attack(entity_attack: Node2D) -> void:
 	add_child(entity_attack)
@@ -77,6 +95,9 @@ func check_collision(vector_teleport: Vector2) -> void:
 	Events.emit_signal("checked_collision", yield(Events, "is_colliding"))
 	remove_child(body)
 
+func enemy_defeated(enemy: BaseEnemy) -> void:
+	enemies.remove(enemies.find(enemy))
+	
 func show_explosion(position: Vector2) -> void:
 	yield(Utility.pause(0), "completed")
 	var explosion_effect: AnimatedSprite = explosion_effect_scene.instance()
@@ -89,28 +110,31 @@ func show_explosion(position: Vector2) -> void:
 func disable_entities() -> void:
 	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
 	disable_player()
-	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.disable()
+	for enemy in enemies:
+		enemy.disable()
+	for id in npcs.keys():
+		npcs[id].disable()
 			
 func enable_entities() -> void:
 	enable_player()
 	if interaction_entities.size(): 
 		if interaction_entities[0] is BaseNpc: interaction_entities[0].enable()
 		interaction_entities[0].enable_input() 
-	for child in get_children(): if child is BaseEnemy or child is BaseNpc: child.enable()
+	for enemy in enemies:
+		enemy.enable()
+	for id in npcs.keys():
+		npcs[id].enable()
 
 func death():
 	if interaction_entities.size(): interaction_entities[0].disable() if interaction_entities[0] is BaseNpc else interaction_entities[0].disable_input() 
 	
 	yield(Utility.pause(0.5), "completed")
-	
-	for child in get_children():
-		if child is BaseEnemy:
-			if child.is_boss:
-				child.set_physics_process(false)
-				child.play_animation(["Stand"], false)
-#			elif child.aggro:
-#				child._on_ResetAggro_timeout()
-#				child.reset_values()
+	for enemy in enemies:
+		if enemy.is_boss:
+			enemy.set_physics_process(false)
+			enemy.play_animation("Stand", false)
+#		elif enemy.is_aggro():
+#			enemy.reset_aggro()
 			
 func enable_player() -> void:
 	$Player.enable()
@@ -135,10 +159,9 @@ func enable_actual_entity() -> void:
 	if interaction_entities.size():
 		interaction_entities[0].enable_input()
 		
-func reset_index_dialogues_npc(new_character: String) -> void:
-	for child in get_children():
-		if child is BaseNpc:
-			child.reset_index_dialogues()
+func reset_dialogues() -> void:
+	for id in npcs.keys():
+		npcs[id].reset_dialogues()
 			
 func entity_in_scouter_range(entity: KinematicBody2D) -> void:
 	entities_in_scouter_range.append(entity)

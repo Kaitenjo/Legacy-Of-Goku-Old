@@ -4,14 +4,11 @@ func _init() -> void:
 	zone = "Eastern Forest"
 	map_name = "Eastern Forest 3"
 	music_path = "EastDistrict439"
-	limit_left = -10000
-	limit_right = 100
-	limit_top = -100
-	limit_bottom = 10000
+	camera_bounds = Player.CameraBounds.new(-10000, 100, -100, 10000)
 	events = [
 		CutsceneEvent.new(
 			funcref(self, "gohan_attacked_cutscene"),
-			CutsceneEvent.CutsceneEndInfo.new("ending", true, false, zone, map_name, Vector2(-450, 211.5), Direction.Directions.LEFT),
+			CutsceneEvent.CutsceneEndInfo.new("ending", true, false, zone, map_name, Vector2(-450, 214), Direction.Directions.LEFT),
 			CutsceneEvent.CutsceneInfo.new("entering", true, false)
 		),
 		BossfightEvent.new(funcref(self, "bossfight"), "T-Rex", Vector2(-565, 214), 1,  70, funcref(self, "post_bossfight")),
@@ -29,7 +26,7 @@ func gohan_attacked_cutscene() -> void:
 	$YSort.add_child(cutscene_characters_scene.instance().init("Goku/Classic", Vector2(105, 100), "Goku"))
 	$YSort/Goku.play_animation("Walk Right", true)
 	
-	add_child(load(Paths.CUTSCENE_CAMERA).instance().init(Vector2(80, 100) + Vector2(-250, 0), [limit_left, limit_right, limit_bottom, limit_top]))
+	add_child(load(Paths.CUTSCENE_CAMERA).instance().init(Vector2(80, 100) + Vector2(-250, 0), camera_bounds))
 	Events.emit_signal("show")
 	Events.emit_signal("show_zone")
 	
@@ -74,12 +71,9 @@ func gohan_attacked_cutscene() -> void:
 	yield(open_dialogue([goku_icon, ["I'll beat you down"], "Player", false, "Cutscene"], 0.5), "completed")
 	
 	yield($Camera.zoom_in(), "completed")
-	Events.emit_signal("", {
+	Events.emit_signal("update_maps", {
 		"East District 439": {
-			"Eastern Forest 3": {
-				"Actual Event": 1, 
-				"Event Occurring": true
-			}
+			"Eastern Forest 3": GameData.Map.new(1, true)
 		}
 	})
 		
@@ -94,9 +88,9 @@ func bossfight(boss: EnemyData) -> void:
 	
 func post_bossfight() -> void:
 	yield(Utility.pause(0.5), "completed")
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"East District 439": {
-			"Eastern Forest 3": GameData.map.new(2, true)
+			"Eastern Forest 3": GameData.Map.new(2, true)
 		}
 	})
 	Events.emit_signal("start_cutscene_post_event", events[2])
@@ -123,11 +117,11 @@ func gohan_saved() -> void:
 	yield($YSort/Goku.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Gohan.position + Vector2(30, 0),  0.5, "Walk Right", true)], "Cutscene Stand Right", true), "completed")
 	yield(open_dialogue( [Utility.load_icon_texture("Goku/Classic"), ["GOKU: Of course. Chichi would have killed me if something happened to you", "Now let's go home Gohan!"], "Player", false, "Cutscene"], 0.25), "completed")	
 
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"East District 439": {
-			"Eastern Forest 3": GameData.map.new(3, false), 
-			"East District 439": GameData.map.new(1, false), 
-			"Kitchen": GameData.map.new(0, true)
+			"Eastern Forest 3": GameData.Map.new(3, false), 
+			"East District 439": GameData.Map.new(1, false), 
+			"Kitchen": GameData.Map.new(0, true)
 		}
 	})
 

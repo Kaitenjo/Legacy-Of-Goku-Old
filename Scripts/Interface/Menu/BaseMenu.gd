@@ -3,14 +3,14 @@ extends Control
 onready var actual_interface: Control = $Character
 
 var character: String
-var inventory: Dictionary
+var inventory: GameData.Inventory
 
 func _ready() -> void:
 	rect_scale *= Settings.resolution
 	Events.connect("disable_input_menu", self, "disable_input")
 	Events.connect("enable_input_menu", self, "enable_input")
 
-func init(character: String, inventory: Dictionary) -> void:
+func init(character: String, inventory: GameData.Inventory) -> void:
 	self.character = character
 	self.inventory = inventory
 	yield(open_menu(), "completed")

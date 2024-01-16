@@ -57,7 +57,7 @@ texture = ExtResource( 8 )
 [node name="Television" type="AnimatedSprite" parent="."]
 position = Vector2( 99.647, 191.538 )
 frames = SubResource( 1 )
-frame = 2
+frame = 12
 playing = true
 
 [node name="YSort" parent="." instance=ExtResource( 3 )]

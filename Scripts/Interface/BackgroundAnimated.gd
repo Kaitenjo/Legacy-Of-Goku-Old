@@ -8,6 +8,6 @@ func _ready() -> void:
 	move()
 
 func move() -> void:
-	yield(Utility.animate($Textures, "rect_position", $Textures.rect_position, Vector2(-767, -767), 10), "completed")
+	yield(Utility.animate($Textures, "rect_position", $Textures.rect_position, Vector2(-767, -766), 10), "completed")
 	$Textures.rect_position = Vector2()
 	move()

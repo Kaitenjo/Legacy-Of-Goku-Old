@@ -4,10 +4,7 @@ func _init() -> void:
 	zone = "Kami's Palace"
 	map_name = "Second Floor"
 	music_path = "Kamis Lookout"
-	limit_left = -10000
-	limit_right = 10000
-	limit_top = -10000
-	limit_bottom = 10000
+	
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	Events.emit_signal("change_map", "First Floor", Vector2(17.5, -87) + Vector2(body.position.x - $Gate1.position.x, 0), 2,  3)

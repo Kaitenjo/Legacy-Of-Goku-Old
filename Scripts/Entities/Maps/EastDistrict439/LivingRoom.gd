@@ -4,10 +4,7 @@ func _init() -> void:
 	zone = "Goku and chichi's Home"
 	map_name = "Living Room"
 	music_path = "Goku'sHouse"
-	limit_left = -1000000000
-	limit_right = 1000000000
-	limit_top = -1000000000
-	limit_bottom = 1000000000
+	
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

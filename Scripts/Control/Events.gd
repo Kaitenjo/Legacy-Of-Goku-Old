@@ -33,7 +33,7 @@ signal check_items_required(items)
 signal update_state_mission(name_npc, state)
 
 signal show_explosion(position)
-signal enemy_death(experience, enemy)
+signal enemy_defeated(enemy)
 
 signal entity_in_scouter_range(entity)
 signal entity_out_scouter_range(entity)
@@ -60,8 +60,8 @@ signal update_zoom_camera
 
 signal change_map(map, position, direction, new_direction)
 signal remove_player
-signal update_maps_data(new_data)
-signal update_temporary_data(new_data, add)
+signal update_maps(new_data)
+signal update_npc_events(new_data, add)
 signal show_zone
 
 signal update_world_map(index, val)
@@ -84,10 +84,11 @@ signal grab_energy_drop(percentage)
 signal grab_health_drop(percentage)
 
 signal load_character(character)
+signal reset_dialogues
 signal close_interface
 signal close_full_screen_interface
 signal ask_player_stats
-signal response_player_stats(stats)
+signal response_player_stats(sprite, stats)
 signal back_to_title_screen
 signal disable_actual_entity
 signal enable_actual_entity

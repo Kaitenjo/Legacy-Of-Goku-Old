@@ -3,7 +3,7 @@ extends RigidBody2D
 class_name KiBlast
 
 func init(caster: KinematicBody2D, attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
-	var positions: Array = [Vector2(-10, 2),  Vector2(10, 2), Vector2(0, -16), Vector2(0, 12), 
+	var positions: Dictionary = [Vector2(-10, 2),  Vector2(10, 2), Vector2(0, -16), Vector2(0, 12), 
 		[Vector2(-20, -1), Vector2(0, -16)], 
 		[Vector2(20, -1), Vector2(0, -16)],
 		[Vector2(-20, 5), Vector2(0, 12)],
@@ -14,7 +14,7 @@ func init(caster: KinematicBody2D, attack_direction: int, character_direction: i
 	$HitBox.init(caster, layer, attack_direction, power, 48, 0.7)
 	$AnimatedSprite.play("Default")
 	apply_impulse(Vector2(), Direction.get_vector(attack_direction) * 300)
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if character_direction in [0, 1] else 1]
+	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
 	
 func _on_KiBlast_body_entered(body: KinematicBody2D) -> void:
 	delete()

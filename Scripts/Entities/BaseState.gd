@@ -5,6 +5,7 @@ class_name BaseState
 
 var animation: String
 var completed: bool = false
+var time_left: float = 0
 
 func _init():
 	pass
@@ -18,6 +19,7 @@ func initialize_state() -> void:
 
 func exit() -> void:
 	completed = false
+	time_left = 0
 	reset_state()
 
 func reset_state() -> void:

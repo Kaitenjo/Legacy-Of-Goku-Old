@@ -4,12 +4,9 @@ func _init() -> void:
 	zone = "Eastern Forest"
 	map_name = "Eastern Forest 2"
 	music_path = "EastDistrict439"
-	limit_left = -380
-	limit_right = 2000
-	limit_top = 0
-	limit_bottom = 1500
+	camera_bounds = Player.CameraBounds.new(-380, 2000, 0, 1500)
 
-func load_standard_entities() -> void:
+func load_default_entities() -> void:
 	load_enemies([
 		EnemyData.new("Tigerman", Vector2(245, 595), 50, [BaseEnemy.PathMovement.new(1)]),
 		EnemyData.new("Tigerman", Vector2(390, 765), 50, [BaseEnemy.PathMovement.new(2)]),

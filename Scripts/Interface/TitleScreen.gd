@@ -20,7 +20,7 @@ func _ready() -> void:
 	press_q_movement_label(-15)
 	Events.connect("back_to_title_screen", self, "back_to_title_screen")
 	
-	if FileManager.file_exists(Paths.SAVE): current_option = 1
+	if FileManager.save_file_exists(Paths.SAVE): current_option = 1
 	else:
 		$Buttons.get_child(1).disable()
 		$Buttons.get_child(1).unselect()
@@ -43,7 +43,7 @@ func action() -> void:
 	set_process_input(false)
 	match current_option:
 		0:
-			if FileManager.file_exists(Paths.SAVE): FileManager.delete_game_data()
+			if FileManager.save_file_exists(Paths.SAVE): FileManager.delete_game_data()
 			FileManager.create_game_data()
 			change_scene()
 		1:

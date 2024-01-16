@@ -21,7 +21,8 @@ func physics_process(delta: float) -> int:
 			
 	return State.Null
 	
-func initialize_state() -> void:
+func enter() -> void:
+	player.play_attack_animation(animation, false)
 	player.base_use_energy(10)
 	vector_direction = get_direction_vector()
 	player.enable_base_attack()

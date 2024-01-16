@@ -28,6 +28,10 @@ extents = Vector2( 15.1158, 9.60743 )
 position = Vector2( 0, -3.57381 )
 collision_layer = 0
 script = ExtResource( 2 )
+id = null
+chest = null
+category = null
+item_name = null
 
 [node name="HitBox" type="CollisionShape2D" parent="."]
 position = Vector2( 0, 10.4593 )

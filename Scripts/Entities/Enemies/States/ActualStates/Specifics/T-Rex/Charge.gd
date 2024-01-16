@@ -19,7 +19,8 @@ func physics_process(delta) -> int:
 	if enemy.hit:
 		return State.Hit
 		
-	enemy.move_and_collide(vector_attack.normalized() * 200 * delta)
+	if enemy.move_and_collide(vector_attack.normalized() * 200 * delta):
+		return State.Charge
 	
 	return State.Null
 

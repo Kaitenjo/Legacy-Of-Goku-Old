@@ -15,6 +15,6 @@ func _ready() -> void:
 						else:
 							for value in current_data.get(area).get(map).keys():
 								area_data[map][value] = current_data.get(area).get(map).get(value)
-				FileManager.update_file(Paths.MAPS + area, area_data)
-		FileManager.update_file(Paths.SETTINGS, settings)
+				FileManager.update_save_file(Paths.MAPS + area, area_data)
+		FileManager.update_save_file(Paths.SETTINGS, settings)
 		FileManager.delete_updates_file()

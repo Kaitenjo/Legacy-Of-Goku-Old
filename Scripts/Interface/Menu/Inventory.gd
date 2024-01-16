@@ -9,7 +9,7 @@ const options: Dictionary = {
 	"Next": "Settings",
 }
 
-var inventory: Dictionary
+var inventory: GameData.Inventory
 var actual_element: int = 0
 var last_row_elements: Array = []
 var inside: bool = false
@@ -20,16 +20,16 @@ func _ready():
 	disable_input()
 	Events.connect("select_item", self, "select_item")
 	
-func init(new_inventory: Dictionary) -> void:
+func init(new_inventory: GameData.Inventory) -> void:
 	inventory = new_inventory
-	initialize_inventory("Consumable")
+	initialize_inventory("consumable")
 	
 func initialize_inventory(new_type: String) -> void:
 	disable_input()
 	actual_type = new_type
 	reset()
 	
-	if actual_type == "Consumable":
+	if actual_type == "consumable":
 		$Categories/Control2.unselect()
 		$Categories/Control.select()
 	else:
@@ -47,8 +47,8 @@ func initialize_inventory(new_type: String) -> void:
 		var x = 0
 		var y = 0
 		
-		for i in range(0, rows_number - 1):
-			for j in range(0, ITEMS_FOR_ROW):
+		for _i in range(0, rows_number - 1):
+			for _j in range(0, ITEMS_FOR_ROW):
 				items[0].position = Vector2(x, y)
 				$Items.add_child(items[0])
 				items.remove(0)
@@ -81,11 +81,11 @@ func _input(_event: InputEvent) -> void:
 				$AnimatedSprite.play("unselected")
 				$Items.get_child(actual_element).unselect()
 				Events.emit_signal("enable_input_menu")
-			elif Input.is_action_just_pressed("interaction") and actual_type == "Consumable":
-				var data: Dictionary = $Items.get_child(actual_element).use()
-				Events.emit_signal("item_used", data.get("Stats"))
-				if data.get("Quantity") == 0: delete_item()
-				else: inventory.get(actual_type)[$Items.get_child(actual_element).item_id] -= 1
+			elif Input.is_action_just_pressed("interaction") and actual_type == "consumable":
+				var data: ItemInventory.UseData = $Items.get_child(actual_element).use()
+				Events.emit_signal("item_used", data.stats)
+				if data.quantity == 0: delete_item()
+				else: inventory[actual_type][$Items.get_child(actual_element).item_id] -= 1
 			else:
 				if Input.is_action_pressed("move_down"):
 					$Items.get_child(actual_element).unselect()
@@ -119,7 +119,7 @@ func _input(_event: InputEvent) -> void:
 				$AnimatedSprite.play("selected")
 				$Items.get_child(actual_element).select()
 	if Input.is_action_just_pressed("base_attack"):
-		initialize_inventory("Consumable" if actual_type == "Keys" else "Keys")
+		initialize_inventory("consumable" if actual_type == "keys" else "keys")
 
 func disable_input() -> void:
 	set_process_input(false)
@@ -128,7 +128,7 @@ func enable_input() -> void:
 	set_process_input(true)
 	
 func select_item(item_id: String) -> void:
-	var item: ItemsData.ItemData = ItemsData.get_data(actual_type, item_id)
+	var item: ItemsData.ItemData = ItemsData.get_info(actual_type, item_id)
 	$TextureRect.texture = Utility.load_item_texture(item.description_icon)
 	$Name.clear()
 	$Description.clear()

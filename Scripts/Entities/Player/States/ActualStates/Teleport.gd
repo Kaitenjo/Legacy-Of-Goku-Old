@@ -1,7 +1,7 @@
 extends PlayerBaseState
 
 func _ready():
-	animation = "Teleport"
+	animation = "Short Teleport"
 	
 func physics_process(delta: float) -> int:
 	if player.hit:

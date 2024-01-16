@@ -3,6 +3,12 @@ class_name Direction
 
 enum Directions {LEFT, RIGHT, UP, DOWN, CN1, CN2, CN3, CN4, NONE}
 
+static func is_horizontal(direction: int) -> bool:
+	return direction in [Directions.LEFT, Directions.RIGHT] 
+	
+static func is_vertical(direction: int) -> bool:
+	return direction in [Directions.UP, Directions.DOWN] 
+	
 static func get_vector(direction: int) -> Vector2:
 	var vectors: Dictionary = {
 		Directions.LEFT: Vector2.LEFT,

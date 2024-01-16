@@ -201,12 +201,11 @@ func use_energy(val: int) -> void:
 	stats.energy = stats.energy - val if stats.energy - val >= 0 else 0
 	Events.emit_signal("update_energy", stats.energy)
 	
-func item_used(bonus_stats: Dictionary) -> void:
-	for key in bonus_stats:
-		if key in ["health", "energy"]:
-			update_life_or_energy(key, stats["max_" + key], bonus_stats[key], "update_" + key.to_lower())
-		else:
-			stats[key] += bonus_stats[key]
+func item_used(bonus_stats) -> void:
+	update_life_or_energy("health", stats.max_health, bonus_stats.health, "update_health")
+	update_life_or_energy("energy", stats.max_energy, bonus_stats.energy, "update_energy")
+	for stat in ["attack", "power", "endurance"]:
+		stats[stat] += bonus_stats[stat]
 			
 func grab_health_drop(percentage: int) -> void:
 	update_life_or_energy("health", stats.max_health, percentage, "update_health", true)
@@ -216,9 +215,12 @@ func grab_energy_drop(percentage: int) -> void:
 
 func update_life_or_energy(actual_stat: String, max_stat: int, new_value: int, name_signal: String, drop: bool = false) -> void:
 	stats[actual_stat] += ceil(max_stat / 100.0 * new_value) if drop else new_value
-	if stats[actual_stat] > max_stat:
+	if stats[actual_stat] > max_stat or has_underflow_occurred(stats[actual_stat]):
 		stats[actual_stat] = max_stat
 	Events.emit_signal(name_signal, stats[actual_stat])
+
+func has_underflow_occurred(val: int):
+	return val < 1
 	
 func check_enough_energy(val: float) -> bool:
 	return true if stats.energy >= val else AudioManager.play_interface_sound("ActionNotAllowed")
@@ -299,3 +301,20 @@ func get_item():
 	sprite.flip_h = false
 	sprite.play("Grab")
 
+func set_camera_bounds(bounds: CameraBounds):
+	$Camera.limit_left = bounds.left
+	$Camera.limit_right = bounds.right
+	$Camera.limit_bottom = bounds.bottom
+	$Camera.limit_top = bounds.top
+
+class CameraBounds:
+	var left: int = 0
+	var right: int  = 0
+	var top: int  = 0
+	var bottom: int  = 0
+
+	func _init(left: int = -1000000000, right: int = 1000000000, top: int = -1000000000, bottom: int = 1000000000):
+		self.left = left
+		self.right = right
+		self.top = top
+		self.bottom = bottom

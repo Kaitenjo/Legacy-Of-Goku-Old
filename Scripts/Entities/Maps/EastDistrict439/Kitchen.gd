@@ -4,10 +4,7 @@ func _init() -> void:
 	zone = "Goku and chichi's Home"
 	map_name = "Kitchen"
 	music_path = "Goku'sHouse"
-	limit_left = -1000000000
-	limit_right = 1000000000
-	limit_top = -1000000000
-	limit_bottom = 1000000000
+	
 	events = [
 		CutsceneEvent.new(
 			funcref(self, "gohan_return_home"),
@@ -65,14 +62,14 @@ func gohan_return_home() -> void:
 	yield($YSort/Goku/Camera.zoom_in(), "completed")
 	$YSort/Goku.queue_free()
 	$YSort/Chichi.queue_free()
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"East District 439": {
-			"Kitchen": GameData.map.new(1, true)
+			"Kitchen": GameData.Map.new(1, true)
 		}
 	}) 
-	Events.emit_signal("reset_goals", [0])
-	Events.emit_signal("set_goals", [2])
-	Events.emit_signal("update_world_map", 2, true)
+	Events.emit_signal("reset_goals", ["East District 439"])
+	Events.emit_signal("set_goals", ["Master Roshi's Island"])
+	Events.emit_signal("update_world_map", "Master Roshi's Island", true)
 
 func chichi_walking() -> void:
 	yield(Utility.pause(0), "completed")

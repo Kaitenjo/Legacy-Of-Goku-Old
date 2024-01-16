@@ -5,6 +5,9 @@ var increase: float
 var vector_direction: Vector2 = Vector2.ZERO
 var invert_knockback: bool = false
 
+func _ready():
+	animation = "Hit"
+	
 func set_hit_info():
 	var area: AttackArea = enemy.hit_area
 	enemy.player = area.caster

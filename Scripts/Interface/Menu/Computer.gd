@@ -2,6 +2,7 @@ extends Control
 
 var sprite: AnimatedSprite
 var closed: bool = false
+var animation: String
 
 func _ready() -> void:
 	$Name.set_red()
@@ -12,7 +13,8 @@ func init(entity: BaseEntity.ScouterData) -> void:
 	set_sprite(entity)
 	set_icon(entity)
 	set_values(entity)
-	if entity.animate: animate_sprite()
+	animation = "Walk " if entity.animate else "Stand "
+	animate_sprite()
 
 func set_sprite(entity: BaseEntity.ScouterData) -> void:
 	sprite = Utility.load_sprite(entity.name)
@@ -33,18 +35,18 @@ func set_values(entity: BaseEntity.ScouterData) -> void:
 	$Description.init(entity.display_info.description, 25)
 
 func animate_sprite() -> void:
-	var animations: Array = ["Down", "Left", "Up", "Right"]
+	var directions: Array = ["Down", "Left", "Up", "Right"]
 	var i: int = 0
 	closed = false
 	while not closed:
-		if animations[i] != "Left":
-			sprite.play("Walk " + animations[i]) 
+		if directions[i] != "Left":
+			sprite.play(animation + directions[i]) 
 		else:
 			sprite.flip_h = true
-			sprite.play("Walk Right")    
+			sprite.play(animation + "Right")    
 		yield(Utility.pause(1.75), "completed") 
 		sprite.flip_h = false
-		i = i + 1 if i + 1 != animations.size() else 0
+		i = i + 1 if i + 1 != directions.size() else 0
 		
 func _input(event):
 	if Input.is_action_just_pressed("back"):

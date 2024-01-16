@@ -5,7 +5,7 @@ class_name WorldMap
 var music_path = "WorldMap2"
 var map_name = "World Map"
 var zone = "The World"
-var local_world_map_data = FileManager.load_file(Paths.MAPS  + "WorldMap.save")
+var data: Dictionary = FileManager.load_world_map_file()
 
 func _init() -> void:
 	Events.connect("update_world_map", self, "update_area")
@@ -23,15 +23,14 @@ func _ready() -> void:
 func init(sprite_path: String, name_area: String) -> void:
 	$Player.init(sprite_path, $Icons.get_node(name_area).translation, $Player/Minimap.get_node(name_area).translation)
 	
-	var file_keys: Array = local_world_map_data.keys()
-	file_keys.erase("Name")
-	for key in file_keys:
-		if local_world_map_data.get(key).get("unlocked"):
-			$Player/Minimap.get_child(int(key)).visible = true
-			$Icons.get_child(int(key)).visible = true
-			$Areas.get_child(int(key)).get_child(0).disabled = false
-		if local_world_map_data[key]["goal"]:
-			$Player/Minimap.get_child(int(key)).play("goal")
+	for area in data.keys():
+		var area_data: GameData.WorldMapArea = data.get(area)
+		if area_data.unlocked:
+			$Player/Minimap.get_node(area).visible = true
+			$Icons.get_node(area).visible = true
+			$Areas.get_node(area).get_child(0).disabled = false
+		if area_data.goal:
+			$Player/Minimap.get_node(area).play("goal")
 			
 	for child in $Areas.get_children():
 		child.init()
@@ -43,25 +42,25 @@ func reset() -> void:
 	for child in $Areas.get_children():
 		child.get_node("Command").rotation_degrees.y = 0
 
-func set_goals(icons: Array) -> void:
-	for icon in icons:
-		$Player/Minimap.get_child(icon).play("goal")
-		local_world_map_data[str(icon)]["goal"] = true
+func set_goals(areas: Array) -> void:
+	for area in areas:
+		$Player/Minimap.get_node(area).play("goal")
+		data.get(area).goal = true
 
-func reset_goals(icons: Array) -> void:
-	for icon in icons:
-		$Player/Minimap.get_child(icon).play("default")
-		local_world_map_data[str(icon)]["goal"] = false
+func reset_goals(areas: Array) -> void:
+	for area in areas:
+		$Player/Minimap.get_node(area).play("default")
+		data.get(area).goal = false
 		
 func save() -> void:
-	FileManager.update_file(Paths.MAPS + "/WorldMap.save", local_world_map_data)
+	FileManager.update_world_map_file(data)
 	
-func update_area(index: int, val: bool) -> void:
-	local_world_map_data[str(index)]["unlocked"] = val
+func update_area(area: String, val: bool) -> void:
+	data.get(area).unlocked = val
 	
-	$Player/Minimap.get_child(index).visible = val
-	$Icons.get_child(index).visible = val
-	$Areas.get_child(index).get_child(0).disabled = not val
+	$Player/Minimap.get_node(area).visible = val
+	$Icons.get_node(area).visible = val
+	$Areas.get_node(area).get_child(0).disabled = not val
 
 func exit_world_map(name_area: String, map: String, position: Vector2) -> void:
 	$Player.set_physics_process(false)

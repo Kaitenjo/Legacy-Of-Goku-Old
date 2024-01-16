@@ -1,44 +1,45 @@
 extends Node2D
 class_name BaseMap
 
-var limit_left: int = 0
-var limit_right: int  = 0
-var limit_top: int  = 0
-var limit_bottom: int  = 0
+var camera_bounds: Player.CameraBounds = Player.CameraBounds.new()
 var map_name: String = ""
 var music_path: String = ""
 var zone: String = ""
 var events: Array = []
+var entities_handler: EntitiesHandler
 
 signal end_action(val)
 
-func is_cutscene_event(event_occurring, actual_event):
-	return event_occurring and events[actual_event] is CutsceneEvent
+func _ready():
+	entities_handler = $YSort
 
-func is_entity_event(event_occurring, actual_event):
-	return event_occurring and events[actual_event] is BaseEvent
+func is_cutscene_event(is_event_occurring: bool, actual_event: int):
+	return is_event_occurring and events[actual_event] is CutsceneEvent
+
+func is_entity_event(is_event_occurring: bool, actual_event: int):
+	return is_event_occurring and events[actual_event] is BaseEvent
 	
-func get_event(actual_event):
+func get_event(actual_event: int):
 	return events[actual_event]
 	
-func load_map(event_occurring, actual_event):
+func load_map(map_data: GameData.Map):
 	var standard_entities = true
 	
-	if is_entity_event(event_occurring, actual_event): 
-		yield(events[actual_event].exec(), "completed")
-		standard_entities = not events[actual_event] is BossfightEvent
+	if is_entity_event(map_data.is_event_occurring, map_data.actual_event): 
+		yield(events[map_data.actual_event].exec(), "completed")
+		standard_entities = not events[map_data.actual_event] is BossfightEvent
 		
 	AudioManager.play_music(music_path)
 	Events.emit_signal("show_zone")
 	
 	if standard_entities: 
-		load_standard_entities()
-		
-	Events.emit_signal("load_state_item")
-	Events.emit_signal("load_state_npc_mission")
+		load_default_entities()
+
+	entities_handler.load_items(map_data.items)
+	entities_handler.load_missions(map_data.npcs)
 		
 #ABSTRACT	
-func load_standard_entities() -> void:
+func load_default_entities() -> void:
 	pass
 
 func load_enemies(enemies: Array) ->  void:
@@ -48,15 +49,20 @@ func load_enemies(enemies: Array) ->  void:
 		actual_enemy.script = load(Paths.ENEMIES_SCRIPTS + enemy.name + ".gd")
 		actual_enemy = actual_enemy.init(enemy.name, enemy.position, enemy.increase, $Navigation, enemy.path, enemy.direction, enemy.left_animation, enemy.is_boss, enemy.random_walk)
 		if enemy.random_walk: generate_entity_bounds(actual_enemy, 100)
-		$YSort.add_child(actual_enemy)
+		entities_handler.add_enemy(actual_enemy)
 		
 func load_npcs(npcs: Array) ->  void:
 	var npc_scene = load(Paths.NPC)
 	for npc_data in npcs:
 		var npc = npc_scene.instance().init(npc_data.name, npc_data.position, $Navigation, npc_data.dialogues, npc_data.path, npc_data.type, npc_data.random_walk, npc_data.mission, npc_data.exists_left_animation, npc_data.animate_scouter)
 		if npc_data.random_walk: generate_entity_bounds(npc, 20)
-		$YSort.add_child(npc)
+		entities_handler.add_npc(npc)
 
+func load_items(items: Array) -> void:
+	var item_scene = load(Paths.ITEM)
+	for item_data in items:
+		entities_handler.add_item(item_scene.instance().init(item_data.id, item_data.category, item_data.item_name, item_data.position))
+	
 func generate_entity_bounds(entity: KinematicBody2D, size_area: int):
 	var area: Area2D = Area2D.new()
 	var collision: CollisionShape2D = CollisionShape2D.new()
@@ -68,7 +74,7 @@ func generate_entity_bounds(entity: KinematicBody2D, size_area: int):
 	area.set_collision_mask_bit(9, true)
 	area.add_child(collision)
 	area.connect("body_exited", entity, "bounds_exited") 
-	$YSort.add_child(area)
+	entities_handler.add_child(area)
 		
 func open_dialogue(new_data, wait_time):
 	Events.emit_signal("open_interface", "Dialogue", new_data)
@@ -77,5 +83,4 @@ func open_dialogue(new_data, wait_time):
 	
 func close_dialogue_box():
 	emit_signal("end_action")
-	
-	
+

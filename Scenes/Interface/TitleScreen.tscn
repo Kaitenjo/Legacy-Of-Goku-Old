@@ -8,7 +8,7 @@
 [ext_resource path="res://Textures/Gui/TitleScreen/OptionsLabel.png" type="Texture" id=6]
 [ext_resource path="res://Scenes/Interface/ScreenTransition.tscn" type="PackedScene" id=7]
 [ext_resource path="res://Videos/Intro_1.webm" type="VideoStream" id=8]
-[ext_resource path="res://Scripts/Interface/OptionsTitleScreen.gd" type="Script" id=9]
+[ext_resource path="res://Scripts/Interface/TitleScreenOptions.gd" type="Script" id=9]
 [ext_resource path="res://Font/Font2.tres" type="DynamicFont" id=10]
 
 [node name="TitleScreen" type="Control"]

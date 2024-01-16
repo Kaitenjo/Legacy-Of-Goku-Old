@@ -48,6 +48,7 @@ func _input(_event: InputEvent) -> void:
 			set_process_input(false)
 			if buttons[character_selected].character_name != actual_character:
 				Events.emit_signal("load_character", buttons[character_selected].character_name)
+				Events.emit_signal("reset_dialogues")
 			
 			AudioManager.play_interface_sound("ConfirmOption")
 			Events.emit_signal("fade")

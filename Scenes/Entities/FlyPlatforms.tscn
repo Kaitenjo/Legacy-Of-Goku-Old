@@ -46,7 +46,7 @@ gravity_scale = 0.0
 
 [node name="Camera" type="Camera2D" parent="Giocatore"]
 zoom = Vector2( 0.4, 0.4 )
-limit_right = 1710
+ = 1710
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.83

@@ -14,8 +14,8 @@ func init(path: Array, enemy: BaseEnemy, name: String, random_walk = false) -> v
 		EnemyPathState.State.Walk : $Walk,
 		EnemyPathState.State.Back : $Back
 	}
+	override_states(enemy, name, BaseEnemy.Manager.Path)
 	set_enemy(enemy)
-	override_states(name, EnemyStates.Manager.Path)
 	for state in [$Idle, $Walk]:
 		state.connect("movement_completed", self, "change_state")
 

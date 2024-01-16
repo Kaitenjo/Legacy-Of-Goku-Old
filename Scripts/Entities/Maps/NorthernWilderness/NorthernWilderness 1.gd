@@ -4,12 +4,9 @@ func _init() -> void:
 	zone = "Northern Wilderness"
 	map_name = "Northern Wilderness 1"
 	music_path = "Northern Mountains"
-	limit_left = -1000000000
-	limit_right = 1000000000
-	limit_top = -1000000000
-	limit_bottom = 1000000000
 	
-func load_standard_entities() -> void:
+	
+func load_default_entities() -> void:
 	load_npcs([
 		NpcData.new("Raditz/Classic", Vector2(0, -100), {
 			"Goku" :[["Go away Kakarot, this map isn't finished yet"]],

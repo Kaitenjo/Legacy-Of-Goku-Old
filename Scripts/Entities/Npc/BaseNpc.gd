@@ -47,42 +47,44 @@ func _input(event):
 		disable()
 		direction = areas_entered[0]
 		
-		if not mission or mission.get_state() == "Completed":
+		if not mission or mission.state == "Completed":
 			var character: String = player.character_name if dialogues.has(player.character_name) else "Default"
 			open_dialogue(dialogues.get(character)[i]) 
 			i = 0 if i + 1 == dialogues[character].size() else i + 1
 		else:
-			if mission.get_state() == "Start":
+			if mission.state == "Start":
 				open_dialogue(mission.get_start_dialogues())
 				mission.update_state()
-			elif mission.get_state() == "Progress":
-				Events.emit_signal("check_items_required", mission.get_items_required())
-				var temp_dialogue: String = dialogue_builder(mission.get_items_required())
+			elif mission.state == "Progress":
+				Events.emit_signal("check_items_required", mission.items_required)
+				var temp_dialogue: String = dialogue_builder(mission.items_required)
 				if temp_dialogue:
 					open_dialogue([temp_dialogue])
 				else:
 					mission.update_state()
-					mission.main_mission_completed() if mission.is_main_event() else open_dialogue(mission.get_completed_dialogues())
+					mission.main_mission_completed() if mission.is_main_event else open_dialogue(mission.get_completed_dialogues())
 
 func open_dialogue(dialogue: Array) -> void:
 	Events.emit_signal("open_interface", "Dialogue", [icon, dialogue, type, direction == 1, "Interaction"])
 	Events.emit_signal("open_npc_dialogue")
 
-func dialogue_builder(items_checked: Dictionary) -> String:
-	var new_dialogue: String = ""
+func dialogue_builder(items_required: GameData.Inventory) -> String:
+	if items_required.is_empty(): return ""
+	
 	var missing_items: String = ""
+	for item in items_required.keys:
+		missing_items += " " + item + ", "
+	
+	for item in items_required.consumable:
+		missing_items += str(items_required.consumable.get(item)) + " " + item + ", "
 
-	if not items_checked.empty():
-		for category in items_checked:
-			for key in items_checked.get(category):
-				missing_items += str(items_checked.get(category).get(key)) + " " + key + ", "
-
-		missing_items[missing_items.length() - 2] = "."
-		for dialogue in mission.get_progress_dialogues():
-			new_dialogue = new_dialogue + " " + dialogue if dialogue != "placeholder" else new_dialogue + " " + str(missing_items)
+	missing_items[missing_items.length() - 2] = "."
+	var new_dialogue: String = ""
+	for dialogue in mission.get_progress_dialogues():
+		new_dialogue = new_dialogue + " " + dialogue if dialogue != "placeholder" else new_dialogue + " " + str(missing_items)
 
 	return new_dialogue
-	
+
 func enable_input() -> void:
 	$CommandLabel/Control.show()
 	set_process_input(true)
@@ -108,7 +110,7 @@ func disable():
 	state_timer.pause()
 	play_animation("Stand")
 
-func reset_index_dialogues():
+func reset_dialogues():
 	i = 0
 	
 func set_direction(new_direction: int) -> void:

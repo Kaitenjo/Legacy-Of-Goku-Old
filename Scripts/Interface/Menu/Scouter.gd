@@ -51,7 +51,7 @@ func load_interface() -> void:
 	enable()
 
 func set_entities(entities: Array) -> void:
-	var val = FileManager.load_file(Paths.SETTINGS).get("zoom_camera")
+	var val: int = FileManager.load_settings_file().zoom_camera
 	var scale: Vector2 = Vector2(5.5, 5.5) if val == 0 else Vector2(5.5, 5.5) - (val * (Vector2(3, 3)) / 8)
 	var entities_scouter_scenes = load(Paths.ENTITY_SCOUTER)
 	for entity in entities:

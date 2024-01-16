@@ -27,7 +27,7 @@ func init(caster: KinematicBody2D,  attack_direction: int, character_direction: 
 	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, 0, 0.1, "Ray")
 	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, 0, 0.1, "Ray")
 	play_sound()
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if character_direction in [0, 1] else 1]
+	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
 
 func play_sound() -> void:
 	yield(Utility.pause(0), "completed")

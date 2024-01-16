@@ -2,20 +2,19 @@ extends KinematicBody2D
 
 var tween: Tween
 
-func init(new_position: Vector2, limits: Array = [], zoomed_out: bool = false) -> KinematicBody2D:
+func init(new_position: Vector2, bounds: Player.CameraBounds = Player.CameraBounds.new(), zoomed_out: bool = false) -> KinematicBody2D:
 	position = new_position
-	set_bounds(limits)
+	set_bounds(bounds)
 	$Camera.current = true
 	$Camera.zoom = Settings.zoom_camera if zoomed_out else (Vector2(0.4, 0.4) / Settings.resolution)
 	set_name("Camera")
 	return self
 
-func set_bounds(limits: Array) -> void:
-	if limits != []:
-		$Camera.limit_left = limits[0]
-		$Camera.limit_right = limits[1]
-		$Camera.limit_bottom = limits[2]
-		$Camera.limit_top = limits[3]
+func set_bounds(bounds: Player.CameraBounds) -> void:
+	$Camera.limit_left = bounds.left
+	$Camera.limit_right = bounds.right
+	$Camera.limit_bottom = bounds.bottom
+	$Camera.limit_top = bounds.top
 		
 func move(movements: Array) -> void:
 	for movement in movements:

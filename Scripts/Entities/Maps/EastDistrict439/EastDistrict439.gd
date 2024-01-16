@@ -4,10 +4,7 @@ func _init() -> void:
 	zone = "East District 439"
 	map_name = "East District 439"
 	music_path = "EastDistrict439"
-	limit_left = -1000
-	limit_right = 1900
-	limit_top = -775
-	limit_bottom = 1250
+	camera_bounds = Player.CameraBounds.new(-1000, 1900, -775, 1250)
 	events = [
 		CutsceneEvent.new(
 			funcref(self, "gohan_lost_cutscene"),
@@ -16,7 +13,7 @@ func _init() -> void:
 		BaseEvent.new(funcref(self, "start_game"))
 		]
 		
-func load_standard_entities() -> void:
+func load_default_entities() -> void:
 	load_enemies([
 		EnemyData.new("Snake", Vector2(-186, 627), 35, [
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(-186, 705)), 
@@ -110,9 +107,9 @@ func gohan_lost_cutscene() -> void:
 		$YSort.remove_child(entity)
 	
 	remove_child($Camera)
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"East District 439": { 
-			"East District 439" : GameData.map.new(1, true)
+			"East District 439" : GameData.Map.new(1, true)
 			}
 		}
 	)

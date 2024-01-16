@@ -1,28 +1,25 @@
+
 extends Node
 class_name GameData
 
 static func get_new_save_file() -> SaveFile:
-	return SaveFile.new(true, true, true, "Goku", "Space", "Space", 0, 0, {
-		"Equipment": {}, 
-		"Keys": {},
-		"Consumable": {}
-	})
+	return SaveFile.new(true, true, true, "Goku", "Space", "Space", 0, 0, {}, {}, {})
 
 class SaveFile:
-	var tutorial: Tutorial
+	var tutorial: Tutorial 
 	var character: String
 	var map: String
 	var area: String
 	var position: Vector2
-	var inventory: Dictionary
+	var inventory: Inventory
 	
-	func _init(start: bool, checkpoint: bool, map_access_point: bool, character: String, map: String, area: String, x: float, y: float, inventory: Dictionary):
+	func _init(start: bool, checkpoint: bool, map_access_point: bool, character: String, map: String, area: String, x: float, y: float, equipment: Dictionary, keys: Dictionary, consumable: Dictionary):
 		self.tutorial = Tutorial.new(start, checkpoint, map_access_point)
 		self.character = character
 		self.map = map
 		self.area = area
 		self.position = Vector2(x, y)
-		self.inventory = inventory
+		self.inventory = Inventory.new(equipment, keys, consumable)
 		
 class Tutorial:
 	var start: bool
@@ -33,6 +30,22 @@ class Tutorial:
 		self.start = start
 		self.checkpoint = checkpoint
 		self.map_access_point = map_access_point
+
+class Inventory:
+	var equipment: Dictionary
+	var keys: Dictionary
+	var consumable: Dictionary
+
+	func _init(equipment: Dictionary = {}, keys: Dictionary = {}, consumable: Dictionary = {}):
+		self.equipment = equipment
+		self.keys = keys
+		self.consumable = consumable
+	
+	func is_empty() -> bool:
+		return equipment.empty() and keys.empty() and consumable.empty()
+	
+	func clone() -> Inventory:
+		return Inventory.new(equipment.duplicate(true), keys.duplicate(true), consumable.duplicate(true))
 		
 #region maps
 static func get_areas() ->  Dictionary:
@@ -41,207 +54,219 @@ static func get_areas() ->  Dictionary:
 			"Space":{
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"East District 439": {
 			"East District 439" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Grandpa Gohan's House": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Kitchen": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Living Room": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Gohan's Room" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Goku's Room": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Cave":{
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Ravine": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Eastern Forest 1": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [true],
-				"Npcs": []
+				"Items": {
+					"0": true
+				},
+				"Npcs": {}
 			},
 			"Eastern Forest 2": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Eastern Forest 3": {
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"Master Roshi's Island": {
 			"Kame House" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"First Floor": {
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Second Floor": {
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"Northern Wilderness": {
 			"Raditz's Landing Site" : {
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Mountains" : {
 				"Event Occurring": true,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Northern Wilderness 1" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"West City": {
 			"Center": {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"Kami's Lookout": {
 			"Kami's Lookout" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"First Floor" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Throne Room" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Holy Water Room" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Second Floor" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Roof" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			},
 			"Bedroom" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
 		},
 		"Other World": {
 			"North Kai's Planet" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
-				"Items": [],
-				"Npcs": []
+				"Items": {},
+				"Npcs": {}
 			}
-		},
-		"WorldMap": {
-			"0": {"unlocked" : true, "goal": true},
-			"1": {"unlocked" : false, "goal": false},
-			"2": {"unlocked" : false, "goal": false},
-			"3": {"unlocked" : true, "goal": false},
-			"4": {"unlocked" : true, "goal": false},
 		}
 	}
-#endregion maps
-
+	
 class Map:
 	var actual_event: int
 	var is_event_occurring: bool
-	var items: Array
-	var npcs: Array
+	var items: Dictionary
+	var npcs: Dictionary
 
-	func _init(actual_event: int, is_event_occurring: bool, items: Array, npcs: Array):
+	func _init(actual_event: int, is_event_occurring: bool, items: Dictionary = {}, npcs: Dictionary = {}):
 		self.actual_event = actual_event
 		self.is_event_occurring = is_event_occurring
 		self.items = items
 		self.npcs = npcs
 
-class MissionData
-	var items: int,
+class MissionData:
+	var items: Array
 	var npcs: Array
 
-	func _init(items: int, npcs: Array):
+	func _init(items: Array, npcs: Array = []):
 		self.items = items
 		self.npcs = npcs
+		
+static func get_world_map() -> Dictionary:
+	return {
+		"East District 439": { "Unlocked" : true, "Goal": true },
+		"Master Roshi's Island": { "Unlocked" : false, "Goal": false },
+		"Northern Wilderness": { "Unlocked" : false, "Goal": false },
+		"Kami's Lookout": { "Unlocked" : true, "Goal": false },
+		"West City": { "Unlocked" : true, "Goal": false },
+	}
+
+class WorldMapArea:
+	var unlocked: bool
+	var goal: bool
+	
+	func _init(unlocked: bool, goal: bool):
+		self.unlocked = unlocked
+		self.goal = goal
+#endregion maps
 		
 #region characters
 static func get_characters() -> Dictionary:
@@ -304,7 +329,7 @@ class Character:
 	var sprite: String
 	var stats: PlayerStats
 	
-	func _init(available: bool, sprite: String, level: int, max_health: int, health: int, max_energy: int, energy: int, attack: int, power: int, endurance: int, exp_next_level: int, experience: int, exp_incrase):
+	func _init(available: bool, sprite: String, level: int = 0, max_health: int = 0, health: int = 0, max_energy: int = 0, energy: int = 0, attack: int = 0, power: int = 0, endurance: int = 0, exp_next_level: int = 0, experience: int = 0, exp_incrase: int = 0):
 		self.available = available
 		self.sprite = sprite
 		self.stats = PlayerStats.new(level, max_health, health, max_energy, energy, attack, power, endurance, exp_next_level, experience, exp_incrase) 
@@ -343,4 +368,24 @@ static func get_characters_unlocked() -> Dictionary:
 	}
 #endregion characters
 	
+class Settings:
+	var audio: Audio
+	var text_speed: int
+	var zoom_camera
+	var ux: bool
+	var version: int
+	
+	func _init(music: int, sfx: int, text_speed: int, zoom_camera: int, ux: bool, version: int = 0):
+		self.audio = Audio.new(music, sfx)
+		self.text_speed = text_speed
+		self.zoom_camera = zoom_camera
+		self.ux = ux
+		self.version = version
 
+class Audio:
+	var music: int
+	var sfx: int
+	
+	func _init(music: int, sfx: int):
+		self.music = music 
+		self.sfx = sfx

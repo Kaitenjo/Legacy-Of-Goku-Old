@@ -3,10 +3,7 @@ extends BaseMap
 func _init() -> void:
 	zone = "Raditz's Landing Site"
 	map_name = "Raditz's Landing Site"
-	limit_left = -300
-	limit_right = 1750
-	limit_top = -495
-	limit_bottom = 800
+	camera_bounds = Player.CameraBounds.new(-300, 1750, -495, 800)
 	music_path = "VegetaSSJ"
 	events = [
 		CutsceneEvent.new(
@@ -121,7 +118,7 @@ func raditz_landing_cutscene() -> void:
 	AudioManager.play_environment_sound("Fly")
 	$YSort/Raditz.move([CharacterCutscene.CutsceneCharacterMovement.new(Vector2(50, 600), 2.5, "Fly Left Down", false)], "Fly Left Down", false)
 	yield(Utility.pause(1), "completed")
-	Events.emit_signal("update_maps_data", {
+	Events.emit_signal("update_maps", {
 		"Northern Wilderness" : {
 			"Raditz's Landing Site": GameData.Map.new(1, false)
 			}

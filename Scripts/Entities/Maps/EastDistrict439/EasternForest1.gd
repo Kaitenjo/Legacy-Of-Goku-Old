@@ -4,13 +4,9 @@ func _init() -> void:
 	zone = "Eastern Forest"
 	map_name = "Eastern Forest 1"
 	music_path = "EastDistrict439"
-	limit_left = -50
-	limit_right = 1600
-	limit_top = -2000
-	limit_bottom = 500
+	camera_bounds = Player.CameraBounds.new(-50, 1600, -2000, 500)
 	
-func load_standard_entities() -> void:
-
+func load_default_entities() -> void:
 	load_enemies([
 		EnemyData.new("Snake", Vector2(420, 10), 45, [BaseEnemy.PathMovement.new(3)]),
 		EnemyData.new("Snake", Vector2(288, -45), 45, [BaseEnemy.PathMovement.new(0)]),
@@ -47,12 +43,10 @@ func load_standard_entities() -> void:
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(850, 345)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(700, 345)),
 			]),
-
 		EnemyData.new("Eagle", Vector2(780.27, -775.036), 120, [BaseEnemy.PathMovement.new(0)]),
 		EnemyData.new("Eagle", Vector2(603.043, -630.62), 120, [BaseEnemy.PathMovement.new(2)]),
 		EnemyData.new("Eagle", Vector2(425.473, -812.532), 120, [BaseEnemy.PathMovement.new(1)]),
 		EnemyData.new("Eagle", Vector2(1025, 250), 120, [BaseEnemy.PathMovement.new(0)]),
-
 		EnemyData.new("Wolf", Vector2(890, -160), 50, [
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(610, -125)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(), 0, 2),
@@ -70,8 +64,7 @@ func load_standard_entities() -> void:
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(610, 120)),
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(610, 300)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(490, 300)),
-			]),
-			
+			]),	
 		EnemyData.new("Wolf", Vector2(610, 120), 60, [
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(610, 300)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(490, 300)),

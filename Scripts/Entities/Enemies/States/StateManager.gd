@@ -29,19 +29,19 @@ func set_enemy(enemy: BaseEnemy):
 	for child in get_children():
 		child.enemy = enemy
 
-func override_states(name: String, manager: int) -> void:
-	var override_states = EnemyStates.get_states(name, manager)
+func override_states(enemy: BaseEnemy, name: String, manager: int) -> void:
+	var override_states = enemy.get_states(name, manager)
 	if not override_states: return
 	for state in override_states:
 		var state_name: int = state.state
-		match state.get("type"):
-			EnemyStates.Type.Animation: 
+		match state.type:
+			BaseEnemy.Type.Animation: 
 				states[state_name].animation = state.animation
-			EnemyStates.Type.Script: 
+			BaseEnemy.Type.Script: 
 				var node = states[state_name]
 				node.script = load(Paths.ENEMIES_STATES + name + "/" + state.new_script + ".gd")
 				node.animation = state.animation
-			EnemyStates.Type.State: 
+			BaseEnemy.Type.State: 
 				var node = Node.new()
 				node.set_name(state.new_script)
 				node.script = load(Paths.ENEMIES_STATES + name + "/" + state.new_script + ".gd")

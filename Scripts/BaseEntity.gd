@@ -3,9 +3,13 @@ class_name BaseEntity
 
 var sprite: AnimatedSprite
 var direction: int = Direction.Directions.DOWN setget set_direction, get_direction
-var exists_left_animation: bool = false
+var exists_left_animation: bool = false 
 var states: Node
 var state_timer: StateTimer = StateTimer.new()
+var time_left: float = 0
+
+func _ready():
+	state_timer.connect("set_time_left", self, "set_time_left")
 
 func _physics_process(delta: float) -> void:
 	states.physics_process(delta)
@@ -25,6 +29,9 @@ func wait(time: float) -> bool:
 	state_timer.wait(time)
 	return yield(state_timer, "state_timer_completed")
 
+func set_time_left(time_left: float) -> void:
+	self.time_left = time_left
+	
 class PathMovement:
 	var vector: Vector2
 	var direction: int

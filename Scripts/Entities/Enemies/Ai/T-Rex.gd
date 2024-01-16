@@ -24,11 +24,20 @@ func get_collisions() -> Dictionary:
 		"VerticalHitBox": BaseEnemy.ShapeCollision.new(Vector2(-0.5, 0.5), Vector2(30.5, 29.5)),
 		"HorizontalBody": BaseEnemy.ShapeCollision.new(Vector2(0, 13), Vector2(20, 6)),
 		"VerticalBody": BaseEnemy.ShapeCollision.new(Vector2(0.5, 13), Vector2(27, 5)),
-		"CheckCharge": BaseEnemy.ShapeCollision.new(Vector2(-0.5, 0.5), Vector2(30.5, 29.5), false, BaseEnemy.CustomAreaType.Check),
-		"ChargePhysicHitBox": BaseEnemy.ShapeCollision.new(Vector2(0, 13), Vector2(20, 6), false, BaseEnemy.CustomAreaType.Custom, BaseEnemy.InteractionType.Layer, [8]),
-		"ChargeHitBox": BaseEnemy.ShapeCollision.new(Vector2(0.5, 13), Vector2(27, 5), true, BaseEnemy.CustomAreaType.HitBox),
+		"CheckCharge": BaseEnemy.ShapeCollision.new(Vector2(-60, -10), Vector2(60, 60), false, BaseEnemy.CustomAreaType.Check),
+		"ChargePhysicHitBox": BaseEnemy.ShapeCollision.new(Vector2(-20, 5), Vector2(6, 14), false, BaseEnemy.CustomAreaType.Custom, BaseEnemy.InteractionType.Layer, [8]),
+		"ChargeHitBox": BaseEnemy.ShapeCollision.new(Vector2(0.5, 13), Vector2(30, 30), true, BaseEnemy.CustomAreaType.HitBox),
 	}
-	
+
+func get_states(name: String, manager: int) -> Array:
+	var states: Dictionary = {
+		Manager.Combact: [
+			EnemyState.new(Type.State, Manager.Combact, CombactState.State.Charge, "Charge", "Charge"),
+			EnemyState.new(Type.State, Manager.Combact, CombactState.State.Stunned, "Hit", "Stunned")
+		]
+	}
+	return states.get(manager)
+
 func enable_charge_attack() -> void:
 	$ChargeHitBox/Collision.call_deferred("set", "disabled", false)
 	$ChargeHitBox.init(self, LAYER, direction, stats.attack, 35, 0.5)
