@@ -19,7 +19,7 @@ func _init() -> void:
 func _ready() -> void:
 	pass
 #	$Player/Minimap.translation.x = 135 * (OS.get_window_size().x / OS.get_window_size().y)
-	
+
 func init(sprite_path: String, name_area: String) -> void:
 	$Player.init(sprite_path, $Icons.get_node(name_area).translation, $Player/Minimap.get_node(name_area).translation)
 	
@@ -34,7 +34,7 @@ func init(sprite_path: String, name_area: String) -> void:
 			
 	for child in $Areas.get_children():
 		child.init()
-	
+
 func reset() -> void:
 	$Player.reset()
 	for child in $Icons.get_children():
@@ -51,10 +51,10 @@ func reset_goals(areas: Array) -> void:
 	for area in areas:
 		$Player/Minimap.get_node(area).play("default")
 		data.get(area).goal = false
-		
+
 func save() -> void:
 	FileManager.update_world_map_file(data)
-	
+
 func update_area(area: String, val: bool) -> void:
 	data.get(area).unlocked = val
 	
@@ -64,7 +64,7 @@ func update_area(area: String, val: bool) -> void:
 
 func exit_world_map(name_area: String, map: String, position: Vector2) -> void:
 	$Player.set_physics_process(false)
-	
+
 func show_name_area(name_area: String) -> void:
 	if name_area:
 		var length: float = (30 - name_area.length())/2
@@ -76,26 +76,27 @@ func show_name_area(name_area: String) -> void:
 	
 func _on_South_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.z = $North.translation.z + 0.1
-	$Player/Minimap/Player.translation.y = 0.51
+	$Player/Minimap/Player.translation.y = 0.172
 
 func _on_North_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.z = $South.translation.z - 0.1
-	$Player/Minimap/Player.translation.y = 0.02
+	$Player/Minimap/Player.translation.y = -0.32
 
 func _on_West_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.x = $East.translation.x - 0.1
-	$Player/Minimap/Player.translation.x = 0.65
-	
+	$Player/Minimap/Player.translation.x = 0.275
+
 func _on_East_body_entered(body: KinematicBody2D) -> void:
 	$Player.translation.x = $West.translation.x + 0.1
-	$Player/Minimap/Player.translation.x = -0.035
+	$Player/Minimap/Player.translation.x = -0.36
 
 func enable_world_map() -> void:
-	$Player.set_physics_process(true)
-	if $Player/NameArea/Viewport/Label.text:
-		$Areas.get_node($Player/NameArea/Viewport/Label.text.strip_edges()).set_process_input(true)
+	set_state_world_map(true)
 
 func disable_world_map() -> void:
-	$Player.set_physics_process(false)
+	set_state_world_map(false)
+
+func set_state_world_map(val: bool) -> void:
+	$Player.set_physics_process(val)
 	if $Player/NameArea/Viewport/Label.text:
-		$Areas.get_node($Player/NameArea/Viewport/Label.text.strip_edges()).set_process_input(false)
+		$Areas.get_node($Player/NameArea/Viewport/Label.text.strip_edges()).set_process_input(val)

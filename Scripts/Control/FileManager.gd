@@ -52,7 +52,7 @@ static func load_game_file() -> GameData.SaveFile:
 	var position = data.get("Position")
 	var tutorial = data.get("Tutorial")
 	var inventory = data.get("Inventory")
-	return GameData.SaveFile.new(tutorial.get("Start"), tutorial.get("CheckPoint"), tutorial.get("MapAccessPoint"), data.get("Character"), data.get("Map"), data.get("Area"), position.get("x"), position.get("y"), inventory.get("Equipment"), inventory.get("Keys"), inventory.get("Consumable"))
+	return GameData.SaveFile.new(tutorial.get("CheckPoint"), tutorial.get("MapAccessPoint"), data.get("Character"), data.get("Map"), data.get("Area"), position.get("x"), position.get("y"), inventory.get("Equipment"), inventory.get("Keys"), inventory.get("Consumable"))
 
 static func load_character_file(character_name: String) -> GameData.Character:
 	var file_prefix: String = Paths.LOCAL_CHARACTERS if save_file_exists(Paths.LOCAL_CHARACTERS + character_name) else Paths.CHARACTERS
@@ -152,7 +152,6 @@ static func update_settings_file(data: GameData.Settings) -> void:
 static func save_game(game_data: GameData.SaveFile) -> void:
 	var data = {
 		"Tutorial": {
-			"Start": game_data.tutorial.start,
 			"CheckPoint": game_data.tutorial.checkpoint,
 			"MapAccessPoint": game_data.tutorial.map_access_point,
 		},

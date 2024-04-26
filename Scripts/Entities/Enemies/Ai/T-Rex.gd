@@ -40,7 +40,7 @@ func get_states(name: String, manager: int) -> Array:
 
 func enable_charge_attack() -> void:
 	$ChargeHitBox/Collision.call_deferred("set", "disabled", false)
-	$ChargeHitBox.init(self, LAYER, direction, stats.attack, 35, 0.5)
+	$ChargeHitBox.init(self, LAYER, direction, stats.attack, 35, 0.5, 0, AttackArea.Type.Ability)
 	$ChargePhysicHitBox/Collision.call_deferred("set", "disabled", false)
 	
 func disable_charge_attack() -> void:
@@ -63,7 +63,7 @@ func _on_ChargePhysicHitBox_body_entered(body: KinematicBody2D) -> void:
 func idle() -> int:
 	if just_hit:
 		just_hit = false
-		states.get_node("Walk").set_target("Player")
+		machine_state.get_node("Walk").set_target("Player")
 		return 2
 	
 	if is_in_base_attack_range:
@@ -91,7 +91,7 @@ func idle() -> int:
 
 	var rand = Utility.random_int(1, 100)
 	if rand <= 65:
-		states.get_node("Walk").set_target("Player")
+		machine_state.get_node("Walk").set_target("Player")
 		return 2
 	else:
 		return 1

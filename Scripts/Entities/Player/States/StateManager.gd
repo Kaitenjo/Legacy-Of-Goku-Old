@@ -7,7 +7,6 @@ var player: Player
 
 signal state_changed
 
-#CALLED ONCE IN THE READY ROOT
 func init(player: Player) -> void:
 	load_Base_states()
 
@@ -15,6 +14,7 @@ func init(player: Player) -> void:
 		child.player = player
 
 	self.player = player
+	
 	change_state(PlayerBaseState.State.Idle)
 
 #CALLED ONCE IN THE READY ROOT
@@ -70,7 +70,7 @@ func input(event: InputEvent) -> void:
 func change_state(new_state: int) -> void:
 	if not new_state:
 		return
-			
+	
 	if current_state:
 		current_state.exit()
 	

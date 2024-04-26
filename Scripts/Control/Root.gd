@@ -50,7 +50,7 @@ func _ready() -> void:
 		actual_map.load_map(last_map_data)
 		player.position = game_data.position
 		entities_handler.add_child(player)
-		$Gui.move_down()
+		$Gui.move_on_screen()
 		yield($Gui.show_transition(), "completed")
 		$Gui.enable_menu()
 	else:
@@ -141,18 +141,18 @@ func start_cutscene(info: CutsceneEvent.CutsceneInfo) -> void:
 			if not info.is_this_map():
 				set_area(info.get_new_area())
 				set_map(info.get_new_map())
-			yield($Gui.move_up(), "completed")
+			yield($Gui.move_off_screen(), "completed")
 
 		"playing":
 			$Gui.level_up_in_queue = true
 			$Gui.disable_menu()
-			$Gui.move_up()
+			$Gui.move_off_screen()
 			entities_handler.disable_entities()
 			
 			if info.is_this_map():
 				yield(Utility.pause(0), "completed")
 				if info.fade_transition():
-					yield($Gui.fade_transition(), "completed")	
+					yield($Gui.fade_transition(), "completed")
 				player.visible = false
 			else:
 				yield($Gui.fade_transition(), "completed")
@@ -184,7 +184,7 @@ func end_cutscene(info: CutsceneEvent.CutsceneEndInfo) -> void:
 	
 	if not info.is_this_map(): yield($Gui.show_transition(), "completed")
 
-	$Gui.move_down()
+	$Gui.move_on_screen()
 	$Gui.enable_menu()
 	entities_handler.enable_player()
 	player.enable_smoothing()
@@ -203,6 +203,7 @@ func enter_world_map() -> void:
 	
 	AudioManager.stop_music()
 	AudioManager.play_music("WorldMap1")
+	player.sprite.z_index = 100
 	yield(Utility.animate(player.sprite, "position",  Vector2(0, 0), Vector2(0, -140), 0.4), "completed")
 
 	$Gui.fade_transition()
@@ -246,6 +247,7 @@ func exit_world_map(new_area: String, new_map: String, position: Vector2) -> voi
 		player.play_animation("Enter Map", true)
 		yield(Utility.animate(player.sprite, "position", Vector2(0, -165), original_sprite_position, 0.55), "completed")
 		
+		player.sprite.z_index = 0
 		player.play_animation("Stand")
 		entities_handler.enable_player()
 		player.enable_smoothing()
@@ -273,13 +275,13 @@ func load_character(character: String, first_load: bool = false) -> void:
 	if not first_load:
 		player.reset()
 	player.load_character(character, character_data)
-	$Gui.bars_init(character, character_data.stats)
+	$Gui.load_character(character, character_data.stats, character_data.sprite)
 
 func game_over() -> void:
 	AudioManager.play_music("Death")
 	yield(Utility.pause(1.5), "completed")
 	yield($Gui.fade_transition(), "completed")
-	$Gui.move_up()
+	$Gui.move_off_screen()
 	$Gui.hide_boss_bar()
 	entities_handler.remove_child(player)
 	set_area("Other World")

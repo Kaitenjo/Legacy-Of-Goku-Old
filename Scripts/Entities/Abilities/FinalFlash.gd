@@ -8,14 +8,32 @@ var max_length: Vector2
 var completed: bool = false
 
 func init(caster: KinematicBody2D, attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
-	Events.connect("stop_long_attack", self, "run_out_of_energy") 
-	var positions: Array = [Vector2(-27.5, 4.5),  Vector2(27.5, 4.5), Vector2(0, -28.5), Vector2(0, 23.5), 
-	[Vector2(-20, -8), Vector2(-11, -18)], [Vector2(20, -8), Vector2(13, -18)],
-	[Vector2(-17, 15), Vector2(-15, 18)],[Vector2(17, 15), Vector2(14, 18)]]
-
+	Events.connect("stop_long_attack", self, "run_out_of_energy")
+	var positions: Dictionary = {
+		Direction.Directions.LEFT: Vector2(-27.5, 4.5),  
+		Direction.Directions.RIGHT: Vector2(27.5, 4.5),
+		Direction.Directions.UP: Vector2(0, -28.5), 
+		Direction.Directions.DOWN:  Vector2(0, 23.5),
+		Direction.Directions.CN1: {
+			Direction.Axis.HORIZONTAL: Vector2(-20, -8),
+			Direction.Axis.VERTICAL: Vector2(-11, -18)
+		},
+		Direction.Directions.CN2: {
+			Direction.Axis.HORIZONTAL: Vector2(20, -8),
+			Direction.Axis.VERTICAL: Vector2(13, -18)
+		},
+		Direction.Directions.CN3: {
+			Direction.Axis.HORIZONTAL: Vector2(-17, 15),
+			Direction.Axis.VERTICAL: Vector2(-15, 18)
+		},
+		Direction.Directions.CN4: {
+			Direction.Axis.HORIZONTAL: Vector2(17, 15),
+			Direction.Axis.VERTICAL: Vector2(14, 18)
+		}
+	}
 	rotation_degrees = Direction.get_degrees(attack_direction)
-	$Area.init(caster, layer, attack_direction, power, 48, 0, 0.15, "Ray")
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
+	$Area.init(caster, layer, attack_direction, power, 48, 0, 0.15, AttackArea.Type.RayAbility)
+	return Direction.get_ability_position(positions, character_direction, attack_direction)
 	
 func _ready() -> void:
 	$Body.region_rect = Rect2(0, 0, get_increase(), 13)

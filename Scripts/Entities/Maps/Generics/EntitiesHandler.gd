@@ -46,6 +46,7 @@ func open_npc_dialogue() -> void:
 	$Player.play_animation("Cutscene Stand")
 	
 func end_npc_dialogue() -> void:
+	interaction_entities[0].handle_input()
 	enable_entities()
 
 func add_npc(npc: BaseNpc):
@@ -144,12 +145,14 @@ func disable_player() -> void:
 
 func add_interaction_entity(entity: Node2D) -> void:
 	interaction_entities.append(entity)
-	if interaction_entities.size() == 1: entity.enable_input()
+	if interaction_entities.size() == 1:
+		entity.enable_input()
 		
 func remove_interaction_entity(entity: Node2D) -> void:
-	if entity == interaction_entities[0]: entity.disable_input()
+	var is_actual_entity_exited: bool = entity == interaction_entities[0]
+	if is_actual_entity_exited: entity.disable_input()
 	interaction_entities.erase(entity)
-	if interaction_entities.size() > 0: interaction_entities[0].enable_input()
+	if interaction_entities.size() > 0 and is_actual_entity_exited: interaction_entities[0].enable_input()
 
 func disable_actual_entity() -> void:
 	if interaction_entities.size():

@@ -17,17 +17,35 @@ var cooldown_explosion: bool = true
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func init(caster: KinematicBody2D,  attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
-	Events.connect("stop_long_attack", self, "run_out_of_energy") 
-	var positions: Array = [Vector2(-30, 4),  Vector2(29.5, 4), Vector2(-1, -27.5), Vector2(-0.5, 31), 
-	[Vector2(-25, -13), Vector2(-15, -23)], [Vector2(25, -13), Vector2(15, -23)],
-	[Vector2(-22, 22), Vector2(-16, 25)],[Vector2(22, 22), Vector2(16, 25)]]
-	
+	Events.connect("stop_long_attack", self, "run_out_of_energy")
+	var positions: Dictionary = {
+		Direction.Directions.LEFT: Vector2(-30, 4),  
+		Direction.Directions.RIGHT: Vector2(29.5, 4),
+		Direction.Directions.UP: Vector2(-1, -27.5), 
+		Direction.Directions.DOWN: Vector2(-0.5, 31),
+		Direction.Directions.CN1: {
+			Direction.Axis.HORIZONTAL: Vector2(-25, -13),
+			Direction.Axis.VERTICAL: Vector2(-15, -23)
+		},
+		Direction.Directions.CN2: {
+			Direction.Axis.HORIZONTAL: Vector2(25, -13),
+			Direction.Axis.VERTICAL: Vector2(15, -23)
+		},
+		Direction.Directions.CN3: {
+			Direction.Axis.HORIZONTAL: Vector2(-22, 22),
+			Direction.Axis.VERTICAL: Vector2(-16, 25)
+		},
+		Direction.Directions.CN4: {
+			Direction.Axis.HORIZONTAL: Vector2(22, 22),
+			Direction.Axis.VERTICAL: Vector2(16, 25)
+		}
+	}
 	vector = Direction.get_vector(attack_direction) * INCREASE
 	rotation_degrees = Direction.get_degrees(attack_direction)
-	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, 0, 0.1, "Ray")
-	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, 0, 0.1, "Ray")
+	$Body/HeadArea.init(caster, layer, attack_direction, power, 25, 0, 0.1, AttackArea.Type.RayAbility)
+	$Body/BodyArea.init(caster, layer, attack_direction, power, 36, 0, 0.1, AttackArea.Type.RayAbility)
 	play_sound()
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
+	return Direction.get_ability_position(positions, character_direction, attack_direction)
 
 func play_sound() -> void:
 	yield(Utility.pause(0), "completed")

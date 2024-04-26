@@ -36,7 +36,7 @@ func _ready() -> void:
 	Events.connect("item_used", self, "item_used")
 	Events.connect("grab_health_drop", self, "grab_health_drop")
 	Events.connect("grab_energy_drop", self ,"grab_energy_drop")
-	states.connect("state_changed", state_timer, "state_changed") 
+	machine_state.connect("state_changed", state_timer, "state_changed") 
 	for timer in [state_timer, regeneration_timer]:
 		add_child(timer)
 	regeneration_timer.wait_time = 5
@@ -61,21 +61,21 @@ func load_character(character_name: String, character_data: GameData.Character):
 
 #CALLED ONCE IN THE READY ROOT
 func init():
-	states = $StateManager
-	states.init(self)
+	machine_state = $StateManager
+	machine_state.init(self)
 	
 func reset():
 	sprite.queue_free()
 	
 func _input(event: InputEvent) -> void:
-	states.input(event)
+	machine_state.input(event)
 
 func disable():
 	set_process_input(false)
 	set_physics_process(false)
 	regeneration_timer.paused = true
-	states.change_state(PlayerBaseState.State.Idle)
-	states.emit_signal("state_changed")  #To prevent the afk animation play
+	machine_state.change_state(PlayerBaseState.State.Idle)
+	machine_state.emit_signal("state_changed")  #To prevent the afk animation play
 
 func enable():
 	set_process_input(true)
@@ -85,12 +85,12 @@ func enable():
 func enable_change_map(direction: int) -> void:
 	set_collision_layer_bit(0, false)
 	set_collision_mask_bit(1, false)
-	states.states[PlayerBaseState.State.ChangeMap].set_direction(direction)
-	states.change_state(PlayerBaseState.State.ChangeMap)
+	machine_state.states[PlayerBaseState.State.ChangeMap].set_direction(direction)
+	machine_state.change_state(PlayerBaseState.State.ChangeMap)
 	set_physics_process(true)
 
 func end_change_map() -> void:
-	states.states[PlayerBaseState.State.ChangeMap].completed()
+	machine_state.states[PlayerBaseState.State.ChangeMap].completed()
 	set_physics_process(false)
 	set_collision_layer_bit(0, true)
 	set_collision_mask_bit(1, true)
@@ -107,10 +107,13 @@ func play_attack_animation(animation: String, backward: bool = false) -> void:
 	
 #PROPERTY REGION
 func set_direction(new_direction: int) -> void:
+	var changed = direction != new_direction
 	direction = new_direction
 	set_hitwall()
-	play_animation(states.current_state.animation)
+	play_animation(machine_state.current_state.animation)
 	$BaseAttack.set_rotate(direction)
+	if changed:
+		Events.emit_signal('player_change_direction')
 	
 func set_hitwall() -> void:
 	$HitWall.position = hit_wall_positions.get(direction)
@@ -122,9 +125,15 @@ func disable_hit_wall() -> void:
 	$HitWall/CollisionShape.call_deferred("set", "disabled", true)
 
 func enable_base_attack() -> void:
-	$BaseAttack.init(self, LAYER, direction, stats.attack, 35, 0.5, 0)
-	$BaseAttack.enable()
+	enable_base_attack_hit_box(AttackArea.Type.BaseAttack)
 	
+func enable_fast_attack() -> void:
+	enable_base_attack_hit_box(AttackArea.Type.Ability)
+
+func enable_base_attack_hit_box(type: int) -> void:
+	$BaseAttack.init(self, LAYER, direction, stats.attack, 35, 0.5, 0, type)
+	$BaseAttack.enable()
+
 func disable_base_attack() -> void:
 	$BaseAttack.disable()
 

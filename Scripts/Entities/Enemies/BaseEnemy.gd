@@ -27,7 +27,7 @@ func _ready():
 	for timer in [state_timer, timer_aggro, timer_decision]:
 		add_child(timer)
 	areas = [$Sight, $Check, $BaseAttack]
-	states.connect("state_changed", state_timer, "state_changed")
+	machine_state.connect("state_changed", state_timer, "state_changed")
 	timer_aggro.connect("timeout", self, "reset_aggro")
 	timer_decision.connect("timeout", self, "active_decide")
 	if is_boss:
@@ -38,7 +38,7 @@ func _ready():
 		disable()
 		yield(Utility.pause(0.5), "completed")
 		enable()
-	else: states.start()
+	else: machine_state.start()
 	
 func init(name: String, position: Vector2, increase: int, navigation: Navigation2D, path: Array = [], exists_left_animation = false, is_boss: bool = false, boss_initial_direction: int = Direction.Directions.NONE, random_walk: bool = false) -> BaseEnemy:
 	set_sprite(name)
@@ -57,8 +57,8 @@ func init(name: String, position: Vector2, increase: int, navigation: Navigation
 		
 	set_stats()
 	
-	states = $PathManager
-	states.init(path, self, name, random_walk)
+	machine_state = $PathManager
+	machine_state.init(path, self, name, random_walk)
 	$CombactManager.init(self, name)
 	
 	set_life_bar()
@@ -142,15 +142,15 @@ func enable():
 		timer.paused = false
 
 func change_state_machine(state: int = 0):
-	states = $PathManager if states == $CombactManager else $CombactManager
-	states.change_state(state)
-	if states == $CombactManager:
+	machine_state = $PathManager if machine_state == $CombactManager else $CombactManager
+	machine_state.change_state(state)
+	if machine_state == $CombactManager:
 		aggro_left()
  
 func take_decision() -> int:
 	if not can_decide: return 0
 	
-	match states.current_key:
+	match machine_state.current_key:
 		1: return idle()
 		2: return walk()
 
@@ -159,7 +159,7 @@ func take_decision() -> int:
 func idle() -> int:
 	if just_hit:
 		just_hit = false
-		states.get_node("Walk").set_target("Player")
+		machine_state.get_node("Walk").set_target("Player")
 		return 2
 	
 	if is_in_base_attack_range:
@@ -176,7 +176,7 @@ func idle() -> int:
 
 	var rand = Utility.random_int(1, 100)
 	if rand <= 65:
-		states.get_node("Walk").set_target("Player")
+		machine_state.get_node("Walk").set_target("Player")
 		return 2
 	else:
 		return 1
@@ -203,28 +203,31 @@ func set_direction(new_direction: int) -> void:
 	direction = new_direction
 	for node in areas:
 		node.rotation_degrees = Direction.get_degrees(new_direction)
-	enable_horizontal_collision() if Direction.is_horizontal(direction) else enable_vertical_collision()
-	play_animation(states.current_state.animation, false)
+	enable_collisions()
+	play_animation(machine_state.current_state.animation, false)
 
-func enable_vertical_collision() -> void:
-	$VerticalBody.call_deferred("set", "disabled", false)
-	$HorizontalBody.call_deferred("set", "disabled", true)
+func enable_collisions() -> void:
+	enable_horizontal_collision() if Direction.is_horizontal(direction) else enable_vertical_collision()
+	
+func disable_collisions() -> void:
+	$VerticalHitBox.get_child(0).call_deferred("set", "disabled", true)
 	$HorizontalHitBox.get_child(0).call_deferred("set", "disabled", true)
-	$VerticalHitBox.get_child(0).call_deferred("set", "disabled", false)
+	
+func enable_vertical_collision() -> void:
+	change_state_collisions()
 	
 func enable_horizontal_collision() -> void:
-	$VerticalBody.call_deferred("set", "disabled", true)
-	$HorizontalBody.call_deferred("set", "disabled", false)
-	$HorizontalHitBox.get_child(0).call_deferred("set", "disabled", false)
-	$VerticalHitBox.get_child(0).call_deferred("set", "disabled", true)
+	change_state_collisions(false)
 
-func disable_hitboxes() -> void:
-	$VerticalHitBox.get_child(0).call_deferred("set", "disabled", true)
-	$HorizontalHitBox.get_child(0).call_deferred("set", "disabled", true)
+func change_state_collisions(vertical: bool = true) -> void:
+	$VerticalBody.call_deferred("set", "disabled", !vertical)
+	$HorizontalBody.call_deferred("set", "disabled", vertical)
+	$HorizontalHitBox.get_child(0).call_deferred("set", "disabled", vertical)
+	$VerticalHitBox.get_child(0).call_deferred("set", "disabled", !vertical)
 
 func enable_base_attack() -> void:
 	$BaseAttack.set_rotate(direction)
-	$BaseAttack.init(self, LAYER, direction, stats.attack, 35, 0.5, 0)
+	$BaseAttack.init(self, LAYER, direction, stats.attack, 35, 0.5, 0, AttackArea.Type.BaseAttack)
 	$BaseAttack.enable()
 	
 func disable_base_attack() -> void:
@@ -340,10 +343,13 @@ func _on_HitBox_area_entered(area: AttackArea):
 	aggro_left()
 
 func increase_knockback(data: AttackArea.AreaData) -> void:
-	if is_boss and data.type != "Ray": data.knockback *= 1.5
+	if is_boss:
+		match data.type:
+			AttackArea.Type.BaseAttack: data.knockback *= 2.5
+			AttackArea.Type.Ability: data.knockback *= 2
 	
 func _on_HitBox_area_exited(area: AttackArea):
-	if hit_area.type == "Ray": 
+	if hit_area.type == AttackArea.Type.RayAbility: 
 		hit_by_long_attack = false 
 	
 func _on_Sight_area_entered(area: Area2D):
@@ -361,11 +367,11 @@ func _on_Check_area_exited(area: Area2D):
 	is_in_base_attack_range = false
 
 func is_aggro() -> bool:
-	return states == $CombactManager
+	return machine_state == $CombactManager
 
 func bounds_exited(body: BaseEnemy):
-	if body == self and states == $PathManager:
-		states.bounds_exited()
+	if body == self and machine_state == $PathManager:
+		machine_state.bounds_exited()
 		
 func aggro_left() -> void:
 	if is_boss: return

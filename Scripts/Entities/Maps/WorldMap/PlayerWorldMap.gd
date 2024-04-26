@@ -5,8 +5,8 @@ var up_direction: bool = true
 func init(sprite_path: String, area_position: Vector3, icon_position: Vector3) -> void:
 	translation.x = area_position.x
 	translation.z = area_position.z + 0.1
-	$Minimap/Player.translation.x = icon_position.x
-	$Minimap/Player.translation.y = icon_position.y - 0.01
+	$Minimap/Player.translation.x = icon_position.x - 0.005
+	$Minimap/Player.translation.y = icon_position.y - 0.02
 	var sprite: AnimatedSprite3D = load(Paths.SPRITE_WORLD_MAP_FOLDER + sprite_path + ".tscn").instance()
 	sprite.set_name("Sprite")
 	add_child(sprite)

@@ -2,11 +2,14 @@ extends Control
 
 var tween: Tween
 	
-func init(image: String) -> void:
-	$TextureRect.texture = Utility.load_key_label_texture(image)
-	$TextureRect/Control.init("Q")
+func init(image: String, key: String = 'Q') -> void:
+	set_texture(image)
+	$TextureRect/Control.init(key)
 	change_movement(-7.5)
 	hide()
+
+func set_texture(image: String) -> void:
+	$TextureRect.texture = Utility.load_key_label_texture(image)
 	
 func show() -> void:
 	self.visible = true

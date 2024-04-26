@@ -25,7 +25,7 @@ func enter() -> void:
 	player.play_attack_animation(animation, false)
 	player.base_use_energy(10)
 	vector_direction = get_direction_vector()
-	player.enable_base_attack()
+	player.enable_fast_attack()
 	
 	AudioManager.play_combact_sound("Punch" + str(Utility.random_int(1, 2)))
 	var sprite = player.sprite

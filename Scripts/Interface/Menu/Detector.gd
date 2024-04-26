@@ -64,7 +64,7 @@ func _on_Area2D_area_entered(area: EntityScouter):
 	area.select()
 	var size = entities_on_pointer.size()
 	if size > 1: entities_on_pointer[size - 2].unselect()
-
+	
 func _on_Area2D_area_exited(area: EntityScouter):
 	area.unselect()
 	entities_on_pointer.erase(area)

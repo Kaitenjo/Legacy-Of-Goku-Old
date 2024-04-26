@@ -20,6 +20,7 @@ signal enable_player
 signal stop_long_attack
 signal player_enter(entity)
 signal player_leave(entity)
+signal player_change_direction
 
 signal ask_is_world_map_actual_map
 signal response_is_world_map_actual_map(val)

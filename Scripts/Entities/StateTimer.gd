@@ -16,15 +16,18 @@ func wait(time: float) -> void:
 	yield(Utility.pause(0), "completed")
 	timer.wait_time = time
 	timer.start()
-
+	
 func wait_completed() -> void:
 	emit_signal("state_timer_completed", true)
 	
 func state_changed():
 	emit_signal("set_time_left", timer.time_left)
+	stop()
+
+func stop() -> void:
 	timer.stop()
 	emit_signal("state_timer_completed", false)
-
+	
 func pause():
 	timer.paused = true
 	

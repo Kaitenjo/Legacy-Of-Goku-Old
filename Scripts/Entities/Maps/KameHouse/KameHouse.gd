@@ -39,7 +39,7 @@ func post_porn_magazine_mission() -> void:
 			"Second Floor": GameData.MissionData.new(["MasterRoshi/RaditzSaga:Porn Magazine #2"], [])
 		}
 	}, false)
-	Events.emit_signal("update_maps",{
+	Events.emit_signal("update_maps", {
 		"Master Roshi's Island":  {
 			"Second Floor": GameData.Map.new(1, false)
 		}
@@ -255,7 +255,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	$YSort/MasterRoshi2.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Goku.position + Vector2(-25, -25), 3, "Walk Right")], "Stand Right")
 	yield($YSort/Bulma2.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/Goku.position + Vector2(5, -25), 3, "Walk Right")], "Stand Down"), "completed")
 
-	yield(open_dialogue([bulma_surprised, ["Goku, how are you?"], "Ally", false, "Cutscene"], 0.25), "completed")
+	yield(open_dialogue([bulma_surprised, ["Goku, are you alright?!"], "Ally", false, "Cutscene"], 0.25), "completed")
 	
 	$YSort/Goku.play_animation("Cutscene Stand Right", true)
 	yield(Utility.pause(0.25), "completed")
@@ -263,7 +263,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	yield(open_dialogue([master_roshi_icon, ["I'm sorry Goku, there's nothing we could do to stop him. But now we have to go rescue your son"], "Ally", true, "Cutscene"], 0.25), "completed")
 
 	var piccolo_icon: Texture = Utility.load_icon_texture("Piccolo/Classic")
-	yield(open_dialogue([piccolo_icon, ["You'll never succeed"], "Ally", true, "Cutscene"], 0.25), "completed")
+	yield(open_dialogue([piccolo_icon, ["You'll never succeed"], "Enemy", true, "Cutscene"], 0.25), "completed")
 	
 	for npc in [$YSort/Bulma2, $YSort/MasterRoshi2, $YSort/Krilin2, $YSort/Turtle2]:
 		npc.play_animation("Stand Right", true)
@@ -320,7 +320,7 @@ func gohan_kidnapped():
 	])
 
 func load_default_entities() -> void:
-	load_npcs([NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(3)], "Ally", 0, false, false, false)])
+	load_npcs([NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(Direction.Directions.DOWN)], "Ally", 0, false, false, false)])
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

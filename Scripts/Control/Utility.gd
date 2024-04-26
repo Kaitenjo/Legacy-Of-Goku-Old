@@ -79,5 +79,17 @@ func load_key_label_texture(image: String) -> Resource:
 func load_player_gui_texture(image: String) -> Resource:
 	return load(Paths.PLAYER_GUI_TEXTURES + image + ".png")
 
+func load_ability_icon(character: String, ability: String) -> Resource:
+	return load(Paths.ABILITY_ICONS_TEXTURES + character + "/" + ability +".png")
+
 func load_enemy_gui_texture(image: String) -> Resource:
 	return load(Paths.ENEMY_GUI_TEXTURES + image + ".png")
+
+func load_ghost_icon(path: String) -> Resource:
+	return load(Paths.CHARACTERS_TEXTURES + path + Paths.GHOST_ICON)
+
+func load_punch_icon(path: String) -> Resource:
+	return load(Paths.CHARACTERS_TEXTURES + path + Paths.PUNCH_ICON)
+
+func load_fast_icon(path: String) -> Resource:
+	return load(Paths.CHARACTERS_TEXTURES + path + Paths.FAST_ICON)

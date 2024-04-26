@@ -27,8 +27,8 @@ func on_BaseAttack_area_entered(area: Area2D) -> void:
 	has_hit = true
 		
 func get_animation(animation: String) -> String:
-	var state = states.current_state
-	return "Walk" if states.current_key == 3 and (state.charging or state.missed) else animation
+	var state = machine_state.current_state
+	return "Walk" if machine_state.current_key == 3 and (state.charging or state.missed) else animation
 
 func get_states(name: String, manager: int) -> Array:
 	var states: Dictionary = {

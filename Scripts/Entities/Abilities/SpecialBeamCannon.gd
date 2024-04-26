@@ -21,10 +21,28 @@ var last_sprite: Sprite
 
 func init(caster: KinematicBody2D, attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
 	Events.connect("stop_long_attack", self, "run_out_of_energy") 
-	var positions: Array = [Vector2(-21, 3),  Vector2(21, 3), Vector2(2, -3), Vector2(0.5, 27.5), 
-	[Vector2(-20, -8), Vector2(-11, -18)], [Vector2(20, -8), Vector2(13, -18)],
-	[Vector2(-17, 15), Vector2(-15, 18)],[Vector2(17, 15), Vector2(14, 18)]]
-	
+	var positions: Dictionary = {
+		Direction.Directions.LEFT: Vector2(-21, 3),  
+		Direction.Directions.RIGHT: Vector2(21, 3),
+		Direction.Directions.UP: Vector2(2, -3), 
+		Direction.Directions.DOWN: Vector2(0.5, 27.5),
+		Direction.Directions.CN1: {
+			Direction.Axis.HORIZONTAL: Vector2(-20, -8),
+			Direction.Axis.VERTICAL: Vector2(-11, -18)
+		},
+		Direction.Directions.CN2: {
+			Direction.Axis.HORIZONTAL: Vector2(20, -8),
+			Direction.Axis.VERTICAL: Vector2(13, -18)
+		},
+		Direction.Directions.CN3: {
+			Direction.Axis.HORIZONTAL: Vector2(-17, 15),
+			Direction.Axis.VERTICAL: Vector2(-15, 18)
+		},
+		Direction.Directions.CN4: {
+			Direction.Axis.HORIZONTAL: Vector2(17, 15),
+			Direction.Axis.VERTICAL: Vector2(14, 18)
+		}
+	}
 	if attack_direction in [0, 4, 6]:
 		$Body/Head.flip_v = true
 		$Body/Head.position.y = -$Body/Head.position.y
@@ -33,10 +51,10 @@ func init(caster: KinematicBody2D, attack_direction: int, character_direction: i
 	
 	vector = Direction.get_vector(attack_direction) * INCREASE
 	rotation_degrees = Direction.get_degrees(attack_direction)
-	$Body/Area.init(caster, layer, attack_direction, power, 48, 0, 0.15, "Ray")
+	$Body/Area.init(caster, layer, attack_direction, power, 48, 0, 0.15, AttackArea.Type.RayAbility)
 	last_sprite = $Body/Bodies/Body
 	play_sound()
-	return positions[character_direction] if character_direction == attack_direction else positions[attack_direction][0 if Direction.is_horizontal(character_direction) else 1]
+	return Direction.get_ability_position(positions, character_direction, attack_direction)
 
 func play_sound() -> void:
 	yield(Utility.pause(0), "completed")

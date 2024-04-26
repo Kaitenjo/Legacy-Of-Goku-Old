@@ -24,13 +24,13 @@ func enter() -> void:
 	var position: Vector2 = player.hit_area.global_position
 	
 	var new_direction = Direction.get_opposite_direction(player.hit_area.direction)
-	if not new_direction:
-		if abs(player.position.y - position.y) >= abs(player.position.x - position.x):
-			player.direction = Direction.Directions.UP if player.position.y >= position.y else Direction.Directions.DOWN
-		else:
-			player.direction = Direction.Directions.LEFT if player.position.x >= position.x else Direction.Directions.RIGHT
+#	if not new_direction:
+	if abs(player.position.y - position.y) >= abs(player.position.x - position.x):
+		player.direction = Direction.Directions.UP if player.position.y >= position.y else Direction.Directions.DOWN
 	else:
-		 player.direction = new_direction
+		player.direction = Direction.Directions.LEFT if player.position.x >= position.x else Direction.Directions.RIGHT
+#	else:
+#		 player.direction = new_direction
 	
 	#diagonal not handled
 	vector_direction = Direction.get_opposite_vector(player.direction)

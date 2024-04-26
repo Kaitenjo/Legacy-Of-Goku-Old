@@ -54,7 +54,7 @@ func set_ki_blast_direction(direction: int) -> int:
 	return player.direction if not player.direction8 & 1 else diagonal_directions[player.direction8]
 
 func play_ki_blast_animation() -> void:
-	play_animation(animation + (" 1" if not "Ki Blast" in player.sprite.animation else (" 3 " if "2" in player.sprite.animation else " 2")))
+	play_animation(animation + (" 1" if not "Ki Blast" in player.sprite.animation else (" 3" if "2" in player.sprite.animation else " 2")))
 	
 func new_ki_blast(direction: int) -> void:
 	var ki_blast: KiBlast = ki_blast_scene.instance()

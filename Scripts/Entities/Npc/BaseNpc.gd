@@ -11,13 +11,14 @@ var areas_entered: Array = []
 var player: Player
 var mission: Mission
 var animate_scouter: bool
+var active: bool = false
 
 func _ready():
 	$CommandLabel/Control.init(type)
 	add_child(state_timer)
-	states.connect("state_changed", state_timer, "state_changed")
-	states.start()
-	disable_input()
+	machine_state.connect("state_changed", state_timer, "state_changed")
+	machine_state.start()
+	disable_input(true)
 	
 func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false, mission = null, exists_left_animation = false, animate_scouter: bool = true) -> BaseNpc:
 	self.position = position
@@ -35,15 +36,15 @@ func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: 
 	sprite.set_name("Sprite")
 	add_child(sprite)
 	play_animation("Stand", false)
-	states = $StateManager
-	states.init(self, path, random_walk)
+	machine_state = $StateManager
+	machine_state.init(self, path, random_walk)
 	return self
 
 func load_state_mission(state: String) -> void:
 	mission.load_state(state)
 
 func _input(event):
-	if Input.is_action_just_pressed("interaction") and areas_entered[0] == Direction.get_opposite_direction(player.direction):
+	if Input.is_action_just_pressed("interaction"):
 		disable()
 		direction = areas_entered[0]
 		
@@ -67,7 +68,7 @@ func _input(event):
 func open_dialogue(dialogue: Array) -> void:
 	Events.emit_signal("open_interface", "Dialogue", [icon, dialogue, type, direction == 1, "Interaction"])
 	Events.emit_signal("open_npc_dialogue")
-
+	
 func dialogue_builder(items_required: GameData.Inventory) -> String:
 	if items_required.is_empty(): return ""
 	
@@ -85,17 +86,37 @@ func dialogue_builder(items_required: GameData.Inventory) -> String:
 
 	return new_dialogue
 
-func enable_input() -> void:
-	$CommandLabel/Control.show()
-	set_process_input(true)
+# When entities handler is callign these methods they should not doing anything
+# The real enable and disable operation is executed when the player direction change
+# This explain the execute parameter 
+func enable_input(execute = false) -> void:
+	if not execute:
+		active = true
+		handle_first_input()
+	else:
+		$CommandLabel/Control.show()
+		set_process_input(true)
 
-func disable_input() -> void:
-	$CommandLabel/Control.hide()
-	set_process_input(false)
+func disable_input(execute = false) -> void:
+	if not execute:
+		active = false
+	else:	
+		$CommandLabel/Control.hide()
+		set_process_input(false)
+
+func handle_first_input():
+	if areas_entered.size() == 1 and player: handle_input()
+
+func handle_changed_input_area():
+	if areas_entered.size() and player: handle_input()
+	
+func handle_input():
+	if not active: return
+	enable_input(true) if areas_entered[0] == Direction.get_opposite_direction(player.direction) else disable_input(true)
 
 func enable_process() -> void:
 	set_physics_process(true)
-	states.resume()
+	machine_state.resume()
 
 func disable_process() -> void:
 	set_physics_process(false)
@@ -106,7 +127,7 @@ func enable():
 
 func disable():
 	disable_process()
-	disable_input()
+	disable_input(true)
 	state_timer.pause()
 	play_animation("Stand")
 
@@ -115,53 +136,59 @@ func reset_dialogues():
 	
 func set_direction(new_direction: int) -> void:
 	direction = new_direction
-	play_animation(states.current_state.animation, false)
+	play_animation(machine_state.current_state.animation, false)
 
 #AreaRegion
 func _on_InteractionArea_body_entered(body: Player) -> void:
+	self.player = body
+	Events.connect("player_change_direction", self, "handle_input")
 	Events.emit_signal("player_enter", self)
 	
 func _on_InteractionArea_body_exited(body: Player) -> void:
+	self.player = null
+	Events.disconnect("player_change_direction", self, "handle_input")
 	Events.emit_signal("player_leave", self)
+	disable_input(true)
 
-func _on_Down_body_entered(body: Player) -> void:
-	add(Direction.Directions.DOWN, body)
+func _on_Down_body_entered(_body: Player) -> void:
+	add(Direction.Directions.DOWN)
 
-func _on_Down_body_exited(body: Player) -> void:
+func _on_Down_body_exited(_body: Player) -> void:
 	erase(Direction.Directions.DOWN)
 	
-func _on_Left_body_entered(body: Player) -> void:
-	add(Direction.Directions.LEFT, body)
+func _on_Left_body_entered(_body: Player) -> void:
+	add(Direction.Directions.LEFT)
 
-func _on_Left_body_exited(body: Player) -> void:
+func _on_Left_body_exited(_body: Player) -> void:
 	erase(Direction.Directions.LEFT)
 	
-func _on_Right_body_entered(body: Player) -> void:
-	add(Direction.Directions.RIGHT, body)
+func _on_Right_body_entered(_body: Player) -> void:
+	add(Direction.Directions.RIGHT)
 
-func _on_Right_body_exited(body: Player) -> void:
+func _on_Right_body_exited(_body: Player) -> void:
 	erase(Direction.Directions.RIGHT)
 	
-func _on_Up_body_entered(body: Player) -> void:
-	add(Direction.Directions.UP, body)
+func _on_Up_body_entered(_body: Player) -> void:
+	add(Direction.Directions.UP)
 	
-func _on_Up_body_exited(body: Player) -> void:
+func _on_Up_body_exited(_body: Player) -> void:
 	erase(Direction.Directions.UP)
 
-func add(npc_direction: int, player: Player) -> void:
-	self.player = player
+func add(npc_direction: int) -> void:
 	areas_entered.append(npc_direction)
+	handle_first_input()
 
 func erase(npc_direction: int) -> void:
 	for area in areas_entered:
 		if npc_direction == area:
 			areas_entered.erase(area)
+			handle_changed_input_area()
 			break
 			
 func bounds_exited(body: BaseNpc):
 	#To handle another npc inside the area of this npc
 	if body == self:
-		states.bounds_exited()
+		machine_state.bounds_exited()
 #EndAreaRegion
 
 func map_entity_scouter() -> ScouterData:

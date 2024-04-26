@@ -9,9 +9,9 @@ func _init() -> void:
 		CutsceneEvent.new(
 			funcref(self, "gohan_lost_cutscene"),
 			CutsceneEvent.CutsceneEndInfo.new("ending", true, false, "East District 439", "East District 439", Vector2(270, 75), Direction.Directions.LEFT)
-			), 
+		), 
 		BaseEvent.new(funcref(self, "start_game"))
-		]
+	]
 		
 func load_default_entities() -> void:
 	load_enemies([
@@ -125,7 +125,6 @@ func start_game() -> void:
 			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(225, 75)), 
 		])
 	])
-	Events.emit_signal("open_interface", "Tutorial", ["start", ["                Use WASD to Move  \n                 J - > basic attacks\n                      K  -> Ki Blast \n                  L - > Special Ability", "                  Hold Shift - > Run\n       	       Space -> Teleport\n      		    Escape - > Status", "    Combining Teleport, KiBlast and\n        Special attacks + two keys of\n       movement  -> Diagonal abilities\n             - Example:  L + W + D"]])	
 
 func _on_AreaPorta1_body_entered(_body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

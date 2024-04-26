@@ -32,7 +32,7 @@ _global_script_classes=[ {
 "base": "KinematicBody2D",
 "class": "BaseEntity",
 "language": "GDScript",
-"path": "res://Scripts/BaseEntity.gd"
+"path": "res://Scripts/Entities/BaseEntity.gd"
 }, {
 "base": "Node",
 "class": "BaseEvent",
@@ -67,7 +67,7 @@ _global_script_classes=[ {
 "base": "Control",
 "class": "ChangeCharacterButton",
 "language": "GDScript",
-"path": "res://Scripts/Interface/ChangeCharacterButton.gd"
+"path": "res://Scripts/Interface/ChangeCharacter/ChangeCharacterButton.gd"
 }, {
 "base": "Node2D",
 "class": "CharacterCutscene",
@@ -322,8 +322,7 @@ ItemsData="*res://Scripts/Entities/ItemsData.gd"
 [display]
 
 window/size/width=1360
-window/size/height=768
-window/size/resizable=false
+window/size/height=766
 window/size/borderless=true
 window/size/fullscreen=true
 

@@ -3,7 +3,7 @@ extends Node
 class_name GameData
 
 static func get_new_save_file() -> SaveFile:
-	return SaveFile.new(true, true, true, "Goku", "Space", "Space", 0, 0, {}, {}, {})
+	return SaveFile.new(true, true, "Goku", "Space", "Space", 0, 0, {}, {}, {})
 
 class SaveFile:
 	var tutorial: Tutorial 
@@ -13,8 +13,8 @@ class SaveFile:
 	var position: Vector2
 	var inventory: Inventory
 	
-	func _init(start: bool, checkpoint: bool, map_access_point: bool, character: String, map: String, area: String, x: float, y: float, equipment: Dictionary, keys: Dictionary, consumable: Dictionary):
-		self.tutorial = Tutorial.new(start, checkpoint, map_access_point)
+	func _init(checkpoint: bool, map_access_point: bool, character: String, map: String, area: String, x: float, y: float, equipment: Dictionary, keys: Dictionary, consumable: Dictionary):
+		self.tutorial = Tutorial.new(checkpoint, map_access_point)
 		self.character = character
 		self.map = map
 		self.area = area
@@ -22,12 +22,10 @@ class SaveFile:
 		self.inventory = Inventory.new(equipment, keys, consumable)
 		
 class Tutorial:
-	var start: bool
 	var checkpoint: bool
 	var map_access_point: bool
 	
-	func _init(start: bool, checkpoint: bool, map_access_point: bool):
-		self.start = start
+	func _init(checkpoint: bool, map_access_point: bool):
 		self.checkpoint = checkpoint
 		self.map_access_point = map_access_point
 

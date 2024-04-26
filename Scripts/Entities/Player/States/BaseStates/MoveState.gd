@@ -2,8 +2,8 @@ extends PlayerBaseState
 
 class_name MoveState
 
-var vector_direction: Vector2 = Vector2()
-var vector_increase: int = 6000
+var vector_direction: Vector2 = Vector2.ZERO
+var vector_increase: int = 5000
 
 func input(event: InputEvent) -> int:
 	return State.Null
@@ -22,8 +22,11 @@ func specific_process() -> int:
 	return State.Null
 	
 func movement() -> void:
-	vector_direction = get_input_vector()
-	if vector_direction == Vector2.ZERO: return
+	var new_vector_direction = get_input_vector()
+	if new_vector_direction in [Vector2.ZERO, vector_direction]: 
+		if new_vector_direction == Vector2.ZERO: vector_direction = Vector2.ZERO
+		return
+	vector_direction = new_vector_direction
 	var angle: float = atan2(vector_direction.y, vector_direction.x) / PI
 	var dir4  = [4, 6, 8, 2][player.direction]
 	var dir8  = [4, 7, 8, 9, 6, 3, 2, 1][int(round((angle + 1) * 4)) % 8]

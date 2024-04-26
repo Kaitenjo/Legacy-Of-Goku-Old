@@ -10,7 +10,7 @@ func _ready() -> void:
 	$Options/Control2.init(new_settings.audio.sfx, Signals.SFX_SIGNAL)
 	$Options/Control3.init(new_settings.text_speed, Signals.TEXT_SPEED_SIGNAL)
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("move_down"): action(3, 0, 1)
 	elif Input.is_action_just_pressed("move_up"): action(0, 3, -1)
 	elif Input.is_action_just_pressed("interaction") and current_option == 3: close()

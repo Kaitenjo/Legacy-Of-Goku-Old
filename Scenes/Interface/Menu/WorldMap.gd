@@ -1,11 +1,13 @@
 extends Control
 
-var positions: Dictionary = {
+const positions: Dictionary = {
 	"East District 439": Vector2(975, 430),
 	"Master Roshi's Island": Vector2(1023, 495),
 	"Northern Wilderness": Vector2(1005, 255),
 	"Kami's Lookout": Vector2(315, 365),
+	"West City": Vector2(504, 360)
 }
+
 func _ready():
 	disable()
 	Events.emit_signal("ask_actual_area")
@@ -17,10 +19,14 @@ func _input(event):
 
 func disable():
 	set_process_input(false)
-
+	for node in $Effects.get_children():
+		node.disable()
+		
 func enable():
 	set_process_input(true)
-
+	for node in $Effects.get_children():
+		node.enable()
+		
 func reset():
 	pass
 

@@ -87,26 +87,26 @@ func _input(_event: InputEvent) -> void:
 				if data.quantity == 0: delete_item()
 				else: inventory[actual_type][$Items.get_child(actual_element).item_id] -= 1
 			else:
-				if Input.is_action_pressed("move_down"):
+				if Input.is_action_just_pressed("move_down"):
 					$Items.get_child(actual_element).unselect()
 					if not actual_element in last_row_elements:
 						if actual_element + ITEMS_FOR_ROW > $Items.get_children().size() - 1: actual_element = $Items.get_children().size() - 1
 						else: actual_element += ITEMS_FOR_ROW
 					else: actual_element %= ITEMS_FOR_ROW
 						
-				elif Input.is_action_pressed("move_up"):
+				elif Input.is_action_just_pressed("move_up"):
 					$Items.get_child(actual_element).unselect()
 					if actual_element - ITEMS_FOR_ROW < 0:
 						if last_row_elements.size() - 1 >= actual_element: actual_element = $Items.get_children().size() - last_row_elements.size() + actual_element
 						else:  actual_element = $Items.get_children().size() - 1
 					else: actual_element -= ITEMS_FOR_ROW
 				
-				elif Input.is_action_pressed("move_left"):
+				elif Input.is_action_just_pressed("move_left"):
 					$Items.get_child(actual_element).unselect()
 					if actual_element - 1 < 0: actual_element = $Items.get_children().size() - 1
 					else: actual_element -= 1
 				
-				elif Input.is_action_pressed("move_right"):
+				elif Input.is_action_just_pressed("move_right"):
 					$Items.get_child(actual_element).unselect()
 					if actual_element + 1 > $Items.get_children().size() - 1: actual_element = 0
 					else: actual_element += 1

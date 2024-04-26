@@ -40,4 +40,5 @@ animations = [ {
 transform = Transform( 75, 0, 0, 0, 75, 0, 0, 0, 1, 0, -45, 0 )
 frames = SubResource( 1 )
 animation = "Up"
+frame = 3
 playing = true

@@ -1,14 +1,21 @@
 extends Node
 class_name Direction
 
-enum Directions {LEFT, RIGHT, UP, DOWN, CN1, CN2, CN3, CN4, NONE}
+enum Directions { LEFT, RIGHT, UP, DOWN, CN1, CN2, CN3, CN4, NONE }
+enum Axis { HORIZONTAL, VERTICAL }
+
+static func get_axis(direction: int) -> int:
+	return Axis.HORIZONTAL if is_horizontal(direction) else Axis.VERTICAL
 
 static func is_horizontal(direction: int) -> bool:
 	return direction in [Directions.LEFT, Directions.RIGHT] 
 	
 static func is_vertical(direction: int) -> bool:
 	return direction in [Directions.UP, Directions.DOWN] 
-	
+
+static func get_ability_position(positions: Dictionary, character_direction: int, attack_direction: int) -> Vector2:
+	return positions.get(character_direction) if character_direction == attack_direction else positions.get(attack_direction).get(get_axis(character_direction))
+
 static func get_vector(direction: int) -> Vector2:
 	var vectors: Dictionary = {
 		Directions.LEFT: Vector2.LEFT,

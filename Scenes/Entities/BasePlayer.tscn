@@ -125,6 +125,7 @@ shape = SubResource( 4 )
 offset = Vector2( 0, 2 )
 current = true
 zoom = Vector2( 0.4, 0.4 )
+process_mode = 0
 smoothing_enabled = true
 smoothing_speed = 5.5
 __meta__ = {

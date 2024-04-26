@@ -1,8 +1,9 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://Scripts/Interface/NameZone.gd" type="Script" id=1]
+[ext_resource path="res://Scripts/Interface/MainGui/NameZone.gd" type="Script" id=1]
 [ext_resource path="res://Textures/Gui/Places.png" type="Texture" id=2]
 [ext_resource path="res://Font/legacy-of-goku-2.ttf" type="DynamicFontData" id=3]
+
 
 [sub_resource type="DynamicFont" id=1]
 size = 20

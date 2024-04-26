@@ -30,5 +30,5 @@ func set_direction(new_position: Vector2) -> void:
 		elif enemy.position.y < new_position.y:
 			new_direction = Direction.Directions.DOWN
 
-	if new_direction != null and new_direction != enemy.direction: 
+	if new_direction != null and new_direction != enemy.direction:
 		enemy.direction = new_direction

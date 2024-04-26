@@ -16,33 +16,29 @@ func load_default_entities() -> void:
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(), 0, 1.5),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(300, 25)),
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(), 0, 1.5),
-			]),
-			
+		]),
 		EnemyData.new("Snake", Vector2(480, -300), 35, [
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(550, -230)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(480, -180)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(410, -230)),
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(480, -300)),
-			]),
-			
+		]),
 		EnemyData.new("Snake", Vector2(480, -180), 35, [
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(410, -230)),
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(480, -300)),
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(550, -230)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(480, -180)),
-			]),
-			
+		]),
 		EnemyData.new("Snake", Vector2(712, 330), 35, [
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(825, 330)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(712, 330))
-			]),
-			
+		]),
 		EnemyData.new("Snake", Vector2(700, 345), 35, [
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(850, 345)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(850, 270)),
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(850, 345)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(700, 345)),
-			]),
+		]),
 		EnemyData.new("Eagle", Vector2(780.27, -775.036), 120, [BaseEnemy.PathMovement.new(0)]),
 		EnemyData.new("Eagle", Vector2(603.043, -630.62), 120, [BaseEnemy.PathMovement.new(2)]),
 		EnemyData.new("Eagle", Vector2(425.473, -812.532), 120, [BaseEnemy.PathMovement.new(1)]),
@@ -58,13 +54,13 @@ func load_default_entities() -> void:
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(), 0, 1.5), 
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(930, 110)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(890, -160))
-			]),
+		]),
 		EnemyData.new("Wolf", Vector2(490, 300), 60, [
 			BaseEnemy.PathMovement.new(Direction.Directions.UP, Vector2(490, 120)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(610, 120)),
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(610, 300)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(490, 300)),
-			]),	
+		]),	
 		EnemyData.new("Wolf", Vector2(610, 120), 60, [
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(610, 300)),
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(490, 300)),
