@@ -1,7 +1,7 @@
 
 extends Control
 
-onready var actual_interface: Control = $Detector
+onready var actual_interface: BaseComputerMenu = $Detector
 
 func _ready() -> void:
 	disable()
@@ -41,11 +41,13 @@ func unload_interface() -> void:
 	disable()
 	Events.emit_signal("fade")
 	yield(Events, "fade_completed")
+	actual_interface.disable_computer_effect()
 	actual_interface.reset()
 	actual_interface.visible = false
 	
 func load_interface() -> void:
 	actual_interface.visible = true
+	actual_interface.enable_computer_effect()
 	Events.emit_signal("show")
 	yield(Events, "show_completed")
 	enable()

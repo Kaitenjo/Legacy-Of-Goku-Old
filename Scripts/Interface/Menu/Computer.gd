@@ -1,4 +1,4 @@
-extends Control
+extends BaseComputerMenu
 
 var sprite: AnimatedSprite
 var closed: bool = false
@@ -55,13 +55,9 @@ func _input(event):
 
 func enable() -> void:
 	set_process_input(true) 
-	for node in $Effects.get_children():
-		node.enable()
 		
 func disable() -> void:
 	set_process_input(false)
-	for node in $Effects.get_children():
-		node.disable()
 	
 func reset() -> void:
 	remove_child(sprite)

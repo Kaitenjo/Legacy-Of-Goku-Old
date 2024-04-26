@@ -1,4 +1,4 @@
-extends Control
+extends BaseComputerMenu
 
 var entities_on_pointer: Array = []
 var playing_sound: bool = false
@@ -41,16 +41,12 @@ func _physics_process(delta) -> void:
 func enable() -> void:
 	set_physics_process(true)
 	set_process_input(true)
-	for node in $Effects.get_children():
-		node.enable()
 
 func disable() -> void:
 	set_physics_process(false)
 	set_process_input(false)
 	stop_scouter()
-	for node in $Effects.get_children():
-		node.disable()
-
+	
 func stop_scouter() -> void:
 	playing_sound = false
 	AudioManager.stop_interface_sound("ScouterMovement")

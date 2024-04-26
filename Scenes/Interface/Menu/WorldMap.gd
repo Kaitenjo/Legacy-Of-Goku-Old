@@ -1,4 +1,4 @@
-extends Control
+extends BaseComputerMenu
 
 const positions: Dictionary = {
 	"East District 439": Vector2(975, 430),
@@ -19,13 +19,9 @@ func _input(event):
 
 func disable():
 	set_process_input(false)
-	for node in $Effects.get_children():
-		node.disable()
 		
 func enable():
 	set_process_input(true)
-	for node in $Effects.get_children():
-		node.enable()
 		
 func reset():
 	pass
