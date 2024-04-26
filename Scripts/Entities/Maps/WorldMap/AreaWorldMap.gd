@@ -20,7 +20,7 @@ func _input(event: InputEvent) -> void:
 
 func move_label() -> void:
 	tween = Tween.new()
-	yield(Utility.animate($Command, "translation", $Command.translation, Vector3($Command.translation.x, $Command.translation.y + (-0.01 if up else 0.01), $Command.translation.z), 0.75), "completed")
+	yield(Utility.animate($Command, "translation", $Command.translation, Vector3($Command.translation.x, $Command.translation.y + (-0.01 if up else 0.01), $Command.translation.z), 0.75, tween), "completed")
 	up = not up
 	move_label()
 	

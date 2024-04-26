@@ -6,7 +6,7 @@ var intro: bool = true
 func _ready() -> void:
 	set_process_input(false)
 	FileManager.init()
-#	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	self.rect_scale *= Settings.resolution
 	$VideoPlayer.connect("finished", self, "end_intro")
 	AudioManager.play_music("TitleScreen2")

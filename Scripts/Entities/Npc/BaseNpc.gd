@@ -18,7 +18,7 @@ func _ready():
 	add_child(state_timer)
 	machine_state.connect("state_changed", state_timer, "state_changed")
 	machine_state.start()
-	disable_input(true)
+	disable_interaction()
 	
 func init(name: String, position: Vector2, navigation: Navigation2D, dialogues: Dictionary, path: Array = [], type: String = "Ally", random_walk: bool = false, mission = null, exists_left_animation = false, animate_scouter: bool = true) -> BaseNpc:
 	self.position = position
@@ -86,23 +86,12 @@ func dialogue_builder(items_required: GameData.Inventory) -> String:
 
 	return new_dialogue
 
-# When entities handler is callign these methods they should not doing anything
-# The real enable and disable operation is executed when the player direction change
-# This explain the execute parameter 
-func enable_input(execute = false) -> void:
-	if not execute:
-		active = true
-		handle_first_input()
-	else:
-		$CommandLabel/Control.show()
-		set_process_input(true)
+func enable_input() -> void:
+	active = true
+	handle_first_input()
 
-func disable_input(execute = false) -> void:
-	if not execute:
-		active = false
-	else:	
-		$CommandLabel/Control.hide()
-		set_process_input(false)
+func disable_input() -> void:
+	active = false
 
 func handle_first_input():
 	if areas_entered.size() == 1 and player: handle_input()
@@ -112,8 +101,16 @@ func handle_changed_input_area():
 	
 func handle_input():
 	if not active: return
-	enable_input(true) if areas_entered[0] == Direction.get_opposite_direction(player.direction) else disable_input(true)
+	enable_interaction() if areas_entered[0] == Direction.get_opposite_direction(player.direction) else disable_interaction()
 
+func enable_interaction():
+	$CommandLabel/Control.show()
+	set_process_input(true)
+
+func disable_interaction():
+	$CommandLabel/Control.hide()
+	set_process_input(false)
+	
 func enable_process() -> void:
 	set_physics_process(true)
 	machine_state.resume()
@@ -127,7 +124,7 @@ func enable():
 
 func disable():
 	disable_process()
-	disable_input(true)
+	disable_interaction()
 	state_timer.pause()
 	play_animation("Stand")
 
@@ -148,7 +145,7 @@ func _on_InteractionArea_body_exited(body: Player) -> void:
 	self.player = null
 	Events.disconnect("player_change_direction", self, "handle_input")
 	Events.emit_signal("player_leave", self)
-	disable_input(true)
+	disable_interaction()
 
 func _on_Down_body_entered(_body: Player) -> void:
 	add(Direction.Directions.DOWN)
