@@ -5,7 +5,7 @@ var hit_wall: bool = false
 func _ready():
 	animation = "Run"
 	
-func input(event: InputEvent) -> int:
+func input(_event: InputEvent) -> int:
 	if Input.is_action_just_released("running"):
 		return State.Walk
 	
@@ -26,5 +26,5 @@ func reset_state():
 	hit_wall = false
 	player.disable_hit_wall()
 	
-func _on_HitWall_body_entered(body):
+func _on_HitWall_body_entered(_body):
 	hit_wall = true

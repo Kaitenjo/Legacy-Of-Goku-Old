@@ -131,49 +131,41 @@ frame = 6
 [node name="Sprite" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 510 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite2" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 550 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite3" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 590 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite4" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1337.28, 632 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite5" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1063.06, 747.834 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite6" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1109.06, 746.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite7" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1154.06, 746.835 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="Sprite8" parent="Detector/Effects" instance=ExtResource( 27 )]
 position = Vector2( 1198.06, 747.834 )
 scale = Vector2( 5.446, 5.667 )
-frame = 3
 playing = false
 
 [node name="MapCommand" type="Node2D" parent="Detector"]
@@ -184,16 +176,40 @@ anchor_left = 0.395
 anchor_top = 0.8
 anchor_right = 0.395
 anchor_bottom = 0.8
-margin_left = 550.0
-margin_top = 715.0
-margin_right = 1358.0
-margin_bottom = 815.0
+margin_left = 429.0
+margin_top = 714.0
+margin_right = 1237.0
+margin_bottom = 814.0
 rect_scale = Vector2( 0.35, 0.35 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 17
 custom_constants/shadow_offset_y = 17
 custom_fonts/font = ExtResource( 28 )
 text = "J MAP"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="BackCommand" type="Node2D" parent="Detector"]
+z_index = 5
+
+[node name="Label2" type="Label" parent="Detector/BackCommand"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_left = 669.0
+margin_top = 714.0
+margin_right = 1477.0
+margin_bottom = 814.0
+rect_scale = Vector2( 0.35, 0.35 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 28 )
+text = "E BACK"
 align = 1
 valign = 1
 __meta__ = {
@@ -337,7 +353,6 @@ frame = 1
 playing = false
 
 [node name="WorldMap" type="Control" parent="."]
-visible = false
 margin_right = 40.0
 margin_bottom = 40.0
 script = ExtResource( 26 )
@@ -365,7 +380,7 @@ position = Vector2( 1023, 495 )
 scale = Vector2( 5.667, 5.446 )
 z_index = 4
 frames = SubResource( 4 )
-frame = 8
+frame = 9
 playing = true
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="WorldMap"]
@@ -441,16 +456,40 @@ anchor_left = 0.395
 anchor_top = 0.8
 anchor_right = 0.395
 anchor_bottom = 0.8
-margin_left = 550.0
-margin_top = 715.0
-margin_right = 1358.0
-margin_bottom = 815.0
+margin_left = 418.0
+margin_top = 714.0
+margin_right = 1226.0
+margin_bottom = 814.0
 rect_scale = Vector2( 0.35, 0.35 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 17
 custom_constants/shadow_offset_y = 17
 custom_fonts/font = ExtResource( 28 )
 text = "J SCOUTER"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="BackCommand" type="Node2D" parent="WorldMap"]
+z_index = 5
+
+[node name="Label2" type="Label" parent="WorldMap/BackCommand"]
+anchor_left = 0.395
+anchor_top = 0.8
+anchor_right = 0.395
+anchor_bottom = 0.8
+margin_left = 690.0
+margin_top = 714.0
+margin_right = 1498.0
+margin_bottom = 814.0
+rect_scale = Vector2( 0.35, 0.35 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 17
+custom_constants/shadow_offset_y = 17
+custom_fonts/font = ExtResource( 28 )
+text = "E BACK"
 align = 1
 valign = 1
 __meta__ = {

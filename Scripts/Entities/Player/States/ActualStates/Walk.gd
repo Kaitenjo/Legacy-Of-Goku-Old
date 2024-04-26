@@ -3,7 +3,7 @@ extends MoveState
 func _ready():
 	animation = "Walk"
 	
-func input(event: InputEvent) -> int:
+func input(_event: InputEvent) -> int:
 	if Input.is_action_pressed("running"):
 		return State.Run
 		
