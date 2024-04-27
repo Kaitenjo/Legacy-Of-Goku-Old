@@ -19,7 +19,13 @@ func _process(delta: float) -> void:
 		$ParallaxBackground/ParallaxLayer/Textures.position = Vector2(-650, 0)
 		move_sky_background()
 		set_process(true)
-		
+
+func load_default_entities() -> void:
+	load_npcs([
+		NpcData.new("Popo/Classic", Vector2(-15, -175), {"Default" :[["What's up?"]]}, [], "Ally", true),
+		NpcData.new("Kami/Classic", Vector2(15, -200), {"Default" :[["..."]]}, [BaseEntity.PathMovement.new(Direction.Directions.DOWN)], "Ally", false, null, false, false)
+	])
+	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	Events.emit_signal("change_map", "First Floor", Vector2(-112, 66) + Vector2(body.position.x - $Gate1.position.x, 0),Direction.Directions.UP, null)
 

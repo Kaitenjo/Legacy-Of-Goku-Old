@@ -55,7 +55,7 @@ texture = ExtResource( 32 )
 [node name="Shore" type="AnimatedSprite" parent="."]
 position = Vector2( 0, -0.5 )
 frames = SubResource( 3 )
-frame = 10
+frame = 8
 playing = true
 
 [node name="Sea" type="TileMap" parent="."]

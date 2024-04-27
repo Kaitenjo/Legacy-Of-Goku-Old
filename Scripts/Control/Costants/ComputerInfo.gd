@@ -7,25 +7,29 @@ var NPC_DATA: Dictionary = {
 	"Krilin/Classic": ScouterStats.new(0, 0, 0, 0),
 	"Bulma/Classic": ScouterStats.new(0, 0, 0, 0),
 	"MasterRoshi/RaditzSaga": ScouterStats.new(0, 0, 0, 0),
-	"Raditz/Classic": ScouterStats.new(1000, 50, 60, 35)
+	"Raditz/Classic": ScouterStats.new(1000, 50, 60, 35),
+	"Popo/Classic": ScouterStats.new(830, 14, 40, 25),
+	"Kami/Classic": ScouterStats.new(1130, 20, 45, 16)
 }
 
 var DISPLAY_DATA: Dictionary = {
-	"Snake": DisplayInfo.new(false, ""),
-	"Wolf": DisplayInfo.new(false, ""),
-	"Eagle": DisplayInfo.new(false, ""),
-	"Tigerman": DisplayInfo.new(false, ""),
-	"T-Rex": DisplayInfo.new(false, ""),
-	"Goku/Classic": DisplayInfo.new(true, ""),
-	"Piccolo/Classic": DisplayInfo.new(true, ""),
-	"Vegeta/Android": DisplayInfo.new(true, ""),
-	"Chichi/Classic": DisplayInfo.new(true, ""),
-	"Turtle/Classic": DisplayInfo.new(true, ""),
-	"Gohan/Kid": DisplayInfo.new(true, ""),
-	"Krilin/Classic": DisplayInfo.new(true, ""),
-	"Bulma/Classic": DisplayInfo.new(true, ""),
-	"MasterRoshi/RaditzSaga": DisplayInfo.new(true, ""),
-	"Raditz/Classic": DisplayInfo.new(true, "")
+	"Snake": DisplayInfo.new('', false),
+	"Wolf": DisplayInfo.new('', false),
+	"Eagle": DisplayInfo.new('', false),
+	"Tigerman": DisplayInfo.new('', false),
+	"T-Rex": DisplayInfo.new('', false),
+	"Goku/Classic": DisplayInfo.new(),
+	"Piccolo/Classic": DisplayInfo.new(),
+	"Vegeta/Android": DisplayInfo.new(),
+	"Chichi/Classic": DisplayInfo.new(),
+	"Turtle/Classic": DisplayInfo.new(),
+	"Gohan/Kid": DisplayInfo.new(),
+	"Krilin/Classic": DisplayInfo.new(),
+	"Bulma/Classic": DisplayInfo.new(),
+	"MasterRoshi/RaditzSaga": DisplayInfo.new(),
+	"Raditz/Classic": DisplayInfo.new(),
+	"Popo/Classic": DisplayInfo.new(),
+	"Kami/Classic": DisplayInfo.new()
 }
 
 func get_npc_stats_data(npc_name: String) -> ScouterStats:
@@ -50,6 +54,6 @@ class DisplayInfo:
 	var icon: bool
 	var description: String
 
-	func _init(icon: bool, description: String):
+	func _init(description: String = '', icon: bool = true):
 		self.icon = icon
 		self.description = description

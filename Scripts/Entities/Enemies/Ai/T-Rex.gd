@@ -13,7 +13,7 @@ func _ready():
 	self.direction = boss_initial_direction
 
 func set_stats() -> void:
-	stats = BaseEnemy.EnemyStats.new(250, 250, 5, 30, 0.8, 200, 10)
+	stats = BaseEnemy.EnemyStats.new(250, 5, 30, 0.8, 200, 10)
 
 func get_collisions() -> Dictionary:
 	return {

@@ -1,7 +1,6 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://Scripts/Entities/Maps/Generics/EntitiesHandler.gd" type="Script" id=1]
-[ext_resource path="res://Scenes/Entities/Sprites/Bulma/Classic.tscn" type="PackedScene" id=2]
 [ext_resource path="res://New Tileset.tres" type="TileSet" id=3]
 [ext_resource path="res://TestAnimazioni.gd" type="Script" id=7]
 
@@ -22,6 +21,3 @@ tile_data = PoolIntArray( -65538, 535, 0, -65537, 535, 0, -131072, 535, 0, -1310
 
 [node name="YSort" type="YSort" parent="."]
 script = ExtResource( 1 )
-
-[node name="AnimatedSprite" parent="YSort" instance=ExtResource( 2 )]
-frame = 2

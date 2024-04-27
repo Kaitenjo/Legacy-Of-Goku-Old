@@ -392,9 +392,9 @@ class EnemyStats:
 	var experience: int 
 	var endurance: int
 
-	func _init(health: int, max_health: int, attack: int, knockback: int, time_knockback: float, experience: int, endurance: int):
+	func _init(health: int, attack: int, knockback: int, time_knockback: float, experience: int, endurance: int):
 		self.health = health
-		self.max_health = max_health
+		self.max_health = health
 		self.attack = attack
 		self.knockback = knockback
 		self.time_knockback = time_knockback

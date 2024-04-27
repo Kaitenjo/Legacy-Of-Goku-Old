@@ -1,7 +1,7 @@
 extends BaseEnemy
 
 func set_stats() -> void:
-	stats = BaseEnemy.EnemyStats.new(30, 30, 3, 20, 0.65, 20, 10)
+	stats = BaseEnemy.EnemyStats.new(30, 3, 20, 0.65, 20, 10)
 
 func get_collisions() -> Dictionary:
 	return {

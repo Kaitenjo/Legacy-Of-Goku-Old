@@ -4,7 +4,7 @@ class_name Eagle
 var has_hit: bool = false
 
 func set_stats() -> void:
-	stats = BaseEnemy.EnemyStats.new(30, 30, 5, 30, 0.65, 30, 10)
+	stats = BaseEnemy.EnemyStats.new(30, 5, 30, 0.65, 30, 10)
 
 func get_collisions() -> Dictionary:
 	return {

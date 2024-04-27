@@ -1,0 +1,56 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://Textures/Npc/Popo/Movement/Idle/RightEyesClosed.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Idle/DownEyesClosed.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Idle/Down.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Idle/Right.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Idle/Up.png" type="Texture" id=5]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Down/3.png" type="Texture" id=6]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Down/4.png" type="Texture" id=7]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Up/3.png" type="Texture" id=8]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Up/2.png" type="Texture" id=9]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Up/1.png" type="Texture" id=10]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Down/2.png" type="Texture" id=11]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Right/2.png" type="Texture" id=12]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Right/4.png" type="Texture" id=13]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Down/1.png" type="Texture" id=14]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Up/4.png" type="Texture" id=15]
+[ext_resource path="res://Textures/Npc/Popo/Movement/Walk/Right/1.png" type="Texture" id=16]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 3 ), ExtResource( 2 ) ],
+"loop": true,
+"name": "Stand Down",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 1 ) ],
+"loop": true,
+"name": "Stand Right",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 5 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 14 ), ExtResource( 11 ), ExtResource( 6 ), ExtResource( 7 ) ],
+"loop": true,
+"name": "Walk Down",
+"speed": 7.5
+}, {
+"frames": [ ExtResource( 16 ), ExtResource( 12 ), ExtResource( 4 ), ExtResource( 13 ) ],
+"loop": true,
+"name": "Walk Right",
+"speed": 7.5
+}, {
+"frames": [ ExtResource( 10 ), ExtResource( 9 ), ExtResource( 8 ), ExtResource( 15 ) ],
+"loop": true,
+"name": "Walk Up",
+"speed": 7.5
+} ]
+
+[node name="Sprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Stand Down"
+offset = Vector2( 0, 5.5 )

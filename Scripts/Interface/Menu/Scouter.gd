@@ -1,4 +1,3 @@
-
 extends Control
 
 onready var actual_interface: BaseComputerMenu = $Detector
@@ -14,7 +13,7 @@ func init() -> void:
 	load_interface()
 
 func _input(event):
-	if Input.is_action_just_pressed("back"):
+	if Input.is_action_just_pressed("open_scouter"):
 		disable()
 		AudioManager.play_interface_sound("OpenScouter")
 		Events.emit_signal("fade")

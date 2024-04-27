@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Textures/Npc/Kami/Down.png" type="Texture" id=1]
+[ext_resource path="res://Textures/Npc/Kami/DownEyesClosed.png" type="Texture" id=2]
+[ext_resource path="res://Textures/Npc/Kami/Up.png" type="Texture" id=3]
+[ext_resource path="res://Textures/Npc/Kami/Right.png" type="Texture" id=4]
+[ext_resource path="res://Textures/Npc/Kami/RightEyesClosed.png" type="Texture" id=5]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 1 ), ExtResource( 1 ), ExtResource( 1 ), ExtResource( 1 ), ExtResource( 1 ), ExtResource( 1 ), ExtResource( 1 ), ExtResource( 2 ) ],
+"loop": true,
+"name": "Stand Down",
+"speed": 4.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 4 ), ExtResource( 5 ) ],
+"loop": true,
+"name": "Stand Right",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 3 ) ],
+"loop": false,
+"name": "Stand Up",
+"speed": 1.0
+} ]
+
+[node name="Sprite" type="AnimatedSprite"]
+frames = SubResource( 1 )
+animation = "Stand Down"
+offset = Vector2( 0, 3 )
