@@ -21,10 +21,10 @@ func roshi_porn_magazine_mission():
 			["I'm still missing", "placeholder"]), {}, true, funcref(self, "post_porn_magazine_mission"))
 		
 	load_npcs([
-		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}, [], "Ally", true, mission),
-		NpcData.new("Krilin/Classic", Vector2(-90, 71.5), {"Default": [["Ehy Goku, you look much stronger than the last time i saw you!"]]}, [], "Ally", true),
-		NpcData.new("Bulma/Classic", Vector2(85, 62), {"Default": [["Is Gohan going to be a great martial artist like you?"]]}, [], "Ally", true),
-		NpcData.new("Gohan/Kid", Vector2(-15, 130), {"Default": [["..."]]}, [], "Ally", true)
+		NpcData.new("MasterRoshi/RaditzSaga", Vector2(-50, 20.5), {"Default": []}).random_walk().mission(mission),
+		NpcData.new("Krilin/Classic", Vector2(-90, 71.5), {"Default": [["Ehy Goku, you look much stronger than the last time i saw you!"]]}).random_walk(),
+		NpcData.new("Bulma/Classic", Vector2(85, 62), {"Default": [["Is Gohan going to be a great martial artist like you?"]]}).random_walk(),
+		NpcData.new("Gohan/Kid", Vector2(-15, 130), {"Default": [["..."]]}).random_walk()
 	])
 	
 	load_items([
@@ -314,13 +314,13 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 func gohan_kidnapped():
 	yield(Utility.pause(0), "completed")
 	load_npcs([
-		NpcData.new("MasterRoshi/RaditzSaga", Vector2(75, 100),  {"Goku" :[["What happened is terrible, you have to rescue the little Gohan or Chichi is going to cut off your balls"]], "Piccolo": [["I could be old, but if you'll betray Goku you won't be forgotten"]]}, [], "Ally", true),
-		NpcData.new("Krilin/Classic", Vector2(75, 135), {"Goku" :[["I'm sorry Goku, i couldn't do anything against him. He's too strong."]], "Piccolo": [["Dont try anything, you monster"]]}, [], "Ally", true),
-		NpcData.new("Bulma/Classic", Vector2(105, 100), {"Goku" :[["I'm so worried for your little son... I can't even imagine how much he is scared"]], "Piccolo": [["STAY AWAY FROM ME"]]}, [], "Ally", true)
+		NpcData.new("MasterRoshi/RaditzSaga", Vector2(75, 100),  {"Goku" :[["What happened is terrible, you have to rescue the little Gohan or Chichi is going to cut off your balls"]], "Piccolo": [["I could be old, but if you'll betray Goku you won't be forgotten"]]}).random_walk(),
+		NpcData.new("Krilin/Classic", Vector2(75, 135), {"Goku" :[["I'm sorry Goku, i couldn't do anything against him. He's too strong."]], "Piccolo": [["Dont try anything, you monster"]]}).random_walk(),
+		NpcData.new("Bulma/Classic", Vector2(105, 100), {"Goku" :[["I'm so worried for your little son... I can't even imagine how much he is scared"]], "Piccolo": [["STAY AWAY FROM ME"]]}).random_walk()
 	])
 
 func load_default_entities() -> void:
-	load_npcs([NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}, [BaseEntity.PathMovement.new(Direction.Directions.DOWN)], "Ally", 0, false, false, false)])
+	load_npcs([NpcData.new("Turtle/Classic", Vector2(-70, 180), {"Default" :[["Look at the sea... isn't wonderful?", "I spent one fucking week to replicate the same water effect from log2"]]}).path([BaseEntity.PathMovement.new(Direction.Directions.DOWN)]).no_animate_scouter()])
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")
@@ -331,4 +331,4 @@ func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	if door: 
 		AudioManager.play_environment_sound("OpenDoor")
 		$YSort/Door.queue_free()
-	Events.emit_signal("change_map", "First Floor", Vector2(72, 293) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP, null)
+	change_map("First Floor", Vector2(72, 293) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP)

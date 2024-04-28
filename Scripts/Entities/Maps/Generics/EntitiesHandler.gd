@@ -190,3 +190,8 @@ func check_collision_final_flash(ability_position: Vector2, hit_box_size: Vector
 
 func show_damage_label(position: Vector2, damage: int):
 	add_child(damage_label_scene.instance().init(position, damage))
+
+func get_platform(id: int) -> Platform:
+	for node in $Platforms.get_children():
+		if node.id == id: return node
+	return null

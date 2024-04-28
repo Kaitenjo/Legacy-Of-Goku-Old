@@ -74,7 +74,7 @@ func gohan_return_home() -> void:
 func chichi_walking() -> void:
 	yield(Utility.pause(0), "completed")
 	load_npcs([
-		NpcData.new("Chichi/Classic", Vector2(-70, -20), {"Default" :[["Master Roshi and your friends are waiting on the island, aren't they? You two should go now"]]}, [
+		NpcData.new("Chichi/Classic", Vector2(-70, -20), {"Default" :[["Master Roshi and your friends are waiting on the island, aren't they? You two should go now"]]}).path([
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(-70, 35)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(-25, 42)),
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(35, 42)), 
@@ -88,10 +88,10 @@ func chichi_walking() -> void:
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")
-	Events.emit_signal("change_map", "East District 439", Vector2(142.5, 48) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN, null)
+	change_map("East District 439", Vector2(142.5, 48) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN)
 
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Gohan's Room", Vector2(-45, 89) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP, null)
+	change_map("Gohan's Room", Vector2(-45, 89) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP)
 
 func _on_Area2D_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")

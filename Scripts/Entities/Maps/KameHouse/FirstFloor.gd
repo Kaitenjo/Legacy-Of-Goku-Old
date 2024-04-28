@@ -119,7 +119,7 @@ func goku_arrival() -> void:
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
 	AudioManager.play_environment_sound("OpenDoor")
-	Events.emit_signal("change_map", "Kame House", Vector2(42, -12) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN, null)
+	change_map("Kame House", Vector2(42, -12) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN)
 
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Second Floor", Vector2(39, -42) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP, Direction.Directions.DOWN)
+	change_map("Second Floor", Vector2(39, -42) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP, Direction.Directions.DOWN)

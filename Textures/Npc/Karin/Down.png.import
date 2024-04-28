@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/5.png-e235d44cf97991d602a40ee935880492.stex"
+path="res://.import/Down.png-3f4c096119b6a70c2c081971c0dbde9e.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Characters/Goku/Classic/Fly/5.png"
-dest_files=[ "res://.import/5.png-e235d44cf97991d602a40ee935880492.stex" ]
+source_file="res://Textures/Npc/Karin/Down.png"
+dest_files=[ "res://.import/Down.png-3f4c096119b6a70c2c081971c0dbde9e.stex" ]
 
 [params]
 

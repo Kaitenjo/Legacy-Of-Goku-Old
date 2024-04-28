@@ -117,7 +117,7 @@ func gohan_lost_cutscene() -> void:
 func start_game() -> void:
 	yield(Utility.pause(0), "completed")
 	load_npcs([
-		NpcData.new("Chichi/Classic", Vector2(225, 75), {"Default" :[["Please, find our Gohan, i'm so worried. He was playing in the southeast area of the wood."]]}, [
+		NpcData.new("Chichi/Classic", Vector2(225, 75), {"Default" :[["Please, find our Gohan, i'm so worried. He was playing in the southeast area of the wood."]]}).path([
 			BaseEnemy.PathMovement.new(Direction.Directions.LEFT, Vector2(155, 75)), 
 			BaseEnemy.PathMovement.new(Direction.Directions.DOWN, Vector2(125, 120)),
 			BaseEnemy.PathMovement.new(Direction.Directions.RIGHT, Vector2(200, 120)), 
@@ -139,16 +139,16 @@ func _on_AreaPorta3_body_entered(_body: KinematicBody2D) -> void:
 	$YSort/Door3.queue_free()
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Living Room", Vector2(0, 178) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP, null)
+	change_map("Living Room", Vector2(0, 178) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP)
 	
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Kitchen", Vector2(-10.162, 100.5) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP, null)
+	change_map("Kitchen", Vector2(-10.162, 100.5) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.UP)
 
 func _on_Gate3_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Eastern Forest 1", Vector2(-42.736, 15.006) + Vector2(0, body.position.y - $Gate3.position.y), Direction.Directions.RIGHT, null)
+	change_map("Eastern Forest 1", Vector2(-42.736, 15.006) + Vector2(0, body.position.y - $Gate3.position.y), Direction.Directions.RIGHT)
 
 func _on_Gate4_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Cave", Vector2(-21.88, 92.439) + Vector2(body.position.x - $Gate4.position.x, 0), Direction.Directions.UP, null)
+	change_map("Cave", Vector2(-21.88, 92.439) + Vector2(body.position.x - $Gate4.position.x, 0), Direction.Directions.UP)
 
 func _on_Gate5_body_entered(body):
-	Events.emit_signal("change_map", "Grandpa Gohan's House", Vector2(body.position.x - $Gate5.position.x, 60.25), Direction.Directions.UP, null)
+	change_map("Grandpa Gohan's House", Vector2(body.position.x - $Gate5.position.x, 60.25), Direction.Directions.UP)

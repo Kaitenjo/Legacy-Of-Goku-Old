@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/6.png-934cf31c0f74eedd5caabcff6b07c1d9.stex"
+path="res://.import/Karin.png-e4b989a5d0afd6427c71623241a6f25e.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Characters/Goku/Classic/Fly/6.png"
-dest_files=[ "res://.import/6.png-934cf31c0f74eedd5caabcff6b07c1d9.stex" ]
+source_file="res://Textures/SpecificAreas/Kami's Lookout/Karin.png"
+dest_files=[ "res://.import/Karin.png-e4b989a5d0afd6427c71623241a6f25e.stex" ]
 
 [params]
 

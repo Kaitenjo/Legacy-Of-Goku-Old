@@ -74,6 +74,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Scripts/Interface/ChangeCharacter/ChangeCharacterButton.gd"
 }, {
+"base": "PlayerBaseState",
+"class": "ChangeMapState",
+"language": "GDScript",
+"path": "res://Scripts/Entities/Player/States/ActualStates/ChangeMap.gd"
+}, {
 "base": "Node2D",
 "class": "CharacterCutscene",
 "language": "GDScript",
@@ -219,6 +224,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Scripts/Entities/Npc/States/BaseStates/BasePathState.gd"
 }, {
+"base": "Node2D",
+"class": "Platform",
+"language": "GDScript",
+"path": "res://Scripts/Entities/Platform.gd"
+}, {
 "base": "BaseEntity",
 "class": "Player",
 "language": "GDScript",
@@ -268,6 +278,7 @@ _global_script_class_icons={
 "BaseState": "",
 "BossfightEvent": "",
 "ChangeCharacterButton": "",
+"ChangeMapState": "",
 "CharacterCutscene": "",
 "CharacterStates": "",
 "CombactState": "",
@@ -297,6 +308,7 @@ _global_script_class_icons={
 "NpcBaseState": "",
 "NpcData": "",
 "NpcPathState": "",
+"Platform": "",
 "Player": "",
 "PlayerBaseState": "",
 "Rock": "",

@@ -70,7 +70,7 @@ func load_default_entities() -> void:
 	])
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "East District 439", Vector2(89.719, 962.703) + Vector2(0, body.position.y - $Gate1.position.y), Direction.Directions.LEFT, null)
+	change_map("East District 439", Vector2(89.719, 962.703) + Vector2(0, body.position.y - $Gate1.position.y), Direction.Directions.LEFT)
 
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Eastern Forest 2", Vector2(0, -12) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.DOWN, null)
+	change_map("Eastern Forest 2", Vector2(0, -12) + Vector2(body.position.x - $Gate2.position.x, 0), Direction.Directions.DOWN)

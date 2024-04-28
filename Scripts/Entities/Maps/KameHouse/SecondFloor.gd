@@ -14,4 +14,4 @@ func porn_magazine() -> void:
 	load_items([Item.ItemData.new("MasterRoshi/RaditzSaga:Porn Magazine #2", "keys", "Porn Magazine #2", Vector2(-50, 70))])
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "First Floor", Vector2(75, 78) + Vector2(body.position.x - $Gate1.position.x, 0), 2,  3)
+	change_map("First Floor", Vector2(75, 78) + Vector2(body.position.x - $Gate1.position.x, 0), 2,  3)

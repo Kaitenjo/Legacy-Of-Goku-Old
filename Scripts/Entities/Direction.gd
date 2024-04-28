@@ -13,6 +13,9 @@ static func is_horizontal(direction: int) -> bool:
 static func is_vertical(direction: int) -> bool:
 	return direction in [Directions.UP, Directions.DOWN] 
 
+static func is_right(direction: int) -> bool:
+	return direction in [Directions.RIGHT, Directions.CN1, Directions.CN3]
+	
 static func get_ability_position(positions: Dictionary, character_direction: int, attack_direction: int) -> Vector2:
 	return positions.get(character_direction) if character_direction == attack_direction else positions.get(attack_direction).get(get_axis(character_direction))
 
@@ -64,6 +67,10 @@ static func get_direction_animation(direction: int, exists_left_animation: bool 
 		Directions.RIGHT: "Right",
 		Directions.UP: "Up",
 		Directions.DOWN: "Down",
+		Directions.CN1: "Cn1" if exists_left_animation else "Cn2",
+		Directions.CN2: "Cn2",
+		Directions.CN3: "Cn3" if exists_left_animation else "Cn4",
+		Directions.CN4: "Cn4",
 	}
 	return vectors[direction]
 

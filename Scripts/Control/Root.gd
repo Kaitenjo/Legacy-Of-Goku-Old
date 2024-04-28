@@ -16,6 +16,7 @@ func _ready() -> void:
 	Events.connect("update_state_item", self, "update_state_item")
 	Events.connect("update_state_mission", self, "update_state_mission")
 	Events.connect("enter_world_map", self, "enter_world_map")
+	Events.connect("platform_change_map", self, "platform_change_map")
 	Events.connect("change_map", self, "leave_map_walking")
 	Events.connect("update_maps", self, "update_maps")
 	Events.connect("update_npc_events", self, "update_npc_events")
@@ -62,9 +63,10 @@ func set_area(new_area: String) -> void:
 		area = new_area
 		area_data = FileManager.load_area_file(new_area)
 		
-func set_map(map_name: String, walking: bool = false) -> void:
+func set_map(map_name: String, payload: Dictionary = {}) -> void:
 	if actual_map: actual_map.queue_free()
 	actual_map = load(Paths.MAPS_FOLDER + Paths.KEY_TO_SCENE[area]["Folder"] + Paths.KEY_TO_SCENE[area][map_name] + ".tscn").instance()
+	actual_map.payload = payload
 	set_camera_bounds()
 	entities_handler = actual_map.get_node("YSort")
 	add_child(actual_map)
@@ -82,15 +84,14 @@ func show_zone() -> void:
 		zone = new_zone
 		$Gui.open_interface("NameZone", zone)
 		
-func leave_map_walking(new_map: String, position: Vector2, direction: int, new_direction = null) -> void:
+func leave_map_walking(new_map: String, position: Vector2, direction: int, new_direction = null, payload: Dictionary = {}) -> void:
 	$Gui.level_up_in_queue = true
 	$Gui.disable_menu()
 	entities_handler.disable_entities()
-	player.enable_change_map(direction)
+	player.start_change_map(direction)
 	yield($Gui.fade_transition(), "completed")
-	player.enable_change_map(Direction.Directions.NONE)
 	entities_handler.remove_child(player)
-	set_map(new_map)
+	set_map(new_map, payload)
 	
 	var last_map: GameData.Map = area_data.get(actual_map.map_name)
 
@@ -104,7 +105,7 @@ func leave_map_walking(new_map: String, position: Vector2, direction: int, new_d
 func enter_map_walking(position: Vector2, direction: int) -> void:
 	player.position = position
 	entities_handler.add_child(player)
-	player.enable_change_map(direction)
+	player.start_change_map(direction)
 	yield($Gui.show_transition(), "completed")
 	player.end_change_map()
 		
@@ -190,6 +191,51 @@ func end_cutscene(info: CutsceneEvent.CutsceneEndInfo) -> void:
 	player.enable_smoothing()
 	var map_data = area_data[actual_map.map_name]
 	actual_map.load_map(map_data)
+	
+func platform_change_map(new_map: String, target: int, movements: Array, new_position: Vector2):
+	$Gui.level_up_in_queue = true
+	$Gui.disable_menu()
+	entities_handler.disable_entities()
+	
+	for movement in movements:
+		player.start_fly_change_map(movement.direction)
+		yield(Utility.pause(movement.time), "completed")
+		
+	yield($Gui.fade_transition(), "completed")
+	entities_handler.remove_child(player)
+	set_map(new_map)
+	
+	var last_map: GameData.Map = area_data.get(actual_map.map_name)
+
+	if not actual_map.is_cutscene_event(last_map.is_event_occurring, last_map.actual_event):
+		actual_map.load_map(last_map)
+		enter_map_flying(target, new_position)
+	else: 
+		yield(cutscene_handler(actual_map.get_event(last_map.actual_event)), "completed")
+		$Gui.level_up_in_queue = false
+
+func enter_map_flying(target: int, position: Vector2) -> void:
+	player.position = position
+	entities_handler.add_child(player)
+	var platform_target: Platform = entities_handler.get_platform(target)
+	
+	$Gui.show_transition()
+	
+	for movement in platform_target.get_opposite_movements():
+		player.start_fly_change_map(movement.direction)
+		yield(Utility.pause(movement.time), "completed")
+	
+	player.end_fly_change_map()
+	player.direction = Direction.get_opposite_direction(platform_target.direction)
+		
+	yield(Utility.pause(0.1), "completed")
+	entities_handler.enable_player()
+
+	yield(Utility.pause(0.15), "completed")
+	
+	$Gui.enable_menu()
+	$Gui.level_up_in_queue = false
+	Events.emit_signal("start_level_up")
 	
 func enter_world_map() -> void:
 	$Gui.level_up_in_queue = true

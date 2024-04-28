@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=2]
+[gd_scene load_steps=47 format=2]
 
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/GokuHouse.png" type="Texture" id=1]
 [ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=2]
@@ -31,9 +31,10 @@
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/CaveEntrance.png" type="Texture" id=29]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/GokuHouseShadow.png" type="Texture" id=30]
 [ext_resource path="res://Scenes/Entities/Animals/Butterfly.tscn" type="PackedScene" id=31]
-[ext_resource path="res://Scenes/Entities/WorldMapAccess.tscn" type="PackedScene" id=32]
+[ext_resource path="res://Scenes/Entities/MapAccessPoint.tscn" type="PackedScene" id=32]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/Grass2.png" type="Texture" id=33]
 [ext_resource path="res://Textures/SpecificAreas/EastDistrict439/SonGohanRoof.png" type="Texture" id=34]
+[ext_resource path="res://Textures/SpecificAreas/EastDistrict439/MapAccessPointShadow.png" type="Texture" id=35]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -112,7 +113,6 @@ __meta__ = {
 position = Vector2( 146, -57 )
 z_index = 1
 frames = SubResource( 1 )
-frame = 2
 playing = true
 
 [node name="HouseGokuSide" type="Sprite" parent="Sprites"]
@@ -269,7 +269,7 @@ texture = ExtResource( 29 )
 polygon = PoolVector2Array( -116.263, 161.133, -41.75, 161.341, -41.75, 148.341, -7.75, 148.341, -7.75, 161.341, 99.0277, 159.795, 139.658, 122.408, 154.25, 115.674, 166.036, 106.694, 190.169, 108.378, 227.771, 89.2958, 231.7, 19.1419, -111.212, 92.1019 )
 
 [node name="MapAccess" parent="YSort" instance=ExtResource( 32 )]
-position = Vector2( -76.4998, 757.891 )
+position = Vector2( -76.5, 758 )
 
 [node name="Roccia9" parent="YSort" instance=ExtResource( 13 )]
 position = Vector2( -109.151, 827.442 )
@@ -461,6 +461,11 @@ shape = SubResource( 12 )
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="MapAccessPointShadow" type="Sprite" parent="."]
+position = Vector2( -70, 766 )
+z_index = -1
+texture = ExtResource( 35 )
 
 [connection signal="body_entered" from="YSort/Door1/AreaPorta1" to="." method="_on_AreaPorta1_body_entered"]
 [connection signal="body_entered" from="YSort/Door2/AreaPorta2" to="." method="_on_AreaPorta2_body_entered"]

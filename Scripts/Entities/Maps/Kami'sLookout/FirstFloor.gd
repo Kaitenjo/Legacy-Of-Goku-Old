@@ -11,19 +11,19 @@ func _on_Door_body_entered(body: KinematicBody2D) -> void:
 	$Door.queue_free()
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Kami's Lookout", Vector2(-2.5, -292) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN, null)
+	change_map("Kami's Lookout", Vector2(-2.5, -292) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.DOWN)
 	
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Kami's Lookout", Vector2(-130, -460) + Vector2(0, body.position.y - $Gate2.position.y), Direction.Directions.LEFT, null)
+	change_map("Kami's Lookout", Vector2(-130, -460) + Vector2(0, body.position.y - $Gate2.position.y), Direction.Directions.LEFT)
 
 func _on_Gate3_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Kami's Lookout", Vector2(115, -460) + Vector2(0, body.position.y - $Gate3.position.y), Direction.Directions.RIGHT, null)
+	change_map("Kami's Lookout", Vector2(115, -460) + Vector2(0, body.position.y - $Gate3.position.y), Direction.Directions.RIGHT)
 
 func _on_Gate4_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Throne Room", Vector2(0, 88) + Vector2(body.position.x - $Gate4.position.x, 0), Direction.Directions.UP, null)
+	change_map("Throne Room", Vector2(0, 88) + Vector2(body.position.x - $Gate4.position.x, 0), Direction.Directions.UP)
 
 func _on_Gate5_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Second Floor", Vector2(725, 298) + Vector2(body.position.x - $Gate5.position.x, 0), 2,  3)
+	change_map("Second Floor", Vector2(725, 298) + Vector2(body.position.x - $Gate5.position.x, 0), 2,  3)
 
 func _on_Gate6_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Roof", Vector2(-40, -592) + Vector2(body.position.x - $Gate6.position.x, 0), Direction.Directions.UP, null)
+	change_map("Kami's Lookout", Vector2(-40, -592) + Vector2(body.position.x - $Gate6.position.x, 0), Direction.Directions.UP, null, { "Roof": true })

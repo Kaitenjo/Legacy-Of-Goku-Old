@@ -4,7 +4,7 @@ const positions: Dictionary = {
 	"East District 439": Vector2(975, 430),
 	"Master Roshi's Island": Vector2(1023, 495),
 	"Northern Wilderness": Vector2(1005, 255),
-	"Kami's Lookout": Vector2(315, 365),
+	"Kami's Lookout": Vector2(280, 345),
 	"West City": Vector2(504, 360)
 }
 

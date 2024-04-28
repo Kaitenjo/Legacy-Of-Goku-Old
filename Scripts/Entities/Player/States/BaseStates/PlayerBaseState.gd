@@ -11,6 +11,7 @@ enum State {
 	Idle,
 	Walk,
 	ChangeMap,
+	FlyChangeMap,
 	Run,
 	BaseAttack,
 	FastAttack,

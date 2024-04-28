@@ -96,7 +96,7 @@ func load_default_entities() -> void:
 	])
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Eastern Forest 1", Vector2(1248, 493) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP, null)
+	change_map("Eastern Forest 1", Vector2(1248, 493) + Vector2(body.position.x - $Gate1.position.x, 0), Direction.Directions.UP)
 
 func _on_Gate2_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Eastern Forest 3", Vector2(85, 128) + Vector2(0, body.position.y - $Gate2.position.y), Direction.Directions.LEFT, null)
+	change_map("Eastern Forest 3", Vector2(85, 128) + Vector2(0, body.position.y - $Gate2.position.y), Direction.Directions.LEFT)

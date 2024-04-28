@@ -126,4 +126,4 @@ func gohan_saved() -> void:
 	})
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Eastern Forest 2", Vector2(-360, 1270) + Vector2(0, body.position.y - $Gate1.position.y), Direction.Directions.RIGHT, null)
+	change_map("Eastern Forest 2", Vector2(-360, 1270) + Vector2(0, body.position.y - $Gate1.position.y), Direction.Directions.RIGHT)

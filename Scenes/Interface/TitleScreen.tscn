@@ -17,9 +17,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -680.0
-margin_top = -384.0
+margin_top = -383.0
 margin_right = 680.0
-margin_bottom = 384.0
+margin_bottom = 385.0
 rect_pivot_offset = Vector2( 680, 384 )
 script = ExtResource( 4 )
 
@@ -89,6 +89,7 @@ text = "close"
 [node name="TextureRect" type="TextureRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_top = -1.0
 margin_bottom = 3.0
 texture = ExtResource( 1 )
 expand = true
@@ -158,6 +159,7 @@ text = "exit"
 [node name="VideoPlayer" type="VideoPlayer" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_top = -1.0
 margin_bottom = 4.0
 stream = ExtResource( 8 )
 

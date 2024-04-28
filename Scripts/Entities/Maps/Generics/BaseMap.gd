@@ -7,6 +7,7 @@ var music_path: String = ""
 var zone: String = ""
 var events: Array = []
 var entities_handler: EntitiesHandler
+var payload: Dictionary = {}
 
 signal end_action(val)
 
@@ -62,7 +63,10 @@ func load_items(items: Array) -> void:
 	var item_scene = load(Paths.ITEM)
 	for item_data in items:
 		entities_handler.add_item(item_scene.instance().init(item_data.id, item_data.category, item_data.item_name, item_data.position))
-	
+
+func change_map(map: String, position: Vector2, direction: int, new_direction = null, payload: Dictionary = {}) -> void:
+	Events.emit_signal("change_map", map, position, direction, new_direction, payload)
+
 func generate_entity_bounds(entity: KinematicBody2D, size_area: int):
 	var area: Area2D = Area2D.new()
 	var collision: CollisionShape2D = CollisionShape2D.new()
@@ -84,3 +88,13 @@ func open_dialogue(new_data, wait_time):
 func close_dialogue_box():
 	emit_signal("end_action")
 
+class FlyMovement:
+	var direction: int
+	var animation: String
+	var time: float
+	
+	func _init(direction: int, animation: String, time: float):
+		self.direction = direction
+		self.animation = animation
+		self.time = time
+	

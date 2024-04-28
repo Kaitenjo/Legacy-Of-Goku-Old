@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/3.png-f15d53b81f10c0be5feb2fd4d83c22af.stex"
+path="res://.import/KarinRailing.png-74d49ef4de96b86d0300fb43207bd6ba.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Characters/Goku/Classic/Fly/3.png"
-dest_files=[ "res://.import/3.png-f15d53b81f10c0be5feb2fd4d83c22af.stex" ]
+source_file="res://Textures/SpecificAreas/Kami's Lookout/KarinRailing.png"
+dest_files=[ "res://.import/KarinRailing.png-74d49ef4de96b86d0300fb43207bd6ba.stex" ]
 
 [params]
 

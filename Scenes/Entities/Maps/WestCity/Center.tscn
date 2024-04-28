@@ -2,7 +2,7 @@
 
 [ext_resource path="res://Scripts/Entities/Maps/WestCity/West City.gd" type="Script" id=1]
 [ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Scenes/Entities/WorldMapAccess.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/Entities/MapAccessPoint.tscn" type="PackedScene" id=3]
 [ext_resource path="res://New Tileset.tres" type="TileSet" id=4]
 [ext_resource path="res://Textures/NewTileSet/Bench 1.png" type="Texture" id=5]
 [ext_resource path="res://Scenes/Entities/CheckPoint.tscn" type="PackedScene" id=6]

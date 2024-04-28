@@ -7,5 +7,5 @@ func _init() -> void:
 	
 
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:
-	Events.emit_signal("change_map", "Cave", Vector2(99.116, -63.707), Direction.Directions.DOWN, null)
+	change_map("Cave", Vector2(99.116, -63.707), Direction.Directions.DOWN)
 

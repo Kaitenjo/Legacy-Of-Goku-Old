@@ -59,7 +59,7 @@ const KEY_TO_SCENE: Dictionary = {
 	"Space": { 
 		"Folder": "Space/",
 		"Space": "RaditzTravel"
-		},
+	},
 	"East District 439": {
 		"Folder": "EastDistrict439/",
 		"East District 439": "EastDistrict439",
@@ -73,19 +73,19 @@ const KEY_TO_SCENE: Dictionary = {
 		"Eastern Forest 1": "EasternForest1",
 		"Eastern Forest 2": "EasternForest2",
 		"Eastern Forest 3": "EasternForest3"
-		},
+	},
 	"Master Roshi's Island": {
 		"Folder": "KameHouse/",
 		"Kame House": "KameHouse",
 		"First Floor": "FirstFloor",
 		"Second Floor": "SecondFloor"
-		},
+	},
 	"Northern Wilderness": {
 		"Folder": "NorthernWilderness/",
 		"Raditz's Landing Site": "RaditzArena",
 		"Mountains": "Mountains",
 		"Northern Wilderness 1": "NorthernWilderness 1"
-		},
+	},
 	"West City": {
 		"Folder": "WestCity/",
 		"Center": "Center"
@@ -97,9 +97,9 @@ const KEY_TO_SCENE: Dictionary = {
 		"Second Floor": "SecondFloor",
 		"Throne Room": "ThroneRoom",
 		"Holy Water Room": "HolyWaterRoom",
-		"Roof": "Roof",
+		"Karin's Tower": "Karin'sTower",
 		"Bedroom": "Bedroom"
-		},
+	},
 	"Other World": {
 		"Folder": "OtherWorld/",
 		"North Kai's Planet": "NorthKai'sPlanet",

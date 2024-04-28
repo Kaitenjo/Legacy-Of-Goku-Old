@@ -205,7 +205,7 @@ static func get_areas() ->  Dictionary:
 				"Items": {},
 				"Npcs": {}
 			},
-			"Roof" : {
+			"Karin's Tower" : {
 				"Event Occurring": false,
 				"Actual Event": 0,
 				"Items": {},

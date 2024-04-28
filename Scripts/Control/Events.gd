@@ -43,6 +43,7 @@ signal enter_world_map
 signal get_entities_in_scouter_range
 signal send_entities_in_scouter_range(enemies)
 signal show_entities_sprite
+signal platform_change_map(map, target, movements, position_spawn)
 
 signal ask_boss_health
 signal response_boss_health(val)
@@ -59,7 +60,7 @@ signal text_speed_value_changed(val)
 signal zoom_camera_value_changed(val)
 signal update_zoom_camera
 
-signal change_map(map, position, direction, new_direction)
+signal change_map(map, position, direction, new_direction, payload)
 signal remove_player
 signal update_maps(new_data)
 signal update_npc_events(new_data, add)

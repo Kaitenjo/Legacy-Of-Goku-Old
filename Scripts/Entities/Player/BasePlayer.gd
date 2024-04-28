@@ -82,19 +82,34 @@ func enable():
 	set_physics_process(true)
 	regeneration_timer.paused = false
 
-func enable_change_map(direction: int) -> void:
+func start_change_map(direction: int) -> void:
+	start_generic_change_map(direction)
+
+func start_fly_change_map(direction: int) -> void:
+	start_generic_change_map(direction, true)
+
+func start_generic_change_map(direction: int, fly: bool = false) -> void:
+	var state: int = PlayerBaseState.State.FlyChangeMap if fly else PlayerBaseState.State.ChangeMap
 	set_collision_layer_bit(0, false)
 	set_collision_mask_bit(1, false)
-	machine_state.states[PlayerBaseState.State.ChangeMap].set_direction(direction)
-	machine_state.change_state(PlayerBaseState.State.ChangeMap)
+	machine_state.states[state].setup(direction)
+	machine_state.change_state(state)
 	set_physics_process(true)
-
+	
 func end_change_map() -> void:
-	machine_state.states[PlayerBaseState.State.ChangeMap].completed()
+	end_generic_change_map()
+
+func end_fly_change_map() -> void:
+	end_generic_change_map(true)
+
+func end_generic_change_map(fly: bool = false) -> void:
+	var state: int = PlayerBaseState.State.FlyChangeMap if fly else PlayerBaseState.State.ChangeMap
+	machine_state.states[state].completed()
 	set_physics_process(false)
 	set_collision_layer_bit(0, true)
 	set_collision_mask_bit(1, true)
-
+	machine_state.change_state(PlayerBaseState.State.Idle)
+	
 #Specific method for state base attack
 func play_attack_animation(animation: String, backward: bool = false) -> void:
 	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
