@@ -1,8 +1,8 @@
 extends BaseMap
 
 func _init() -> void:
-	zone = "Karin's Tower"
-	map_name = "Karin's Tower"
+	zone = "Korin's Tower"
+	map_name = "Korin's Tower"
 	music_path = "Kamis Lookout"
 	
 func _ready() -> void:
@@ -29,4 +29,4 @@ func _process(delta: float) -> void:
 		set_process(true)
 		
 func load_default_entities() -> void:
-	load_npcs([NpcData.new("Karin/Classic", Vector2(-22, 2), {"Default" :[["Yo"]]}).path([BaseEntity.PathMovement.new(Direction.Directions.DOWN)]).no_animate_scouter()])
+	load_npcs([NpcData.new("Korin/Classic", Vector2(-22, 2), {"Default" :[["Sorry, i have no beans at the moment"]]}).path([BaseEntity.PathMovement.new(Direction.Directions.DOWN)]).no_animate_scouter()])

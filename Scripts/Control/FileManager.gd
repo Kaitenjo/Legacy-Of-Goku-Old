@@ -46,6 +46,9 @@ static func save_file_exists(path: String) -> bool:
 static func settings_file_exists() -> bool:
 	return file_exists(Paths.SETTINGS + Paths.CONFIG_EXTENTION)
 
+static func updates_file_exists() -> bool:
+	return file_exists(Paths.UPDATE + Paths.UPDATE_EXTENTION)
+	
 #---------------------LOAD REGION---------------------
 static func load_game_file() -> GameData.SaveFile:
 	var data = load_save_file(Paths.SAVE)
@@ -88,6 +91,9 @@ static func load_settings_file() -> GameData.Settings:
 	var data = load_file(Paths.SETTINGS + Paths.CONFIG_EXTENTION)
 	var audio: Dictionary = data.get("Audio")
 	return GameData.Settings.new(audio.get("Music"), audio.get("Sfx"), data.get("Text Speed"), data.get("Zoom Camera"), data.get("Ux"), data.get("Version")) 
+
+static func load_updates_file() -> Dictionary:
+	return load_file(Paths.UPDATE + Paths.UPDATE_EXTENTION)
 	
 static func load_file(path: String) -> Dictionary:
 	var file = File.new()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=2]
+[gd_scene load_steps=164 format=2]
 
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Up/3.png" type="Texture" id=1]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Stand/Down2.png" type="Texture" id=2]
@@ -38,16 +38,16 @@
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Right/3.png" type="Texture" id=36]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Up/3.png" type="Texture" id=37]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Stand/Special4.png" type="Texture" id=38]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Left/1.png" type="Texture" id=39]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/Down1.png" type="Texture" id=39]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Up/2.png" type="Texture" id=40]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Stand/Unavailable.png" type="Texture" id=41]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Left/2.png" type="Texture" id=42]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpRight3.png" type="Texture" id=42]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Makankosappo/Diagonal/Down Left2.png" type="Texture" id=43]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Death/3.png" type="Texture" id=44]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Down/Kick 2.png" type="Texture" id=45]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Death/2.png" type="Texture" id=46]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Right/Front 1.png" type="Texture" id=47]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Left/3.png" type="Texture" id=48]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/Down4.png" type="Texture" id=48]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Death/4.png" type="Texture" id=49]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Right/Kick 1.png" type="Texture" id=50]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Down/Punch 3.png" type="Texture" id=51]
@@ -57,12 +57,12 @@
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Down/1.png" type="Texture" id=55]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Down/3.png" type="Texture" id=56]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Up/1.png" type="Texture" id=57]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Right/1.png" type="Texture" id=58]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Right/3.png" type="Texture" id=59]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Right/4.png" type="Texture" id=60]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpRight2.png" type="Texture" id=58]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/2.png" type="Texture" id=59]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/4.png" type="Texture" id=60]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Down/1.png" type="Texture" id=61]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Makankosappo/Diagonal/Down Left1.png" type="Texture" id=62]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Right/2.png" type="Texture" id=63]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpDown3.png" type="Texture" id=63]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Right/Kick 2.png" type="Texture" id=64]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Down/2.png" type="Texture" id=65]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Down/3.png" type="Texture" id=66]
@@ -76,7 +76,7 @@
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Ki Blast/Right/2.png" type="Texture" id=74]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Makankosappo/Diagonal/Left Up1.png" type="Texture" id=75]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Makankosappo/Diagonal/Left Down1.png" type="Texture" id=76]
-[ext_resource path="res://Textures/Characters/Piccolo/Classic/Flying/Left/4.png" type="Texture" id=77]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpRight1.png" type="Texture" id=77]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Down/4.png" type="Texture" id=78]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/Makankosappo/Diagonal/Left Down2.png" type="Texture" id=79]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Right/Kick 3.png" type="Texture" id=80]
@@ -99,7 +99,15 @@
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Attack/BaseAttack/Right/Kick 4.png" type="Texture" id=97]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Death/6.png" type="Texture" id=98]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Right/1.png" type="Texture" id=99]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/Down2.png" type="Texture" id=100]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/3.png" type="Texture" id=101]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Right/2.png" type="Texture" id=102]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpDown4.png" type="Texture" id=103]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/Down3.png" type="Texture" id=104]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/Up1.png" type="Texture" id=105]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/DownRight1.png" type="Texture" id=106]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpDown2.png" type="Texture" id=107]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpRight4.png" type="Texture" id=108]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Down/2.png" type="Texture" id=109]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Right/2.png" type="Texture" id=115]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Up/2.png" type="Texture" id=118]
@@ -297,14 +305,24 @@ animations = [ {
 "name": "Enter Map Up",
 "speed": 10.0
 }, {
-"frames": [ ExtResource( 39 ), ExtResource( 42 ), ExtResource( 48 ), ExtResource( 77 ) ],
+"frames": [ ExtResource( 77 ), ExtResource( 58 ), ExtResource( 42 ), ExtResource( 108 ) ],
 "loop": true,
-"name": "Fly Left",
+"name": "Fly Cn2",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 58 ), ExtResource( 63 ), ExtResource( 59 ), ExtResource( 60 ) ],
+"frames": [ ExtResource( 106 ), ExtResource( 107 ), ExtResource( 63 ), ExtResource( 103 ) ],
 "loop": true,
-"name": "Fly Up Right",
+"name": "Fly Cn4",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 39 ), ExtResource( 100 ), ExtResource( 104 ), ExtResource( 48 ) ],
+"loop": true,
+"name": "Fly Down",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 105 ), ExtResource( 59 ), ExtResource( 101 ), ExtResource( 60 ) ],
+"loop": true,
+"name": "Fly Up",
 "speed": 5.0
 }, {
 "frames": [ ExtResource( 133 ), ExtResource( 134 ) ],

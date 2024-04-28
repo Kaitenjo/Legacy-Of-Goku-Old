@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Karin.png-e4b989a5d0afd6427c71623241a6f25e.stex"
+path="res://.import/Right.png-e83d78f89a772b9142ae0840fb63fb81.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/SpecificAreas/Kami's Lookout/Karin.png"
-dest_files=[ "res://.import/Karin.png-e4b989a5d0afd6427c71623241a6f25e.stex" ]
+source_file="res://Textures/Npc/Korin/Right.png"
+dest_files=[ "res://.import/Right.png-e83d78f89a772b9142ae0840fb63fb81.stex" ]
 
 [params]
 

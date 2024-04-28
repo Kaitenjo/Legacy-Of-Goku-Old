@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Up.png-fa7669353782f49b31ac759afcfd8d97.stex"
+path="res://.import/Down.png-f075557dc6b988a4ba550cda166a7b57.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Npc/Karin/Up.png"
-dest_files=[ "res://.import/Up.png-fa7669353782f49b31ac759afcfd8d97.stex" ]
+source_file="res://Textures/Npc/Korin/Down.png"
+dest_files=[ "res://.import/Down.png-f075557dc6b988a4ba550cda166a7b57.stex" ]
 
 [params]
 

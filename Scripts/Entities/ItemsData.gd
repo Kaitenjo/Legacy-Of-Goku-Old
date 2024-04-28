@@ -7,7 +7,7 @@ var items_data: GameData.Inventory = GameData.Inventory.new({},
 		"Porn Magazine #3": ItemData.new('PornMagazine3', 'PornMagazine3', 'You better keep Gohan from seeing this magazine!', 'ObtainedItem1')
 	},
 	{
-		"Senzu Bean": ConsumableItemData.new("Senzu", "Large Senzu", "A magic bean donated by Karin. It restores all your life and energy", 'ObtainedItem1', 9223372036854775807, 9223372036854775807)
+		"Senzu Bean": ConsumableItemData.new("Senzu", "Large Senzu", "A magic bean donated by Korin. It restores all your life and energy", 'ObtainedItem1', 9223372036854775807, 9223372036854775807)
 	}
 )
 

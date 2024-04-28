@@ -219,7 +219,7 @@ func base_use_energy(val: int) -> void:
 	energy_regeneration()
 	
 func ray_use_energy() -> void:
-	use_energy(1)
+	use_energy(0)
 
 func use_energy(val: int) -> void:
 	stats.energy = stats.energy - val if stats.energy - val >= 0 else 0

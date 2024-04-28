@@ -3,11 +3,11 @@
 [ext_resource path="res://Scenes/Entities/Maps/EntitiesHandler.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/Sky.png" type="Texture" id=2]
 [ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/Column.png" type="Texture" id=3]
-[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/Karin.png" type="Texture" id=4]
-[ext_resource path="res://Scripts/Entities/Maps/Kami'sLookout/Karin'sTower.gd" type="Script" id=5]
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/Korin.png" type="Texture" id=4]
+[ext_resource path="res://Scripts/Entities/Maps/Kami'sLookout/Korin'sTower.gd" type="Script" id=5]
 [ext_resource path="res://Scenes/Entities/Platform.tscn" type="PackedScene" id=6]
-[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/KarinColumn.png" type="Texture" id=7]
-[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/KarinRailing.png" type="Texture" id=8]
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/KorinColumn.png" type="Texture" id=7]
+[ext_resource path="res://Textures/SpecificAreas/Kami's Lookout/KorinRailing.png" type="Texture" id=8]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 2.907, 8.478 )
@@ -17,12 +17,12 @@ script = ExtResource( 5 )
 
 [node name="Navigation" type="Navigation2D" parent="."]
 
-[node name="Karin" type="Sprite" parent="."]
+[node name="Korin" type="Sprite" parent="."]
 position = Vector2( 7, 79 )
 z_index = -1
 texture = ExtResource( 4 )
 
-[node name="KarinRailing" type="Sprite" parent="."]
+[node name="KorinRailing" type="Sprite" parent="."]
 position = Vector2( 0.5, 58.5 )
 z_index = 1
 texture = ExtResource( 8 )
@@ -393,14 +393,14 @@ rotation = 0.00348641
 scale = Vector2( -1, -1 )
 polygon = PoolVector2Array( -92.1387, -576.991, -92.1198, -569.262, -80, -543, -63.8867, -526.48, -34.7779, -509.882, 4.20004, -501.718, 26.2069, -499.794, 25.8598, -327.092, -431.94, -329.005, -433.457, -578.418 )
 
-[node name="KarinColumn" type="StaticBody2D" parent="YSort"]
+[node name="KorinColumn" type="StaticBody2D" parent="YSort"]
 position = Vector2( -0.5, -11 )
 collision_layer = 0
 
-[node name="Sprite" type="Sprite" parent="YSort/KarinColumn"]
+[node name="Sprite" type="Sprite" parent="YSort/KorinColumn"]
 texture = ExtResource( 7 )
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/KarinColumn"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/KorinColumn"]
 polygon = PoolVector2Array( -11.5, 23, -11.5, 20, -4.5, 11, -4.5, 8, 4.5, 8, 4.5, 11, 11.5, 20, 11.5, 23, 8.5, 27, 2.5, 29, -3.5, 29, -9.5, 27 )
 
 [node name="Platforms" type="Node2D" parent="YSort"]

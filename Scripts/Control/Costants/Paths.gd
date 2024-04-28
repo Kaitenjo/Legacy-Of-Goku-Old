@@ -97,7 +97,7 @@ const KEY_TO_SCENE: Dictionary = {
 		"Second Floor": "SecondFloor",
 		"Throne Room": "ThroneRoom",
 		"Holy Water Room": "HolyWaterRoom",
-		"Karin's Tower": "Karin'sTower",
+		"Korin's Tower": "Korin'sTower",
 		"Bedroom": "Bedroom"
 	},
 	"Other World": {

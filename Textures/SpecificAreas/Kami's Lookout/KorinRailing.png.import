@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Classic.png-49f5a202905202ac82a421dae2df443a.stex"
+path="res://.import/KorinRailing.png-5e4a33580cf83e8abb71c357f3952b26.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Gui/Dialogue/Icons/Karin/Classic.png"
-dest_files=[ "res://.import/Classic.png-49f5a202905202ac82a421dae2df443a.stex" ]
+source_file="res://Textures/SpecificAreas/Kami's Lookout/KorinRailing.png"
+dest_files=[ "res://.import/KorinRailing.png-5e4a33580cf83e8abb71c357f3952b26.stex" ]
 
 [params]
 

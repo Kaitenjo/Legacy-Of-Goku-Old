@@ -48,7 +48,8 @@ func play_sound() -> void:
 	yield(Utility.pause(0), "completed")
 	AudioManager.play_combact_sound("FinalFlashFire")
 	yield(Utility.pause(0.48), "completed")
-	AudioManager.play_combact_sound("FinalFlashLoop")
+	if not completed:
+		AudioManager.play_combact_sound("FinalFlashLoop")
 	
 func _physics_process(delta: float) -> void:
 	if not completed:

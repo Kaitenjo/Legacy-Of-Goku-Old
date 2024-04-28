@@ -10,7 +10,7 @@ var NPC_DATA: Dictionary = {
 	"Raditz/Classic": ScouterStats.new(1000, 50, 60, 35),
 	"Popo/Classic": ScouterStats.new(830, 14, 40, 25),
 	"Kami/Classic": ScouterStats.new(1130, 20, 45, 16),
-	"Karin/Classic": ScouterStats.new(1130, 20, 45, 16)
+	"Korin/Classic": ScouterStats.new(3470, 25, 59, 43)
 }
 
 var DISPLAY_DATA: Dictionary = {
@@ -31,7 +31,7 @@ var DISPLAY_DATA: Dictionary = {
 	"Raditz/Classic": DisplayInfo.new(),
 	"Popo/Classic": DisplayInfo.new(),
 	"Kami/Classic": DisplayInfo.new(),
-	"Karin/Classic": DisplayInfo.new()
+	"Korin/Classic": DisplayInfo.new()
 }
 
 func get_npc_stats_data(npc_name: String) -> ScouterStats:
