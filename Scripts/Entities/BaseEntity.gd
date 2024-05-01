@@ -23,8 +23,6 @@ func get_direction() -> int:
 func play_animation(animation: String, backward: bool = false) -> void:
 	sprite.flip_h = not exists_left_animation and direction == Direction.Directions.LEFT
 	animation = animation + " " + Direction.get_direction_animation(direction, exists_left_animation)
-	if animation == 'Fly Right':
-		print('')
 	sprite.play(animation, backward)
 
 func wait(time: float) -> bool:

@@ -14,6 +14,7 @@ const UPDATE: String = "user://Updates"
 const SAVE_EXTENTION: String = ".save"
 const CONFIG_EXTENTION: String = ".cfg"
 const UPDATE_EXTENTION: String = ".txt"
+const WAV_EXTENTION: String = ".wav"
 #END REGION FILES
 
 #REGION SCENES
@@ -46,7 +47,7 @@ const CHANGE_CHARACTER: String = INTERFACE_FOLDER + "ChangeCharacterScreen.tscn"
 const DIALOGUE_BOX: String = INTERFACE_FOLDER + "CharactersDialogueBox.tscn"
 const CHECKPOINT_MENU: String = INTERFACE_FOLDER + "CheckPointOptions.tscn"
 const DAMAGE_LABEL: String = INTERFACE_FOLDER + "DamageLabel.tscn"
-const ENEMY_LIFE_BAR: String = INTERFACE_FOLDER + "EnemyLifeBar.tscn"
+const SMALL_BAR: String = INTERFACE_FOLDER + "SmallBar.tscn"
 const ENTITY_SCOUTER: String = INTERFACE_FOLDER + "Menu/EntityScouter.tscn"
 const MENU_FOLDER: String = INTERFACE_FOLDER + "Menu/"
 const MENU: String = MENU_FOLDER + "BaseMenu.tscn"
@@ -137,6 +138,6 @@ const CHARACTERS_TEXTURES: String = "res://Textures/Characters/"
 const GHOST_ICON: String = "/Attack/BaseAttack/Right/Front 3.png"
 const PUNCH_ICON: String = "/Attack/BaseAttack/Right/Back 2.png"
 const FAST_ICON: String = "/Movement/Teleport/Right/3.png"
-
+const DEFENSE_ICON: String = "/Movement/Defense/Right.png"
 const SHADER: String = "res://Resources/Shader"
 

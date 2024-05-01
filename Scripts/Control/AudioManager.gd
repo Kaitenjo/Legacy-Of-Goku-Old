@@ -20,22 +20,22 @@ func stop_music() -> void:
 	$Soundtrack.stop()
 
 func play_combact_sound(track: String) -> void:
-	play_sound(Paths.COMBACT_AUDIOS + track + ".wav")
+	play_sound(Paths.COMBACT_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func play_environment_sound(track: String) -> void:
-	play_sound(Paths.ENVIRONMENT_AUDIOS + track + ".wav")
+	play_sound(Paths.ENVIRONMENT_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func play_interface_sound(track: String) -> void:
-	play_sound(Paths.INTERFACE_AUDIOS + track + ".wav")
+	play_sound(Paths.INTERFACE_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func stop_combact_sound(track: String) -> void:
-	stop_sound(Paths.COMBACT_AUDIOS + track + ".wav")
+	stop_sound(Paths.COMBACT_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func stop_environment_sound(track: String) -> void:
-	stop_sound(Paths.ENVIRONMENT_AUDIOS + track + ".wav")
+	stop_sound(Paths.ENVIRONMENT_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func stop_interface_sound(track: String) -> void:
-	stop_sound(Paths.INTERFACE_AUDIOS + track + ".wav")
+	stop_sound(Paths.INTERFACE_AUDIOS + track + Paths.WAV_EXTENTION)
 
 func play_sound(path: String) -> void:
 	for audio in $Sounds.get_children():

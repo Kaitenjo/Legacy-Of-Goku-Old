@@ -325,6 +325,7 @@ func load_character(character: String, first_load: bool = false) -> void:
 
 func game_over() -> void:
 	AudioManager.play_music("Death")
+	$Gui.disable_menu()
 	yield(Utility.pause(1.5), "completed")
 	yield($Gui.fade_transition(), "completed")
 	$Gui.move_off_screen()

@@ -17,15 +17,17 @@ var inventory: GameData.Inventory
 var level_up_in_queue: bool = false
 const BAR_POSITIONS: Dictionary = {
 	"2": {
-		"Life": Vector2(51, 26),
-		"Energy": Vector2(46, 61),
-		"Experience": Vector2(41, 81),
+		"Life": Vector2(50, 20.5),
+		"Energy": Vector2(45, 46),
+		"Experience": Vector2(41, 91.5),
+		"Shield": Vector2(42, 70.5),
 		"EnemyLife": Vector2(11, 20)
 	},
 	"3": {
-		"Life": Vector2(80, 41),
-		"Energy": Vector2(61, 61),
+		"Life": Vector2(79, 27),
+		"Energy": Vector2(59, 47),
 		"Experience": Vector2(26, 86),
+		"Shield": Vector2(38, 70.5),
 		"EnemyLife": Vector2(21, 30)
 	}
 }
@@ -167,7 +169,7 @@ func close_dialogue_box() -> void:
 	
 func level_up(data: Array) -> void:
 	disable_entities()
-	$PlayerBars.level_up(data[2], data[1], data[9], data[11])
+	$PlayerBars.level_up(data[2], data[1], data[9], data[11], data[7])
 
 	actual_interface = narrator_dialogue_box_scene.instance()
 	add_child(actual_interface)
@@ -312,18 +314,18 @@ func check_open_level_up(list: Array) -> void:
 	
 func update_ux(val: bool) -> void:
 	var type: String = "3" if val else "2"
-	$PlayerBars/Life.texture_under = Utility.load_player_gui_texture(type + "/Empty bar")
-	$PlayerBars/Life.texture_progress = Utility.load_player_gui_texture(type + "/Full Health Bar")
-	$PlayerBars/Energy.texture_under = Utility.load_player_gui_texture(type + "/Empty Energy Bar")
-	$PlayerBars/Energy.texture_progress = Utility.load_player_gui_texture(type + "/Full Energy Bar")
-	$PlayerBars/Experience.texture_under = Utility.load_player_gui_texture(type + "/Empty Experience Bar")
-	$PlayerBars/Experience.texture_progress = Utility.load_player_gui_texture(type + "/Full Experience Bar")
-	$PlayerBars/TextureRect.texture = Utility.load_player_gui_texture(type + "/Remains")
+	$PlayerBars/Life.texture_progress = Utility.load_player_gui_texture(type + "/Health")
+	$PlayerBars/Energy.texture_progress = Utility.load_player_gui_texture(type + "/Energy")
+	$PlayerBars/Shield.texture_progress = Utility.load_player_gui_texture(type + "/Shield")
+	$PlayerBars/Experience.texture_progress = Utility.load_player_gui_texture(type + "/Experience")
+	$PlayerBars/TextureRect.texture = Utility.load_player_gui_texture(type + "/MainBar")
 	$BossBar/Life.texture_under = Utility.load_enemy_gui_texture(type + "/Boss empty bar")
 	$BossBar/Life.texture_progress = Utility.load_enemy_gui_texture(type + "/BossFullBar")
 	$BossBar/TextureRect.texture = Utility.load_enemy_gui_texture(type + "/ExternBossBar")
-	$PlayerBars/Life.rect_position = BAR_POSITIONS[type]["Life"]
-	$PlayerBars/Energy.rect_position = BAR_POSITIONS[type]["Energy"]
-	$PlayerBars/Experience.rect_position = BAR_POSITIONS[type]["Experience"]
-	$BossBar/Life.rect_position = BAR_POSITIONS[type]["EnemyLife"]
+	var type_positions: Dictionary = BAR_POSITIONS.get(type)
+	$PlayerBars/Life.rect_position = type_positions.get("Life")
+	$PlayerBars/Energy.rect_position = type_positions.get("Energy")
+	$PlayerBars/Shield.rect_position = type_positions.get("Shield")
+	$PlayerBars/Experience.rect_position = type_positions.get("Experience")
+	$BossBar/Life.rect_position = type_positions.get("EnemyLife")
 

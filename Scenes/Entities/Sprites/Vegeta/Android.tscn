@@ -1,4 +1,4 @@
-[gd_scene load_steps=150 format=2]
+[gd_scene load_steps=153 format=2]
 
 [ext_resource path="res://Textures/Characters/Vegeta/Android/Movement/Idle/Right.png" type="Texture" id=1]
 [ext_resource path="res://Textures/Characters/Vegeta/Android/Movement/Walk/Down/2.png" type="Texture" id=2]
@@ -148,6 +148,9 @@
 [ext_resource path="res://Textures/Characters/Vegeta/Android/Fly/UpRight/1.png" type="Texture" id=146]
 [ext_resource path="res://Textures/Characters/Vegeta/Android/Fly/UpRight/2.png" type="Texture" id=147]
 [ext_resource path="res://Textures/Characters/Vegeta/Android/Fly/DownRight/3.png" type="Texture" id=148]
+[ext_resource path="res://Textures/Characters/Vegeta/Android/Movement/Defense/Right.png" type="Texture" id=149]
+[ext_resource path="res://Textures/Characters/Vegeta/Android/Movement/Defense/Up.png" type="Texture" id=150]
+[ext_resource path="res://Textures/Characters/Vegeta/Android/Movement/Defense/Down.png" type="Texture" id=151]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -215,6 +218,21 @@ animations = [ {
 "loop": false,
 "name": "Death",
 "speed": 5.0
+}, {
+"frames": [ ExtResource( 151 ) ],
+"loop": false,
+"name": "Defense Down",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 149 ) ],
+"loop": false,
+"name": "Defense Right",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 150 ) ],
+"loop": false,
+"name": "Defense Up",
+"speed": 1.0
 }, {
 "frames": [ ExtResource( 118 ), ExtResource( 117 ), ExtResource( 111 ) ],
 "loop": false,
@@ -440,5 +458,5 @@ animations = [ {
 [node name="Sprite" type="AnimatedSprite"]
 scale = Vector2( 1, 0.994825 )
 frames = SubResource( 1 )
-animation = "Stand Down"
+animation = "Defense Right"
 offset = Vector2( 0, 2 )

@@ -25,46 +25,36 @@ script = ExtResource( 2 )
 
 [node name="Idle" type="Node" parent="PathManager"]
 script = ExtResource( 5 )
-animations = [ "Stand" ]
 
 [node name="Walk" type="Node" parent="PathManager"]
 script = ExtResource( 4 )
-animations = [ "Walk" ]
 
 [node name="Back" type="Node" parent="PathManager"]
 script = ExtResource( 14 )
-animations = [ "Walk" ]
 
 [node name="CombactManager" type="Node" parent="."]
 script = ExtResource( 1 )
 
 [node name="Idle" type="Node" parent="CombactManager"]
 script = ExtResource( 7 )
-animations = [ "Stand" ]
 
 [node name="Walk" type="Node" parent="CombactManager"]
 script = ExtResource( 6 )
-animations = [ "Walk" ]
 
 [node name="BaseAttack" type="Node" parent="CombactManager"]
 script = ExtResource( 13 )
-animations = [ "Attack" ]
 
 [node name="Hit" type="Node" parent="CombactManager"]
 script = ExtResource( 9 )
-animations = [ "Hit" ]
 
 [node name="HitRay" type="Node" parent="CombactManager"]
 script = ExtResource( 10 )
-animations = [ "Hit" ]
 
 [node name="HitWall" type="Node" parent="CombactManager"]
 script = ExtResource( 11 )
-animations = [ "Hit" ]
 
 [node name="Dead" type="Node" parent="CombactManager"]
 script = ExtResource( 12 )
-animations = [ "" ]
 
 [node name="Sight" type="Area2D" parent="."]
 visible = false

@@ -93,3 +93,6 @@ func load_punch_icon(path: String) -> Resource:
 
 func load_fast_icon(path: String) -> Resource:
 	return load(Paths.CHARACTERS_TEXTURES + path + Paths.FAST_ICON)
+
+func load_defense_icon(path: String) -> Resource:
+	return load(Paths.CHARACTERS_TEXTURES + path + Paths.DEFENSE_ICON)

@@ -2,7 +2,7 @@ extends Node
 
 var states: Dictionary = {}
 var current_state: PlayerBaseState
-const player_base_states: int = 12
+const player_base_states: int = 13
 var player: Player
 
 signal state_changed
@@ -27,6 +27,7 @@ func load_Base_states():
 		PlayerBaseState.State.FlyChangeMap: $FlyChangeMap,
 		PlayerBaseState.State.Run: $Run,
 		PlayerBaseState.State.BaseAttack: $BaseAttack,
+		PlayerBaseState.State.Defense: $Defense,
 		PlayerBaseState.State.FastAttack: $FastAttack,
 		PlayerBaseState.State.KiBlast: $KiBlast,
 		PlayerBaseState.State.Teleport: $Teleport,

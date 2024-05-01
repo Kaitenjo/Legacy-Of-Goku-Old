@@ -1,4 +1,4 @@
-[gd_scene load_steps=164 format=2]
+[gd_scene load_steps=167 format=2]
 
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Run/Up/3.png" type="Texture" id=1]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Stand/Down2.png" type="Texture" id=2]
@@ -109,6 +109,9 @@
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpDown2.png" type="Texture" id=107]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Fly/UpRight4.png" type="Texture" id=108]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Down/2.png" type="Texture" id=109]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Defense/Down.png" type="Texture" id=110]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Defense/Up.png" type="Texture" id=111]
+[ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Defense/Right.png" type="Texture" id=112]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Right/2.png" type="Texture" id=115]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Up/2.png" type="Texture" id=118]
 [ext_resource path="res://Textures/Characters/Piccolo/Classic/Movement/Hit/Up/3.png" type="Texture" id=119]
@@ -289,6 +292,21 @@ animations = [ {
 "loop": false,
 "name": "Death",
 "speed": 5.0
+}, {
+"frames": [ ExtResource( 110 ) ],
+"loop": false,
+"name": "Defense Down",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 112 ) ],
+"loop": false,
+"name": "Defense Right",
+"speed": 1.0
+}, {
+"frames": [ ExtResource( 111 ) ],
+"loop": false,
+"name": "Defense Up",
+"speed": 1.0
 }, {
 "frames": [ ExtResource( 161 ), ExtResource( 162 ), ExtResource( 164 ), ExtResource( 163 ), ExtResource( 164 ), ExtResource( 163 ), ExtResource( 164 ), ExtResource( 163 ) ],
 "loop": false,

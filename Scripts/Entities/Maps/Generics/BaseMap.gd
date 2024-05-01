@@ -16,9 +16,6 @@ func _ready():
 
 func is_cutscene_event(is_event_occurring: bool, actual_event: int):
 	return is_event_occurring and events[actual_event] is CutsceneEvent
-
-func is_entity_event(is_event_occurring: bool, actual_event: int):
-	return is_event_occurring and events[actual_event] is BaseEvent
 	
 func get_event(actual_event: int):
 	return events[actual_event]
@@ -26,7 +23,7 @@ func get_event(actual_event: int):
 func load_map(map_data: GameData.Map):
 	var standard_entities = true
 	
-	if is_entity_event(map_data.is_event_occurring, map_data.actual_event): 
+	if map_data.is_event_occurring: 
 		yield(events[map_data.actual_event].exec(), "completed")
 		standard_entities = not events[map_data.actual_event] is BossfightEvent
 		

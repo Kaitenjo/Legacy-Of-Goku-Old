@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=255 format=2]
+[gd_resource type="TileSet" load_steps=263 format=2]
 
 [ext_resource path="res://Textures/TinyRock2.png" type="Texture" id=1]
 [ext_resource path="res://Textures/ChiodoPonte2.png" type="Texture" id=2]
@@ -501,16 +501,40 @@ points = PoolVector2Array( 8, 8, 0, 8, 0, 2, 8, 2 )
 [sub_resource type="ConvexPolygonShape2D" id=176]
 points = PoolVector2Array( 16, 7, 0, 7, 0, 0, 16, 0 )
 
+[sub_resource type="ConvexPolygonShape2D" id=181]
+points = PoolVector2Array( 32, 33, 0, 33, 0, 0, 32, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=182]
+points = PoolVector2Array( 32, 28, 0, 28, 0, 21, 32, 21 )
+
 [sub_resource type="ConvexPolygonShape2D" id=76]
 points = PoolVector2Array( 8, 8, 0, 8, 0, 0, 8, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=185]
+points = PoolVector2Array( 96, 37, 0, 37, 0, 0, 96, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=179]
+points = PoolVector2Array( 16, 25, 0, 25, 0, 0, 16, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=180]
+points = PoolVector2Array( 16, 23, 0, 23, 0, 20, 16, 20 )
+
+[sub_resource type="ConvexPolygonShape2D" id=183]
+points = PoolVector2Array( 0, 0, 71, 0, 48, 20, 29, 20 )
 
 [sub_resource type="NavigationPolygon" id=178]
 vertices = PoolVector2Array( 16, 16, 0, 16, 0, 0, 16, 0 )
 polygons = [ PoolIntArray( 0, 1, 2, 3 ) ]
 outlines = [ PoolVector2Array( 16, 16, 0, 16, 0, 0, 16, 0 ) ]
 
+[sub_resource type="ConvexPolygonShape2D" id=184]
+points = PoolVector2Array( 72, 8, 0, 8, 0, 0, 72, 0 )
+
 [sub_resource type="ConvexPolygonShape2D" id=77]
 points = PoolVector2Array( 8, 8, 0, 8, 0, 0, 8, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=186]
+points = PoolVector2Array( 96, 35, 0, 35, 0, 24, 96, 24 )
 
 [sub_resource type="ConvexPolygonShape2D" id=78]
 points = PoolVector2Array( 8, 8, 0, 8, 0, 0, 8, 0 )
@@ -9469,9 +9493,16 @@ resource_local_to_scene = true
 580/navigation_offset = Vector2( 0, 0 )
 580/shape_offset = Vector2( 0, 0 )
 580/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+580/shape = SubResource( 181 )
 580/shape_one_way = false
-580/shape_one_way_margin = 0.0
-580/shapes = [  ]
+580/shape_one_way_margin = 1.0
+580/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 181 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
 580/z_index = 0
 581/name = "Town.png 581"
 581/texture = ExtResource( 81 )
@@ -9483,10 +9514,17 @@ resource_local_to_scene = true
 581/navigation_offset = Vector2( 0, 0 )
 581/shape_offset = Vector2( 0, 0 )
 581/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+581/shape = SubResource( 182 )
 581/shape_one_way = false
-581/shape_one_way_margin = 0.0
-581/shapes = [  ]
-581/z_index = 0
+581/shape_one_way_margin = 1.0
+581/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 182 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+581/z_index = 1
 582/name = "Town.png 582"
 582/texture = ExtResource( 81 )
 582/tex_offset = Vector2( 0, 0 )
@@ -9617,15 +9655,22 @@ resource_local_to_scene = true
 591/texture = ExtResource( 81 )
 591/tex_offset = Vector2( 0, 0 )
 591/modulate = Color( 1, 1, 1, 1 )
-591/region = Rect2( 0, 133, 62, 28 )
+591/region = Rect2( 62, 155, 96, 37 )
 591/tile_mode = 0
 591/occluder_offset = Vector2( 0, 0 )
 591/navigation_offset = Vector2( 0, 0 )
 591/shape_offset = Vector2( 0, 0 )
 591/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+591/shape = SubResource( 185 )
 591/shape_one_way = false
-591/shape_one_way_margin = 0.0
-591/shapes = [  ]
+591/shape_one_way_margin = 1.0
+591/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 185 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
 591/z_index = 0
 592/name = "Town.png 592"
 592/texture = ExtResource( 81 )
@@ -9693,9 +9738,16 @@ resource_local_to_scene = true
 596/navigation_offset = Vector2( 0, 0 )
 596/shape_offset = Vector2( 0, 0 )
 596/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+596/shape = SubResource( 179 )
 596/shape_one_way = false
-596/shape_one_way_margin = 0.0
-596/shapes = [  ]
+596/shape_one_way_margin = 1.0
+596/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 179 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
 596/z_index = -1
 597/name = "Town.png 597"
 597/texture = ExtResource( 81 )
@@ -9707,9 +9759,16 @@ resource_local_to_scene = true
 597/navigation_offset = Vector2( 0, 0 )
 597/shape_offset = Vector2( 0, 0 )
 597/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+597/shape = SubResource( 180 )
 597/shape_one_way = false
-597/shape_one_way_margin = 0.0
-597/shapes = [  ]
+597/shape_one_way_margin = 1.0
+597/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 180 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
 597/z_index = 1
 598/name = "Town.png 598"
 598/texture = ExtResource( 81 )
@@ -9833,9 +9892,16 @@ resource_local_to_scene = true
 606/navigation_offset = Vector2( 0, 0 )
 606/shape_offset = Vector2( 0, 0 )
 606/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+606/shape = SubResource( 183 )
 606/shape_one_way = false
-606/shape_one_way_margin = 0.0
-606/shapes = [  ]
+606/shape_one_way_margin = 1.0
+606/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 183 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
 606/z_index = 0
 607/name = "Town.png 607"
 607/texture = ExtResource( 81 )
@@ -9866,3 +9932,213 @@ resource_local_to_scene = true
 608/shape_one_way_margin = 0.0
 608/shapes = [  ]
 608/z_index = 0
+609/name = "Town.png 609"
+609/texture = ExtResource( 81 )
+609/tex_offset = Vector2( 0, 0 )
+609/modulate = Color( 1, 1, 1, 1 )
+609/region = Rect2( 64, 61, 72, 8 )
+609/tile_mode = 0
+609/occluder_offset = Vector2( 0, 0 )
+609/navigation_offset = Vector2( 0, 0 )
+609/shape_offset = Vector2( 0, 0 )
+609/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+609/shape = SubResource( 184 )
+609/shape_one_way = false
+609/shape_one_way_margin = 1.0
+609/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 184 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+609/z_index = 0
+610/name = "Town.png 610"
+610/texture = ExtResource( 81 )
+610/tex_offset = Vector2( 0, 0 )
+610/modulate = Color( 1, 1, 1, 1 )
+610/region = Rect2( 62, 120, 96, 35 )
+610/tile_mode = 0
+610/occluder_offset = Vector2( 0, 0 )
+610/navigation_offset = Vector2( 0, 0 )
+610/shape_offset = Vector2( 0, 0 )
+610/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+610/shape = SubResource( 186 )
+610/shape_one_way = false
+610/shape_one_way_margin = 1.0
+610/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 186 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+610/z_index = 0
+611/name = "Town.png 611"
+611/texture = ExtResource( 81 )
+611/tex_offset = Vector2( 0, 0 )
+611/modulate = Color( 1, 1, 1, 1 )
+611/region = Rect2( 62, 250, 96, 57 )
+611/tile_mode = 0
+611/occluder_offset = Vector2( 0, 0 )
+611/navigation_offset = Vector2( 0, 0 )
+611/shape_offset = Vector2( 0, 0 )
+611/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+611/shape_one_way = false
+611/shape_one_way_margin = 0.0
+611/shapes = [  ]
+611/z_index = 0
+612/name = "Town.png 612"
+612/texture = ExtResource( 81 )
+612/tex_offset = Vector2( 0, 0 )
+612/modulate = Color( 1, 1, 1, 1 )
+612/region = Rect2( 62, 192, 96, 58 )
+612/tile_mode = 0
+612/occluder_offset = Vector2( 0, 0 )
+612/navigation_offset = Vector2( 0, 0 )
+612/shape_offset = Vector2( 0, 0 )
+612/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+612/shape_one_way = false
+612/shape_one_way_margin = 0.0
+612/shapes = [  ]
+612/z_index = 0
+613/name = "Town.png 613"
+613/texture = ExtResource( 81 )
+613/tex_offset = Vector2( 0, 0 )
+613/modulate = Color( 1, 1, 1, 1 )
+613/region = Rect2( 64, 92, 8, 13 )
+613/tile_mode = 0
+613/occluder_offset = Vector2( 0, 0 )
+613/navigation_offset = Vector2( 0, 0 )
+613/shape_offset = Vector2( 0, 0 )
+613/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+613/shape_one_way = false
+613/shape_one_way_margin = 0.0
+613/shapes = [  ]
+613/z_index = 0
+614/name = "Town.png 614"
+614/texture = ExtResource( 81 )
+614/tex_offset = Vector2( 0, 0 )
+614/modulate = Color( 1, 1, 1, 1 )
+614/region = Rect2( 73, 92, 8, 13 )
+614/tile_mode = 0
+614/occluder_offset = Vector2( 0, 0 )
+614/navigation_offset = Vector2( 0, 0 )
+614/shape_offset = Vector2( 0, 0 )
+614/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+614/shape_one_way = false
+614/shape_one_way_margin = 0.0
+614/shapes = [  ]
+614/z_index = 0
+615/name = "Town.png 615"
+615/texture = ExtResource( 81 )
+615/tex_offset = Vector2( 0, 0 )
+615/modulate = Color( 1, 1, 1, 1 )
+615/region = Rect2( 82, 92, 8, 13 )
+615/tile_mode = 0
+615/occluder_offset = Vector2( 0, 0 )
+615/navigation_offset = Vector2( 0, 0 )
+615/shape_offset = Vector2( 0, 0 )
+615/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+615/shape_one_way = false
+615/shape_one_way_margin = 0.0
+615/shapes = [  ]
+615/z_index = 0
+616/name = "Town.png 616"
+616/texture = ExtResource( 81 )
+616/tex_offset = Vector2( 0, 0 )
+616/modulate = Color( 1, 1, 1, 1 )
+616/region = Rect2( 64, 106, 8, 11 )
+616/tile_mode = 0
+616/occluder_offset = Vector2( 0, 0 )
+616/navigation_offset = Vector2( 0, 0 )
+616/shape_offset = Vector2( 0, 0 )
+616/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+616/shape_one_way = false
+616/shape_one_way_margin = 0.0
+616/shapes = [  ]
+616/z_index = 0
+617/name = "Town.png 617"
+617/texture = ExtResource( 81 )
+617/tex_offset = Vector2( 0, 0 )
+617/modulate = Color( 1, 1, 1, 1 )
+617/region = Rect2( 73, 105, 8, 12 )
+617/tile_mode = 0
+617/occluder_offset = Vector2( 0, 0 )
+617/navigation_offset = Vector2( 0, 0 )
+617/shape_offset = Vector2( 0, 0 )
+617/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+617/shape_one_way = false
+617/shape_one_way_margin = 0.0
+617/shapes = [  ]
+617/z_index = 0
+618/name = "Town.png 618"
+618/texture = ExtResource( 81 )
+618/tex_offset = Vector2( 0, 0 )
+618/modulate = Color( 1, 1, 1, 1 )
+618/region = Rect2( 82, 106, 8, 11 )
+618/tile_mode = 0
+618/occluder_offset = Vector2( 0, 0 )
+618/navigation_offset = Vector2( 0, 0 )
+618/shape_offset = Vector2( 0, 0 )
+618/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+618/shape_one_way = false
+618/shape_one_way_margin = 0.0
+618/shapes = [  ]
+618/z_index = 0
+619/name = "Town.png 619"
+619/texture = ExtResource( 81 )
+619/tex_offset = Vector2( 0, 0 )
+619/modulate = Color( 1, 1, 1, 1 )
+619/region = Rect2( 91, 101, 16, 8 )
+619/tile_mode = 0
+619/occluder_offset = Vector2( 0, 0 )
+619/navigation_offset = Vector2( 0, 0 )
+619/shape_offset = Vector2( 0, 0 )
+619/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+619/shape_one_way = false
+619/shape_one_way_margin = 0.0
+619/shapes = [  ]
+619/z_index = 0
+620/name = "Town.png 620"
+620/texture = ExtResource( 81 )
+620/tex_offset = Vector2( 0, 0 )
+620/modulate = Color( 1, 1, 1, 1 )
+620/region = Rect2( 91, 90, 16, 10 )
+620/tile_mode = 0
+620/occluder_offset = Vector2( 0, 0 )
+620/navigation_offset = Vector2( 0, 0 )
+620/shape_offset = Vector2( 0, 0 )
+620/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+620/shape_one_way = false
+620/shape_one_way_margin = 0.0
+620/shapes = [  ]
+620/z_index = 0
+621/name = "Town.png 621"
+621/texture = ExtResource( 81 )
+621/tex_offset = Vector2( 0, 0 )
+621/modulate = Color( 1, 1, 1, 1 )
+621/region = Rect2( 190, 105, 32, 38 )
+621/tile_mode = 0
+621/occluder_offset = Vector2( 0, 0 )
+621/navigation_offset = Vector2( 0, 0 )
+621/shape_offset = Vector2( 0, 0 )
+621/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+621/shape_one_way = false
+621/shape_one_way_margin = 0.0
+621/shapes = [  ]
+621/z_index = 0
+622/name = "Town.png 622"
+622/texture = ExtResource( 81 )
+622/tex_offset = Vector2( 0, 0 )
+622/modulate = Color( 1, 1, 1, 1 )
+622/region = Rect2( 190, 88, 32, 17 )
+622/tile_mode = 0
+622/occluder_offset = Vector2( 0, 0 )
+622/navigation_offset = Vector2( 0, 0 )
+622/shape_offset = Vector2( 0, 0 )
+622/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+622/shape_one_way = false
+622/shape_one_way_margin = 0.0
+622/shapes = [  ]
+622/z_index = 1

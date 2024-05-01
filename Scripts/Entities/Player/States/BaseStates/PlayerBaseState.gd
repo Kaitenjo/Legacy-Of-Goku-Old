@@ -14,6 +14,7 @@ enum State {
 	FlyChangeMap,
 	Run,
 	BaseAttack,
+	Defense,
 	FastAttack,
 	KiBlast,
 	Teleport,

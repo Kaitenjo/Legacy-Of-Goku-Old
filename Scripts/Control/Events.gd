@@ -5,6 +5,7 @@ signal stop_use_energy
 signal add_entity_attack(entity)
 signal update_health(val)
 signal update_energy(val)
+signal update_shield(val)
 signal send_experience_to_player(experience)
 signal update_experience(experience)
 signal hit(attack, entity)

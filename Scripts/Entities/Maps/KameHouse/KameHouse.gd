@@ -287,7 +287,7 @@ func raditz_arrival(player_info: CutsceneEvent.PlayerInfo) -> void:
 	yield(open_dialogue([angry_Krilin_icon, ["Unbelievable..."], "Ally", false, "Cutscene"], 0.25), "completed")
 	
 	AudioManager.play_environment_sound("Fly")
-	$YSort/Piccolo.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/CheckPoint.position + Vector2(0, -15), 1.5, "Fly Up Right")], "Cutscene Stand Down")
+	$YSort/Piccolo.move([CharacterCutscene.CutsceneCharacterMovement.new($YSort/CheckPoint.position + Vector2(0, -15), 1.5, "Fly Cn2")], "Cutscene Stand Down")
 	yield(camera.move([[$YSort/CheckPoint.position + Vector2(0, -15), 2]]), "completed")
 	yield(Utility.pause(1), "completed")
 	$YSort/Piccolo.queue_free()

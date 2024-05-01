@@ -10,20 +10,27 @@ var hit_wall_positions: Dictionary = {
 	Direction.Directions.DOWN: Vector2(0, 16)
 }
 var long_attack_running: bool = false
-var is_rigenerating: bool = false
+var is_energy_rigenerating: bool = false
+var is_defense_regenerating: bool = false
 var state_unchanged: bool = true
 var direction8: int 
 var hit: bool = false
 var hit_area: AttackArea
 var sprite_name: String
 var character_name: String
-var regeneration_timer: Timer = Timer.new()
+var energy_regen_timer: Timer = Timer.new()
+var defense_regeneration_timer: Timer = Timer.new()
 var actions: Array = [
 	CharacterStates.Action.new("base_attack", PlayerBaseState.State.BaseAttack),
 	CharacterStates.Action.new("ghost_attack", PlayerBaseState.State.FastAttack, 10),
 	CharacterStates.Action.new("ki_blast", PlayerBaseState.State.KiBlast, 2),
-	CharacterStates.Action.new("teleport", PlayerBaseState.State.Teleport, 20)
+	CharacterStates.Action.new("teleport", PlayerBaseState.State.Teleport, 20),
+	CharacterStates.Action.new("defense", PlayerBaseState.State.Defense)
 ]
+var defense_pose: bool = false
+var broke_defense: bool = false
+var hit_while_defense: bool = false
+var hit_defense_right_direction: bool = true
 
 #HANDLER REGION
 func _ready() -> void:
@@ -37,10 +44,12 @@ func _ready() -> void:
 	Events.connect("grab_health_drop", self, "grab_health_drop")
 	Events.connect("grab_energy_drop", self ,"grab_energy_drop")
 	machine_state.connect("state_changed", state_timer, "state_changed") 
-	for timer in [state_timer, regeneration_timer]:
+	for timer in [state_timer, energy_regen_timer, defense_regeneration_timer]:
 		add_child(timer)
-	regeneration_timer.wait_time = 5
-	regeneration_timer.one_shot = true
+	energy_regen_timer.wait_time = 5
+	energy_regen_timer.one_shot = true
+	defense_regeneration_timer.wait_time = 3
+	defense_regeneration_timer.one_shot = true
 	energy_regeneration()
 
 func load_character(character_name: String, character_data: GameData.Character):
@@ -51,7 +60,7 @@ func load_character(character_name: String, character_data: GameData.Character):
 	var character_states: Array = CharacterStates.get_states(character_name)
 	$StateManager.load_character_states(self, character_name, character_states)
 	
-	actions.resize(4)
+	actions.resize(5)
 	for node in character_states:
 		actions.append(node.action)
 	
@@ -73,14 +82,16 @@ func _input(event: InputEvent) -> void:
 func disable():
 	set_process_input(false)
 	set_physics_process(false)
-	regeneration_timer.paused = true
+	for timer in [energy_regen_timer, defense_regeneration_timer]:
+		timer.paused = true
 	machine_state.change_state(PlayerBaseState.State.Idle)
 	machine_state.emit_signal("state_changed")  #To prevent the afk animation play
 
 func enable():
 	set_process_input(true)
 	set_physics_process(true)
-	regeneration_timer.paused = false
+	for timer in [energy_regen_timer, defense_regeneration_timer]:
+		timer.paused = false
 
 func start_change_map(direction: int) -> void:
 	start_generic_change_map(direction)
@@ -170,25 +181,46 @@ func stop_shake() -> void:
 
 #STATS REGION
 func energy_regeneration():
-	if is_rigenerating:
+	if is_energy_rigenerating:
 		return
 		
-	is_rigenerating = true
+	is_energy_rigenerating = true
 	var recharge_energy: int = ceil(stats.max_energy / 20)
 	
 	while stats.energy < stats.max_energy:
-		regeneration_timer.start()
-		yield(regeneration_timer, "timeout")
+		energy_regen_timer.start()
+		yield(energy_regen_timer, "timeout")
 		var increase = stats.energy + recharge_energy 
 		stats.energy = increase if increase <= stats.max_energy else stats.max_energy
 		Events.emit_signal("update_energy", stats.energy)
 	
-	is_rigenerating = false
+	is_energy_rigenerating = false
 	
 func set_damage(area: AttackArea) -> void:
-	var damage: int = ceil(2 * pow(area.damage, 2) / (area.damage + stats.endurance)) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
-	damage = 1 if damage < 1 else damage
+	var damage: int = calculate_damage(area.damage)
+	hit_defense_right_direction = hit_area.direction == Direction.get_opposite_direction(direction)
+	update_defense_bar(damage) if defense_pose and hit_defense_right_direction else update_life_bar(damage)
 	
+func update_defense_bar(damage: int) -> void:
+	stats.shield -= damage
+	defense_regeneration_timer.stop()
+	is_defense_regenerating = false
+	
+	if stats.shield > 0:
+		hit = false
+		Events.emit_signal("update_shield", stats.shield)
+		Events.emit_signal("show_damage_label", self.position, damage)
+		hit_while_defense = true
+		yield(Utility.pause(0.25), "completed")
+		hit_while_defense = false
+	else:
+		Events.emit_signal("update_shield", 0)
+		broke_defense = true
+		update_life_bar(abs(stats.shield))
+		stats.shield = 0
+			
+	
+func update_life_bar(damage: int) -> void:
 	if stats.health - damage > 0:
 		stats.health -= damage
 		Events.emit_signal("show_damage_label", self.position, damage)
@@ -196,6 +228,27 @@ func set_damage(area: AttackArea) -> void:
 		stats.health = 0
 			
 	Events.emit_signal("update_health", stats.health)
+
+func defense_regeneration() -> void:
+	if is_defense_regenerating or stats.shield == stats.endurance:
+		return
+		
+	is_defense_regenerating = true
+	var increase: int = ceil(stats.endurance / 15)
+	var recharge_defense: int = increase if increase > 1 else 1
+	
+	while stats.shield < stats.endurance:
+		defense_regeneration_timer.start()
+		yield(defense_regeneration_timer, "timeout")
+		var new_shield = stats.shield + recharge_defense 
+		stats.shield = new_shield if new_shield <= stats.endurance else stats.endurance
+		Events.emit_signal("update_shield", stats.shield)
+	
+	is_defense_regenerating = false
+	
+func calculate_damage(base_damage: int) -> int:
+	var damage: int = ceil(2 * pow(base_damage, 2) / (base_damage + stats.endurance)) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
+	return 1 if damage < 1 else damage
 	
 func long_attack_use_energy() -> void:
 	long_attack_running = true
@@ -219,7 +272,7 @@ func base_use_energy(val: int) -> void:
 	energy_regeneration()
 	
 func ray_use_energy() -> void:
-	use_energy(0)
+	use_energy(1)
 
 func use_energy(val: int) -> void:
 	stats.energy = stats.energy - val if stats.energy - val >= 0 else 0
@@ -229,7 +282,7 @@ func item_used(bonus_stats) -> void:
 	update_life_or_energy("health", stats.max_health, bonus_stats.health, "update_health")
 	update_life_or_energy("energy", stats.max_energy, bonus_stats.energy, "update_energy")
 	for stat in ["attack", "power", "endurance"]:
-		stats[stat] += bonus_stats[stat]
+		stats[stat] += bonus_stats.get(stat)
 			
 func grab_health_drop(percentage: int) -> void:
 	update_life_or_energy("health", stats.max_health, percentage, "update_health", true)
@@ -248,7 +301,7 @@ func has_underflow_occurred(val: int):
 	
 func check_enough_energy(val: float) -> bool:
 	return true if stats.energy >= val else AudioManager.play_interface_sound("ActionNotAllowed")
-
+	
 func update_experience(val: int) -> void:
 	yield(Utility.pause(0), "completed")
 	if stats.experience + val < stats.exp_next_level:
@@ -282,6 +335,7 @@ func level_up(val: int) -> void:
 	stats.attack += increase_attack
 	stats.power += increase_power
 	stats.endurance += increase_endurance
+	stats.shield = stats.endurance
 	stats.max_health += increase_health
 	stats.max_energy += increase_energy
 	stats.experience += new_val
@@ -294,11 +348,7 @@ func level_up(val: int) -> void:
 	if in_queue[0]:
 		yield(Events, "start_level_up")
 	
-	Events.emit_signal("open_interface", "LevelUp", [stats.level, stats.experience, 
-		stats.exp_next_level, stats.attack, increase_attack, stats.power, increase_power,
-		stats.endurance, increase_endurance, stats.max_health, increase_health, 
-		stats.max_energy, increase_energy]
-	)
+	Events.emit_signal("open_interface", "LevelUp", [stats.level, stats.experience, stats.exp_next_level, stats.attack, increase_attack, stats.power, increase_power, stats.endurance, increase_endurance, stats.max_health, increase_health, stats.max_energy, increase_energy])
 	
 	sprite.flip_h = false
 	sprite.play("Level Up")
@@ -311,9 +361,9 @@ func map_entity_scouter() -> ScouterData:
 func _on_VerticalHitBox_area_entered(area: AttackArea):
 	if not hit:
 		Events.emit_signal("disable_actual_entity")
-		set_damage(area)
 		hit = true
 		hit_area = area
+		set_damage(area)
 
 func _on_Sight_body_entered(body: KinematicBody2D):
 	Events.emit_signal("entity_in_scouter_range", body)

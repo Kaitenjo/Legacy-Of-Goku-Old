@@ -5,6 +5,7 @@ func load_character(actual_character: String, sprite: String) -> void:
 	$Ghost.texture = Utility.load_ghost_icon(path)
 	$Punch.texture = Utility.load_punch_icon(path)
 	$Special1.texture = Utility.load_ability_icon(actual_character, "Special1")
+	$Defense.texture = Utility.load_defense_icon(path)
 	$Fast.texture = Utility.load_fast_icon(path)
 
 func move_off_screen() -> void:

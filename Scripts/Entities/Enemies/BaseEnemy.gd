@@ -2,7 +2,7 @@ extends BaseEntity
 class_name BaseEnemy
 
 const LAYER: int = 2 #set_collision_mask 0 BASED
-var life_bar: EnemyLifeBar
+var life_bar: SmallLifeBar
 var stats: EnemyStats
 var enemy_name: String
 var seen_player: bool = false
@@ -124,7 +124,7 @@ func create_custom_area(area: CustomArea, name_area: String) -> Area2D:
 
 func set_life_bar() -> void:
 	if is_boss: return
-	life_bar = load(Paths.ENEMY_LIFE_BAR).instance().init(stats.max_health, Vector2(-16, 17))
+	life_bar = load(Paths.SMALL_BAR).instance().init(stats.max_health, Vector2(-16, 17))
 	add_child(life_bar)
 	
 func disable():
@@ -166,7 +166,7 @@ func idle() -> int:
 		if not waiting_for_attack:
 			can_decide = false
 			waiting_for_attack = true
-			var time = Utility.random_int(0, 1)
+			var time = Utility.random_int(0, 1) + 0.01
 			timer_decision.wait_time = time
 			timer_decision.start()
 			return 0
@@ -264,7 +264,7 @@ func set_long_damage() -> void:
 
 func update_health(val: int) -> void:
 	stats.health -= (val if stats.health - val >= 0 else stats.health)
-	Events.emit_signal("update_boss_bar_health", stats.health) if is_boss else life_bar.update_health(stats.health)
+	Events.emit_signal("update_boss_bar_health", stats.health) if is_boss else life_bar.update_value(stats.health)
 	
 func die() -> void: 
 	yield(death_boss(), "completed") if is_boss else death_enemy()

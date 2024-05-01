@@ -61,7 +61,7 @@ static func load_character_file(character_name: String) -> GameData.Character:
 	var file_prefix: String = Paths.LOCAL_CHARACTERS if save_file_exists(Paths.LOCAL_CHARACTERS + character_name) else Paths.CHARACTERS
 	var data = load_save_file(file_prefix + character_name)
 	var stats = data.get("Statistics")
-	return GameData.Character.new(data.get("Available"), data.get("Sprite"), stats.get("Level"), stats.get("Max Health"), stats.get("Health"), stats.get("Max Energy"), stats.get("Energy"), stats.get("Attack"), stats.get("Power"), stats.get("Endurance"), stats.get("Exp Next Level"), stats.get("Exp"), stats.get("Exp Increase"))
+	return GameData.Character.new(data.get("Available"), data.get("Sprite"), stats.get("Level"), stats.get("Max Health"), stats.get("Health"), stats.get("Max Energy"), stats.get("Energy"), stats.get("Attack"), stats.get("Power"), stats.get("Endurance"), stats.get("Shield"), stats.get("Exp Next Level"), stats.get("Exp"), stats.get("Exp Increase"))
 
 static func load_characters_unlocked_file() -> Dictionary:
 	var file_prefix = Paths.LOCAL_CHARACTERS if save_file_exists(Paths.LOCAL_CHARACTERS + Paths.CHARACTERS_UNLOCKED) else Paths.CHARACTERS
@@ -114,6 +114,7 @@ static func update_character_file(file: String, character_data: GameData.Charact
 			"Attack": character_data.stats.attack,
 			"Power": character_data.stats.power,
 			"Endurance": character_data.stats.endurance,
+			"Shield": character_data.stats.shield,
 			"Exp Next Level": character_data.stats.exp_next_level,
 			"Exp": character_data.stats.experience,
 			"Exp Increase": character_data.stats.exp_incrase

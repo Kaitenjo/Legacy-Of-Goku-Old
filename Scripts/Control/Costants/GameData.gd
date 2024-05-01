@@ -281,6 +281,7 @@ static func get_characters() -> Dictionary:
 				"Attack": 5,
 				"Power" : 2,
 				"Endurance": 7,
+				"Shield": 7,
 				"Exp Next Level": 50,
 				"Exp": 0,
 				"Exp Increase": 50
@@ -298,6 +299,7 @@ static func get_characters() -> Dictionary:
 				"Attack": 3,
 				"Power" : 3,
 				"Endurance": 3,
+				"Shield": 3,
 				"Exp Next Level": 20,
 				"Exp": 10,
 				"Exp Increase": 30
@@ -315,6 +317,7 @@ static func get_characters() -> Dictionary:
 				"Attack": 3,
 				"Power" : 3,
 				"Endurance": 3,
+				"Shield": 3,
 				"Exp Next Level": 20,
 				"Exp": 10,
 				"Exp Increase": 30
@@ -327,10 +330,10 @@ class Character:
 	var sprite: String
 	var stats: PlayerStats
 	
-	func _init(available: bool, sprite: String, level: int = 0, max_health: int = 0, health: int = 0, max_energy: int = 0, energy: int = 0, attack: int = 0, power: int = 0, endurance: int = 0, exp_next_level: int = 0, experience: int = 0, exp_incrase: int = 0):
+	func _init(available: bool, sprite: String, level: int = 0, max_health: int = 0, health: int = 0, max_energy: int = 0, energy: int = 0, attack: int = 0, power: int = 0, endurance: int = 0, shield: int = 0, exp_next_level: int = 0, experience: int = 0, exp_incrase: int = 0):
 		self.available = available
 		self.sprite = sprite
-		self.stats = PlayerStats.new(level, max_health, health, max_energy, energy, attack, power, endurance, exp_next_level, experience, exp_incrase) 
+		self.stats = PlayerStats.new(level, max_health, health, max_energy, energy, attack, power, endurance, shield, exp_next_level, experience, exp_incrase) 
 
 class PlayerStats:
 	var level: int
@@ -341,11 +344,12 @@ class PlayerStats:
 	var attack: int
 	var power: int
 	var endurance: int
+	var shield: int
 	var exp_next_level: int
 	var experience: int
 	var exp_incrase: int
 
-	func _init(level: int, max_health: int, health: int, max_energy: int, energy: int, attack: int, power: int, endurance: int, exp_next_level: int, experience: int, exp_incrase):
+	func _init(level: int, max_health: int, health: int, max_energy: int, energy: int, attack: int, power: int, endurance: int, shield: int, exp_next_level: int, experience: int, exp_incrase):
 		self.level = level 
 		self.max_health = max_health 
 		self.health = health 
@@ -354,6 +358,7 @@ class PlayerStats:
 		self.attack = attack 
 		self.power = power 
 		self.endurance = endurance 
+		self.shield = shield
 		self.exp_next_level = exp_next_level 
 		self.experience = experience 
 		self.exp_incrase = exp_incrase 

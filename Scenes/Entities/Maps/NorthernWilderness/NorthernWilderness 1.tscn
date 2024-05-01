@@ -5,11 +5,14 @@
 [ext_resource path="res://Scenes/Entities/MapAccessPoint.tscn" type="PackedScene" id=3]
 [ext_resource path="res://Scripts/Entities/Maps/NorthernWilderness/NorthernWilderness 1.gd" type="Script" id=4]
 [ext_resource path="res://Scenes/Entities/CheckPoint.tscn" type="PackedScene" id=5]
-[ext_resource path="res://Scenes/Entities/Maps/NorthernWilderness/1.png" type="Texture" id=6]
+[ext_resource path="res://Textures/DBZ_LOG2_Northern_Mountains_by_SpYn.png" type="Texture" id=6]
 [ext_resource path="res://Scenes/Entities/Item.tscn" type="PackedScene" id=7]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 4 )
+__meta__ = {
+"_edit_vertical_guides_": [ -995.0 ]
+}
 
 [node name="Navigation" type="Navigation2D" parent="."]
 edge_connection_margin = 50.0
@@ -48,7 +51,7 @@ chest = true
 category = "consumable"
 item_name = "Senzu Bean"
 
-[node name="1" type="Sprite" parent="."]
-visible = false
-position = Vector2( 461.385, -205.492 )
+[node name="DbzLog2NorthernMountainsBySpYn" type="Sprite" parent="."]
+position = Vector2( 2024, -614 )
+z_index = -4
 texture = ExtResource( 6 )
