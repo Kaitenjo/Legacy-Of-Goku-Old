@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Walk.gd" type="Script" id=1]
 [ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Idle.gd" type="Script" id=2]
@@ -16,6 +16,7 @@
 [ext_resource path="res://Scenes/Entities/Abilities/Punch.tscn" type="PackedScene" id=14]
 [ext_resource path="res://Scripts/Entities/Player/States/ActualStates/FlyChangeMap.gd" type="Script" id=15]
 [ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Defense.gd" type="Script" id=16]
+[ext_resource path="res://Scripts/Entities/Player/States/ActualStates/Shield.gd" type="Script" id=17]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 3.9, 1 )
@@ -57,6 +58,9 @@ script = ExtResource( 5 )
 
 [node name="Defense" type="Node" parent="StateManager"]
 script = ExtResource( 16 )
+
+[node name="Shield" type="Node" parent="StateManager"]
+script = ExtResource( 17 )
 
 [node name="FastAttack" type="Node" parent="StateManager"]
 script = ExtResource( 7 )

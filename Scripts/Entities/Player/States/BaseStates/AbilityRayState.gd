@@ -26,7 +26,7 @@ func initialize_state() -> void:
 		play_animation(animation + " 2" + ability_data.animation)
 		ability.position = player.position + ability.init(player, ability_data.direction, player.direction, player.LAYER, 2)
 		Events.emit_signal("add_entity_attack", ability)
-		player.long_attack_use_energy()
+		player.continuous_attack_use_energy()
 		play_sound()
 		yield(Events, "enable_player")
 		

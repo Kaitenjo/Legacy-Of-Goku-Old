@@ -44,6 +44,20 @@ class Inventory:
 	
 	func clone() -> Inventory:
 		return Inventory.new(equipment.duplicate(true), keys.duplicate(true), consumable.duplicate(true))
+ 
+static func get_updates() -> Dictionary: 
+	return {
+	  "1": {
+		"Kami's Lookout": {
+		  "Korin's Tower": {
+			"Actual Event": 0,
+			"Event Occurring": false,
+			"Items": {},
+			"Npcs": {}
+		  }
+		}
+	  }
+	}
 		
 #region maps
 static func get_areas() ->  Dictionary:

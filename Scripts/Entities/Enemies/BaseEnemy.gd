@@ -14,7 +14,7 @@ var hit: bool = false
 var just_hit: bool = false
 var is_in_base_attack_range: bool = false
 var waiting_for_attack: bool = false
-var hit_by_long_attack: bool = false
+var hit_by_continuous_attack: bool = false
 var hit_area: AttackArea
 var timer_aggro: Timer = Timer.new()
 var timer_decision: Timer = Timer.new()
@@ -253,10 +253,10 @@ func set_damage() -> void:
 func set_long_damage() -> void:
 	if not is_boss: life_bar.show()
 	Utility.pause(0)
-	hit_by_long_attack = true
+	hit_by_continuous_attack = true
 	var base_damage: int = ceil(2 * pow(hit_area.damage, 2) / (hit_area.damage + + stats.endurance))
 	
-	while hit_by_long_attack:
+	while hit_by_continuous_attack:
 		var damage:int = base_damage + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
 		update_health(damage)
 		Events.emit_signal("show_damage_label", self.position, damage)
@@ -350,7 +350,7 @@ func increase_knockback(data: AttackArea.AreaData) -> void:
 	
 func _on_HitBox_area_exited(area: AttackArea):
 	if hit_area.type == AttackArea.Type.RayAbility: 
-		hit_by_long_attack = false 
+		hit_by_continuous_attack = false 
 	
 func _on_Sight_area_entered(area: Area2D):
 	player = area.get_parent()

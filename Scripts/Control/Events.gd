@@ -5,7 +5,7 @@ signal stop_use_energy
 signal add_entity_attack(entity)
 signal update_health(val)
 signal update_energy(val)
-signal update_shield(val)
+signal update_defense(val)
 signal send_experience_to_player(experience)
 signal update_experience(experience)
 signal hit(attack, entity)
@@ -18,7 +18,7 @@ signal checked_collision(position)
 signal is_colliding
 signal death
 signal enable_player
-signal stop_long_attack
+signal stop_continuous_attack
 signal player_enter(entity)
 signal player_leave(entity)
 signal player_change_direction

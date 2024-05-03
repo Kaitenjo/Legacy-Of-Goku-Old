@@ -15,6 +15,7 @@ enum State {
 	Run,
 	BaseAttack,
 	Defense,
+	Shield,
 	FastAttack,
 	KiBlast,
 	Teleport,

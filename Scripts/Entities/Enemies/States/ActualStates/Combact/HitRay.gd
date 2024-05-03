@@ -23,7 +23,7 @@ func enter() -> void:
 	stop_animation()
 	set_frame_animation(0)
 	
-	while enemy.hit_by_long_attack:
+	while enemy.hit_by_continuous_attack:
 		AudioManager.play_combact_sound("Hit" + str(Utility.random_int(1, 3)))
 		yield(Utility.pause(enemy.hit_area.tick_damage), "completed")
 	 
@@ -32,7 +32,7 @@ func enter() -> void:
 	completed = true
 
 func reset_ray_state():
-	enemy.hit_by_long_attack = false
+	enemy.hit_by_continuous_attack = false
 	
 func update_knockback(value: float) -> void:
 	if vector_direction.x != 0 : vector_direction.x = value 

@@ -9,7 +9,7 @@ var hit_wall_positions: Dictionary = {
 	Direction.Directions.UP: Vector2(0, 13),
 	Direction.Directions.DOWN: Vector2(0, 16)
 }
-var long_attack_running: bool = false
+var continuous_attack_running: bool = false
 var is_energy_rigenerating: bool = false
 var is_defense_regenerating: bool = false
 var state_unchanged: bool = true
@@ -31,6 +31,7 @@ var defense_pose: bool = false
 var broke_defense: bool = false
 var hit_while_defense: bool = false
 var hit_defense_right_direction: bool = true
+var shield_activated: bool = false
 
 #HANDLER REGION
 func _ready() -> void:
@@ -198,28 +199,44 @@ func energy_regeneration():
 	
 func set_damage(area: AttackArea) -> void:
 	var damage: int = calculate_damage(area.damage)
-	hit_defense_right_direction = hit_area.direction == Direction.get_opposite_direction(direction)
-	update_defense_bar(damage) if defense_pose and hit_defense_right_direction else update_life_bar(damage)
 	
+	if defense_pose:
+		update_defense_bar(damage)
+	elif shield_activated:
+		hit = false
+		damage = abs(use_energy(damage))
+		if damage: update_defense_bar(damage)
+	else:
+		update_life_bar(damage)
+
+func calculate_damage(base_damage: int) -> int:
+	var damage: int = ceil(2 * pow(base_damage, 2) / (base_damage + stats.endurance)) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
+	return 1 if damage < 1 else damage
+
 func update_defense_bar(damage: int) -> void:
+	hit_defense_right_direction = hit_area.direction == Direction.get_opposite_direction(direction)
+	if not hit_defense_right_direction: 
+		update_life_bar(damage)
+		return
+	
 	stats.shield -= damage
 	defense_regeneration_timer.stop()
 	is_defense_regenerating = false
 	
 	if stats.shield > 0:
 		hit = false
-		Events.emit_signal("update_shield", stats.shield)
+		Events.emit_signal("update_defense", stats.shield)
 		Events.emit_signal("show_damage_label", self.position, damage)
 		hit_while_defense = true
 		yield(Utility.pause(0.25), "completed")
 		hit_while_defense = false
 	else:
-		Events.emit_signal("update_shield", 0)
+		hit = true
+		Events.emit_signal("update_defense", 0)
 		broke_defense = true
 		update_life_bar(abs(stats.shield))
 		stats.shield = 0
 			
-	
 func update_life_bar(damage: int) -> void:
 	if stats.health - damage > 0:
 		stats.health -= damage
@@ -236,33 +253,48 @@ func defense_regeneration() -> void:
 	is_defense_regenerating = true
 	var increase: int = ceil(stats.endurance / 15)
 	var recharge_defense: int = increase if increase > 1 else 1
-	
+
 	while stats.shield < stats.endurance:
 		defense_regeneration_timer.start()
 		yield(defense_regeneration_timer, "timeout")
 		var new_shield = stats.shield + recharge_defense 
 		stats.shield = new_shield if new_shield <= stats.endurance else stats.endurance
-		Events.emit_signal("update_shield", stats.shield)
-	
+		Events.emit_signal("update_defense", stats.shield)
+
 	is_defense_regenerating = false
+
+func activate_shield() -> void:
+	shield_activated = true
+	add_child(load(Paths.SHIELD).instance())
+	$Shield.play('activating')
+	yield($Shield, 'animation_finished')
+	$Shield.play('active')
+	drain_energy()
 	
-func calculate_damage(base_damage: int) -> int:
-	var damage: int = ceil(2 * pow(base_damage, 2) / (base_damage + stats.endurance)) + ceil(Utility.nextGaussian3(5, 2.7386127875258, 1, 9))
-	return 1 if damage < 1 else damage
+func drain_energy() -> void:
+	while shield_activated:
+		use_energy(1)
+		yield(Utility.pause(0.5), "completed")
+		
+func deactivate_shield() -> void:
+	$Shield.play('activating', true)
+	yield($Shield , 'animation_finished')
+	remove_child($Shield)
+	shield_activated = false
 	
-func long_attack_use_energy() -> void:
-	long_attack_running = true
-	usage_long_energy()
+func continuous_attack_use_energy() -> void:
+	continuous_attack_running = true
+	use_continuous_energy()
 	
 	yield(Events, "stop_use_energy")
-	long_attack_running = false
+	continuous_attack_running = false
 	
-func usage_long_energy() -> void:
+func use_continuous_energy() -> void:
 	yield(Utility.pause(0), "completed") #HANDLE ASYNCRONYSM
-	while long_attack_running:
+	while continuous_attack_running:
 		ray_use_energy()
 		if not stats.energy:
-			Events.emit_signal("stop_long_attack")
+			Events.emit_signal("stop_continuous_attack")
 		yield(Utility.pause(0.05), "completed")
 		
 	energy_regeneration()
@@ -274,9 +306,11 @@ func base_use_energy(val: int) -> void:
 func ray_use_energy() -> void:
 	use_energy(1)
 
-func use_energy(val: int) -> void:
-	stats.energy = stats.energy - val if stats.energy - val >= 0 else 0
+func use_energy(val: int) -> int:
+	var difference: int = stats.energy - val
+	stats.energy = difference if difference >= 0 else 0
 	Events.emit_signal("update_energy", stats.energy)
+	return 0 if difference >= 0 else difference 
 	
 func item_used(bonus_stats) -> void:
 	update_life_or_energy("health", stats.max_health, bonus_stats.health, "update_health")

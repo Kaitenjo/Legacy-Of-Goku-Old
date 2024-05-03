@@ -21,10 +21,10 @@ static func create_file(path: String, data: Dictionary) -> void:
 	file.store_line(to_json(data))
 	file.close()
 
-static func create_save_file(path: String, data: Dictionary):
+static func create_save_file(path: String, data: Dictionary) -> void:
 	create_file(path + Paths.SAVE_EXTENTION, data)
 
-static func create_settings_file(data: GameData.Settings):
+static func create_settings_file(data: GameData.Settings) -> void:
 	var mapped_data: Dictionary = {
 		"Audio": {
 			"Music": data.audio.music,
@@ -37,6 +37,9 @@ static func create_settings_file(data: GameData.Settings):
 	}
 	create_file(Paths.SETTINGS + Paths.CONFIG_EXTENTION, mapped_data)
 
+static func create_update_file() -> void:
+	create_file(Paths.UPDATE + Paths.UPDATE_EXTENTION, GameData.get_updates())
+	
 static func file_exists(path: String) -> bool:
 	return Directory.new().file_exists(path)
 
@@ -216,9 +219,6 @@ static func delete_all_files_in_folder(path: String) -> void:
 		if file: dir.remove(file)
 		else: break
 	dir.list_dir_end()
-
-static func delete_updates_file() -> void:
-	delete_file(Paths.UPDATE + Paths.UPDATE_EXTENTION)
 
 static func delete_save_file(path: String) -> void:
 	delete_file(path + Paths.SAVE_EXTENTION)

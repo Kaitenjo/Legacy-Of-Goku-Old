@@ -8,10 +8,10 @@
 [ext_resource path="res://Textures/SpecificAreas/Rock Effects/2.png" type="Texture" id=6]
 
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 11.8125, 6.85208 )
+extents = Vector2( 11.4063, 6.85208 )
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 15.5748, 16.8839 )
+extents = Vector2( 17, 16.8839 )
 
 [sub_resource type="SpriteFrames" id=3]
 animations = [ {
@@ -31,7 +31,7 @@ collision_layer = 0
 script = ExtResource( 2 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 0, 8.29 )
+position = Vector2( -0.40625, 8.29 )
 shape = SubResource( 1 )
 
 [node name="Area2D" type="Area2D" parent="." groups=["Rock"]]
@@ -40,6 +40,7 @@ collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2( -4.76837e-07, 0 )
 shape = SubResource( 2 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]

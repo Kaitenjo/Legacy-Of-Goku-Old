@@ -3,7 +3,7 @@ extends Control
 func _ready() -> void:
 	Events.connect("update_health", self, "update_health")
 	Events.connect("update_energy", self, "update_energy")
-	Events.connect("update_shield", self, "update_shield")
+	Events.connect("update_defense", self, "update_defense")
 	Events.connect("update_experience", self, "update_experience")
 	
 func load_character(new_player_stats: GameData.PlayerStats) -> void:
@@ -23,7 +23,7 @@ func update_health(new_hp: int) -> void:
 func update_energy(new_energy: int) -> void:
 	Utility.animate($Energy, "value", $Energy.value, new_energy, 0.05)
 
-func update_shield(new_shield: int) -> void:
+func update_defense(new_shield: int) -> void:
 	Utility.animate($Shield, "value", $Shield.value, new_shield, 0.05)
 	
 func update_experience(experience: int) -> void: # TODO Standardize this sum like hp and energy
@@ -37,7 +37,7 @@ func level_up(exp_next_level: int, actual_exp: int, new_hp: int, new_energy: int
 	$Experience.value = 0
 	update_health(new_hp)
 	update_energy(new_energy)
-	update_shield(new_shield)
+	update_defense(new_shield)
 	update_experience(actual_exp)
 
 func move_on_screen() -> void:

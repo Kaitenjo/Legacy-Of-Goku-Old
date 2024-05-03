@@ -17,6 +17,6 @@ func initialize_state() -> void:
 	if Input.is_action_pressed("kamehameha"):
 		play_animation(animation + " 2" + direction_data.animation)
 		Events.emit_signal("add_entity_attack", ability)
-		player.long_attack_use_energy()
+		player.continuous_attack_use_energy()
 		yield(Events, "enable_player")
 	completed = true

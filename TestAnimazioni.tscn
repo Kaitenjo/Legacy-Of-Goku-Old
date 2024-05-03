@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://Scripts/Entities/Maps/Generics/EntitiesHandler.gd" type="Script" id=1]
-[ext_resource path="res://Scenes/Entities/Sprites/Vegeta/Android.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/Entities/Sprites/Goku/Classic.tscn" type="PackedScene" id=2]
 [ext_resource path="res://New Tileset.tres" type="TileSet" id=3]
+[ext_resource path="res://Scenes/Entities/Abilities/Shield.tscn" type="PackedScene" id=4]
 [ext_resource path="res://TestAnimazioni.gd" type="Script" id=7]
 
 [node name="Node2D" type="Node2D"]
@@ -24,8 +25,7 @@ tile_data = PoolIntArray( -65538, 535, 0, -65537, 535, 0, -131072, 535, 0, -1310
 script = ExtResource( 1 )
 
 [node name="Sprite" parent="YSort" instance=ExtResource( 2 )]
-animation = "Stand Up"
+animation = "Defense Right"
 
-[node name="Sprite2" parent="YSort" instance=ExtResource( 2 )]
-position = Vector2( 7, 0 )
-animation = "Defense Up"
+[node name="AnimatedSprite" parent="YSort/Sprite" instance=ExtResource( 4 )]
+playing = false

@@ -19,15 +19,15 @@ const BAR_POSITIONS: Dictionary = {
 	"2": {
 		"Life": Vector2(50, 20.5),
 		"Energy": Vector2(45, 46),
-		"Experience": Vector2(41, 91.5),
-		"Shield": Vector2(42, 70.5),
+		"Experience": Vector2(41, 91),
+		"Shield": Vector2(50, 71),
 		"EnemyLife": Vector2(11, 20)
 	},
 	"3": {
 		"Life": Vector2(79, 27),
 		"Energy": Vector2(59, 47),
 		"Experience": Vector2(26, 86),
-		"Shield": Vector2(38, 70.5),
+		"Shield": Vector2(38, 70),
 		"EnemyLife": Vector2(21, 30)
 	}
 }

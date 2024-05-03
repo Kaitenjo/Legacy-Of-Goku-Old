@@ -17,7 +17,7 @@ var cooldown_explosion: bool = true
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func init(caster: KinematicBody2D,  attack_direction: int, character_direction: int, layer: int, power: int) -> Vector2:
-	Events.connect("stop_long_attack", self, "run_out_of_energy")
+	Events.connect("stop_continuous_attack", self, "run_out_of_energy")
 	var positions: Dictionary = {
 		Direction.Directions.LEFT: Vector2(-30, 4),  
 		Direction.Directions.RIGHT: Vector2(29.5, 4),
