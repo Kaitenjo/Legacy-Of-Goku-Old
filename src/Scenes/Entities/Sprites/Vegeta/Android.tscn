@@ -256,12 +256,52 @@ animations = [ {
 }, {
 "frames": [ ExtResource( 128 ), ExtResource( 129 ) ],
 "loop": true,
+"name": "Final Flash 2 Down Left",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 128 ), ExtResource( 129 ) ],
+"loop": true,
+"name": "Final Flash 2 Down Right",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 121 ), ExtResource( 124 ) ],
+"loop": true,
+"name": "Final Flash 2 Left Down",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 125 ), ExtResource( 132 ) ],
+"loop": true,
+"name": "Final Flash 2 Left Up",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 128 ), ExtResource( 129 ) ],
+"loop": true,
 "name": "Final Flash 2 Right",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 121 ), ExtResource( 124 ) ],
+"loop": true,
+"name": "Final Flash 2 Right Down",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 125 ), ExtResource( 132 ) ],
+"loop": true,
+"name": "Final Flash 2 Right Up",
 "speed": 15.0
 }, {
 "frames": [ ExtResource( 125 ), ExtResource( 132 ) ],
 "loop": true,
 "name": "Final Flash 2 Up",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 128 ), ExtResource( 129 ) ],
+"loop": true,
+"name": "Final Flash 2 Up Left",
+"speed": 15.0
+}, {
+"frames": [ ExtResource( 128 ), ExtResource( 129 ) ],
+"loop": true,
+"name": "Final Flash 2 Up Right",
 "speed": 15.0
 }, {
 "frames": [ ExtResource( 122 ), ExtResource( 123 ), ExtResource( 122 ), ExtResource( 122 ), ExtResource( 123 ), ExtResource( 123 ), ExtResource( 122 ), ExtResource( 123 ), ExtResource( 120 ) ],
@@ -458,5 +498,5 @@ animations = [ {
 [node name="Sprite" type="AnimatedSprite"]
 scale = Vector2( 1, 0.994825 )
 frames = SubResource( 1 )
-animation = "Defense Right"
+animation = "Stand Down"
 offset = Vector2( 0, 2 )

@@ -349,7 +349,7 @@ animations = [ {
 "name": "Kame 2 Right",
 "speed": 5.0
 }, {
-"frames": [ ExtResource( 63 ), ExtResource( 52 ) ],
+"frames": [ ExtResource( 52 ), ExtResource( 63 ) ],
 "loop": true,
 "name": "Kame 2 Right Down",
 "speed": 5.0
