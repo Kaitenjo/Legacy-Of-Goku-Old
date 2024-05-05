@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 func load_default_entities() -> void:
 	load_npcs([
 		NpcData.new("Popo/Classic", Vector2(-15, -175), {"Goku": [["Ehy Goku, What brings you here?"]], "Piccolo": [["You shouldn't be here, Kami won't be happy to see you"]], "Default":[["Who are supposed to be?"]]}).random_walk(),
-		NpcData.new("Kami/Classic", Vector2(15, -200), {"Goku": [["Goku, you look good"]], "Piccolo": [["Get away from here, you are not welcome"]], "Default":[["..."]]}).path([BaseEntity.PathMovement.new(Direction.Directions.DOWN)]).no_animate_scouter()
+		NpcData.new("Kami/Classic", Vector2(15, -200), {"Goku": [["Goku, you look good"]], "Piccolo": [["Be lost Piccolo, you are not welcome"]], "Default":[["..."]]}).path([BaseEntity.PathMovement.new(Direction.Directions.DOWN)]).no_animate_scouter()
 	])
 	
 func _on_Gate1_body_entered(body: KinematicBody2D) -> void:

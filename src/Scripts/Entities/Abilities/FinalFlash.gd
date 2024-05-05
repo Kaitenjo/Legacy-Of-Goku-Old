@@ -15,20 +15,20 @@ func init(caster: KinematicBody2D, attack_direction: int, character_direction: i
 		Direction.Directions.UP: Vector2(0, -28.5), 
 		Direction.Directions.DOWN:  Vector2(0, 23.5),
 		Direction.Directions.CN1: {
-			Direction.Axis.HORIZONTAL: Vector2(-20, -8),
-			Direction.Axis.VERTICAL: Vector2(-11, -18)
+			Direction.Axis.HORIZONTAL: Vector2(-24, -8),
+			Direction.Axis.VERTICAL: Vector2(-13, -18)
 		},
 		Direction.Directions.CN2: {
-			Direction.Axis.HORIZONTAL: Vector2(20, -8),
-			Direction.Axis.VERTICAL: Vector2(13, -18)
+			Direction.Axis.HORIZONTAL: Vector2(24, -8),
+			Direction.Axis.VERTICAL: Vector2(12, -18)
 		},
 		Direction.Directions.CN3: {
-			Direction.Axis.HORIZONTAL: Vector2(-17, 15),
-			Direction.Axis.VERTICAL: Vector2(-15, 18)
+			Direction.Axis.HORIZONTAL: Vector2(-24, 15),
+			Direction.Axis.VERTICAL: Vector2(-13, 18)
 		},
 		Direction.Directions.CN4: {
-			Direction.Axis.HORIZONTAL: Vector2(17, 15),
-			Direction.Axis.VERTICAL: Vector2(14, 18)
+			Direction.Axis.HORIZONTAL: Vector2(24, 15),
+			Direction.Axis.VERTICAL: Vector2(12, 18)
 		}
 	}
 	rotation_degrees = Direction.get_degrees(attack_direction)
